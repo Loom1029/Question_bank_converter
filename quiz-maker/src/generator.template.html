@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="generator" content="题库工坊">
+<title>题库练习页生成器 · 拖入 doc/docx 自动生成</title>
+<style>
+/*__GEN_CSS__*/
+</style>
+</head>
+<body>
+<header class="gen-header">
+  <div class="gen-header-inner">
+    <div>
+      <div class="gen-eyebrow">QUIZ MAKER · 本地题库工坊</div>
+      <h1 class="gen-title">把题库文档，变成可刷题的练习页</h1>
+      <p class="gen-sub">拖入 Word 文档，自动识别专题、题型、题干选项与参考答案，生成一个完全离线、双击就能打开的刷题页面。多学科题库可以分次生成，互不影响。</p>
+      <div class="gen-badges">
+        <span class="gen-badge">文档不出本机</span>
+        <span class="gen-badge">支持 .doc / .docx</span>
+        <span class="gen-badge">生成后离线可用</span>
+        <span class="gen-badge">自动判分 · 错题重练 · 模拟考试</span>
+      </div>
+    </div>
+    <div class="gen-header-side">
+      <b id="headerCount">0</b>
+      个题库已就绪
+    </div>
+  </div>
+</header>
+
+<main class="gen-main">
+  <section class="hero-grid">
+    <div class="drop-zone" id="dropZone" tabindex="0" role="button" aria-label="拖入或选择题库文档">
+      <div class="drop-icon" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <path d="M16 21V6M16 6l-5.5 5.5M16 6l5.5 5.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M5.5 19.5v3.2A2.3 2.3 0 0 0 7.8 25h16.4a2.3 2.3 0 0 0 2.3-2.3v-3.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h2>把题库文档拖到这里</h2>
+      <p>自动识别「专题 → 题型 → 题目 → 选项 → 答案/参考要点」，题目多了也不用手动整理。也可以一次拖入多份。</p>
+      <div class="drop-actions">
+        <button type="button" class="btn btn-lg" id="pickBtn">选择文档</button>
+        <span class="head-note">支持 .doc、.docx</span>
+      </div>
+      <p class="file-note">全过程在浏览器本地完成，不会上传你的文档。</p>
+      <input type="file" id="fileInput" accept=".doc,.docx" multiple hidden>
+    </div>
+
+    <aside class="panel guide-card">
+      <h3 class="guide-title"><span class="dot"></span>三步生成</h3>
+      <p class="guide-sub">生成的是单个 HTML 文件，包含题库数据，发给同学也能直接打开。</p>
+      <ol class="guide-steps">
+        <li>
+          <span class="step-no">1</span>
+          <span class="step-text"><b>拖入文档</b><small>优先使用 .docx；旧版 .doc 也能尝试解析。</small></span>
+        </li>
+        <li>
+          <span class="step-no">2</span>
+          <span class="step-text"><b>核对解析结果</b><small>查看题量、题型、提醒和示例，标题可修改。</small></span>
+        </li>
+        <li>
+          <span class="step-no">3</span>
+          <span class="step-text"><b>生成并下载</b><small>得到「题库练习页.html」，离线刷题。</small></span>
+        </li>
+      </ol>
+      <div class="guide-tip">如果旧版 .doc 识别出的题量明显偏少、大量缺答案，请用 Word / WPS 打开后「另存为 .docx」再拖入，识别会更完整。</div>
+    </aside>
+  </section>
+
+  <section class="panel queue-section" id="queueSection" hidden>
+    <div class="section-head">
+      <h3>已解析的题库</h3>
+      <span class="count-pill" id="queueCount">0</span>
+      <span class="spacer"></span>
+      <span class="head-note">点选卡片切换；解析失败的文件可移除后重试</span>
+    </div>
+    <div class="file-list" id="fileQueue"></div>
+  </section>
+
+  <section class="panel active-section" id="activePanel" hidden>
+    <div class="section-head">
+      <h3>解析结果</h3>
+      <span class="count-pill" id="activeFileName"></span>
+      <span class="spacer"></span>
+      <span class="head-note">标题可修改，会作为练习页标题</span>
+    </div>
+    <div class="active-head">
+      <div class="title-edit">
+        <label for="genTitle">练习页标题</label>
+        <input type="text" id="genTitle" class="title-input" autocomplete="off" spellcheck="false" placeholder="例如：思想道德与法治题库练习">
+      </div>
+      <div class="active-actions">
+        <button type="button" class="btn btn-soft" id="btnPreview">新窗口预览</button>
+        <button type="button" class="btn btn-lg" id="btnDownload">生成并下载 HTML</button>
+        <button type="button" class="btn btn-danger-soft" id="btnRemove">移除</button>
+      </div>
+    </div>
+    <div class="stat-grid" id="statGrid"></div>
+    <div id="warnBox"></div>
+    <div class="preview-title">题目预览 <span class="head-note" id="previewIntro"></span></div>
+    <div class="preview-list" id="previewList"></div>
+  </section>
+</main>
+
+<div class="gen-footer">
+  <div class="footer-inner">
+    <span>题库练习页生成器 · 数据只保存在当前浏览器，不上传、不联网。</span>
+    <span>建议使用 Edge / Chrome / Firefox；旧版 .doc 识别不完整时请另存为 .docx。</span>
+  </div>
+</div>
+<div class="toast-host" id="toastHost"></div>
+
+<script>
+/*__PARSER_JS__*/
+</script>
+<script>
+/*__PLAYER_BUNDLE__*/
+</script>
+<script>
+/*__GEN_JS__*/
+</script>
+</body>
+</html>

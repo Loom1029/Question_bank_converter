@@ -1,0 +1,1739 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>《思想道德与法治》 · 题库练习</title>
+<style>
+:root {
+  --bg: #f3f5fb;
+  --card: #ffffff;
+  --ink: #172033;
+  --ink-2: #3b4760;
+  --sub: #69758c;
+  --muted: #9aa4b7;
+  --line: #e3e8f2;
+  --line-strong: #d2d9e8;
+  --pri: #3157d5;
+  --pri-2: #5a42cf;
+  --pri-soft: #eef2ff;
+  --ok: #12805c;
+  --ok-soft: #e8f7f0;
+  --warn: #a06a13;
+  --warn-soft: #fdf5e5;
+  --no: #c0392b;
+  --no-soft: #fdeeee;
+  --shadow: 0 14px 40px rgba(29, 43, 86, .08);
+  --radius: 16px;
+  --font: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Source Han Sans SC", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 400px at 10% -100px, rgba(86, 110, 238, .16), transparent 60%),
+    radial-gradient(900px 380px at 100% 0, rgba(127, 92, 228, .13), transparent 55%),
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 86px;
+}
+button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+a { color: var(--pri); }
+::selection { background: #dbe3ff; }
+
+.app-header {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(115deg, #1f3a82 0%, #3157d5 46%, #5a42cf 78%, #7446c9 100%);
+  color: #fff;
+  padding: 26px 28px 22px;
+}
+.app-header::after {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  right: -120px;
+  top: -240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, .2), transparent 65%);
+  pointer-events: none;
+}
+.header-inner { max-width: 1240px; margin: 0 auto; position: relative; z-index: 1; }
+.header-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.header-title-wrap { min-width: 0; }
+.title-line { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  letter-spacing: 1.2px;
+  opacity: .82;
+  margin-bottom: 8px;
+}
+.eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9df3c9;
+  box-shadow: 0 0 0 4px rgba(157, 243, 201, .18);
+}
+.app-title { flex: 1; min-width: 0; margin: 0; font-size: clamp(21px, 2.6vw, 29px); line-height: 1.35; font-weight: 700; letter-spacing: .3px; }
+.app-sub { margin-top: 8px; font-size: 13px; line-height: 1.6; color: rgba(255, 255, 255, .78); }
+.app-sub-types { white-space: nowrap; }
+.app-sub-save { white-space: nowrap; }
+.btn.mobile-filter-btn { display: none; }
+.btn.chapter-entry-btn { display: none; }
+.header-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 9px 15px;
+  line-height: 1.2;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--pri);
+  color: #fff;
+  transition: transform .12s ease, box-shadow .12s ease, background .12s ease, filter .12s ease;
+}
+.btn:hover { filter: brightness(1.06); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; filter: none; }
+.btn-light { background: #fff; color: #2943a3; box-shadow: 0 4px 14px rgba(14, 28, 80, .14); }
+.btn-glass { background: rgba(255, 255, 255, .14); color: #fff; border-color: rgba(255, 255, 255, .3); backdrop-filter: blur(8px); }
+.btn-glass:hover { background: rgba(255, 255, 255, .22); }
+.btn-ghost { background: #fff; color: var(--ink-2); border-color: var(--line-strong); }
+.btn-ghost:hover { background: #f8faff; border-color: #b9c6e6; }
+.btn-plain { background: #edf1f8; color: #41506a; }
+.btn-sm { padding: 7px 12px; font-size: 13px; border-radius: 9px; }
+.btn-xs { padding: 4px 9px; font-size: 12px; border-radius: 7px; }
+.btn-danger { background: #fff0ef; color: var(--no); border-color: #f4c9c6; }
+.btn-block { width: 100%; }
+
+.header-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+.stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .13);
+  border: 1px solid rgba(255, 255, 255, .14);
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, .86);
+}
+.stat b { font-size: 15px; color: #fff; font-variant-numeric: tabular-nums; }
+.exam-chip {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #ffe7a5;
+  color: #6a4900;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+body.exam-on .exam-chip { display: inline-flex; }
+.header-progress { flex: 1 1 130px; height: 6px; min-width: 90px; border-radius: 99px; background: rgba(255, 255, 255, .18); overflow: hidden; }
+.header-progress > i { display: block; height: 100%; width: 0; background: rgba(255, 255, 255, .85); border-radius: inherit; transition: width .25s ease; }
+
+.app-wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 18px;
+  display: grid;
+  grid-template-columns: 292px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.sidebar {
+  position: sticky;
+  top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: calc(100vh - 28px);
+  overflow: auto;
+  padding: 14px;
+  background: rgba(255, 255, 255, .92);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 28px rgba(29, 43, 86, .05);
+  scrollbar-width: thin;
+}
+.side-mobile-head { display: none; }
+.side-backdrop { display: none; }
+.side-block + .side-block { padding-top: 12px; border-top: 1px dashed var(--line); }
+.side-title {
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .4px;
+  color: var(--sub);
+}
+.side-title small { font-weight: 400; color: var(--muted); font-size: 11.5px; }
+.sec-list { display: flex; flex-direction: column; gap: 2px; max-height: 42vh; overflow: auto; margin: 0 -4px; padding: 0 4px; scrollbar-width: thin; }
+.sec-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.sec-item:hover { background: #f4f7ff; }
+.sec-item.on { background: var(--pri-soft); color: #2544b4; font-weight: 700; }
+.sec-item .sec-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sec-item .sec-count { flex: 0 0 auto; font-size: 11.5px; font-weight: 500; color: var(--sub); font-variant-numeric: tabular-nums; }
+.sec-item.on .sec-count { color: #5168c9; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  color: var(--ink-2);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  transition: all .12s ease;
+}
+.chip:hover { border-color: #b9c6e6; }
+.chip.on { background: #edf1ff; border-color: #c6d2ff; color: #2945b4; font-weight: 600; }
+.search-box { position: relative; }
+.search-box input {
+  width: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: #fbfcff;
+  padding: 8px 32px 8px 10px;
+  outline: none;
+  font-size: 13px;
+}
+.search-box input:focus { border-color: #9fb2ee; box-shadow: 0 0 0 3px rgba(49, 87, 213, .1); }
+.search-box .search-icon { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 13px; pointer-events: none; }
+.side-hint { margin: 0; font-size: 12px; line-height: 1.75; color: var(--sub); }
+.side-hint kbd {
+  display: inline-block;
+  padding: 0 5px;
+  margin: 0 1px;
+  background: #f1f4fa;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 11px;
+  color: #4a5875;
+}
+.side-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+
+.main-col { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.top-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  background: rgba(255, 255, 255, .78);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 12.5px;
+  color: var(--sub);
+  backdrop-filter: blur(8px);
+}
+.mode-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--pri-soft);
+  color: #2e4ab5;
+  font-weight: 700;
+  font-size: 12px;
+}
+.mode-badge.exam { background: var(--warn-soft); color: var(--warn); }
+.mode-badge.wrong { background: var(--no-soft); color: var(--no); }
+.top-strip .spacer { flex: 1; }
+.top-strip .muted-note { color: var(--muted); }
+
+.question-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  min-height: 360px;
+  animation: fadeUp .22s ease;
+}
+@keyframes fadeUp { from { opacity: .35; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+.q-head { display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  background: var(--pri-soft);
+  color: #2e4ab5;
+}
+.tag.sec { background: #f4f6fb; color: var(--sub); font-weight: 500; max-width: 100%; }
+.tag.warn { background: var(--warn-soft); color: var(--warn); }
+.tag.ok { background: var(--ok-soft); color: var(--ok); }
+.tag.no { background: var(--no-soft); color: var(--no); }
+.tag.plain { background: #f1f4fa; color: #56627b; font-weight: 600; }
+
+.nav-strip {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 3px 3px 8px;
+  margin-bottom: 14px;
+  scrollbar-width: thin;
+  scrollbar-color: #d4dcec transparent;
+  border-bottom: 1px solid var(--line);
+}
+.nav-strip::-webkit-scrollbar { height: 4px; }
+.nav-strip::-webkit-scrollbar-track { background: transparent; }
+.nav-strip::-webkit-scrollbar-thumb { background: #d4dcec; border-radius: 999px; }
+.nav-pill {
+  flex: 0 0 auto;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--sub);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  transition: all .12s ease;
+}
+.nav-pill:hover { border-color: #b7c5ea; color: var(--pri); }
+.nav-pill:focus { outline: none; }
+.nav-pill:focus-visible { outline: 2px solid var(--pri); outline-offset: 2px; }
+.nav-pill.ok { background: var(--ok-soft); border-color: #b8e4d2; color: var(--ok); }
+.nav-pill.no { background: var(--no-soft); border-color: #f2c2be; color: var(--no); }
+.nav-pill.done { background: var(--pri-soft); border-color: #c9d7ff; color: var(--pri); }
+.nav-pill.cur { border-color: var(--pri); background: var(--pri); color: #fff; font-weight: 700; }
+.nav-pill.ok.cur { border-color: var(--ok); background: var(--ok); color: #fff; }
+.nav-pill.no.cur { border-color: var(--no); background: var(--no); color: #fff; }
+
+.q-stem { font-size: 17px; line-height: 1.85; color: #1a2439; font-weight: 500; overflow-wrap: anywhere; }
+.q-stem .q-no { color: var(--pri); font-weight: 700; margin-right: 6px; }
+.q-material {
+  margin: 14px 0 2px;
+  padding: 13px 15px;
+  border-left: 3px solid #b7c5f5;
+  border-radius: 0 10px 10px 0;
+  background: #f8f9ff;
+  color: #3c4a64;
+  font-size: 14.5px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 44vh;
+  overflow: auto;
+}
+.q-options { display: flex; flex-direction: column; gap: 9px; margin-top: 18px; }
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 11px;
+  background: #fff;
+  text-align: left;
+  line-height: 1.65;
+  font-size: 15px;
+  transition: border-color .12s ease, background .12s ease, box-shadow .12s ease, transform .12s ease;
+}
+.option:hover:not(.locked) { border-color: #9fb2ee; background: #fbfcff; box-shadow: 0 4px 14px rgba(49, 87, 213, .06); }
+.option .key {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: #f0f3fa;
+  color: #4b5872;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.option .txt { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.option.sel { border-color: #7f98e7; background: #f1f5ff; box-shadow: 0 0 0 2px rgba(49, 87, 213, .08); }
+.option.sel .key { background: var(--pri); color: #fff; }
+.option.right { border-color: #8ed6ba; background: var(--ok-soft); }
+.option.right .key { background: var(--ok); color: #fff; }
+.option.wrong { border-color: #edb0aa; background: var(--no-soft); }
+.option.wrong .key { background: var(--no); color: #fff; }
+.option.locked { cursor: default; }
+.option.locked:hover { transform: none; box-shadow: none; }
+
+.judge-row { display: flex; gap: 10px; margin-top: 18px; }
+.judge-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 11px;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-2);
+  transition: all .12s ease;
+}
+.judge-btn:hover:not(.locked) { border-color: #9fb2ee; background: #fbfcff; }
+.judge-btn.sel { border-color: #7f98e7; background: #f1f5ff; color: var(--pri); box-shadow: 0 0 0 2px rgba(49, 87, 213, .08); }
+.judge-btn.right { border-color: #8ed6ba; background: var(--ok-soft); color: var(--ok); }
+.judge-btn.wrong { border-color: #edb0aa; background: var(--no-soft); color: var(--no); }
+.judge-btn.locked { cursor: default; }
+
+.subjective-tools { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+.subjective-tools .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ref-box {
+  border: 1px solid #dbe4fb;
+  border-radius: 12px;
+  background: #f8faff;
+  overflow: hidden;
+}
+.ref-box .ref-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 13px;
+  border-bottom: 1px solid #e1e8f9;
+  background: #eef3ff;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #3652b8;
+}
+.ref-box .ref-body { padding: 12px 14px; font-size: 14.5px; line-height: 1.9; color: #37445f; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 46vh; overflow: auto; }
+.self-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; font-size: 12.5px; color: var(--sub); }
+.self-row .self-label { margin-right: 2px; }
+.self-row button.on-ok { background: var(--ok-soft); border-color: #a9dfc7; color: var(--ok); }
+.self-row button.on-bad { background: var(--no-soft); border-color: #eeb5af; color: var(--no); }
+
+.feedback {
+  margin-top: 14px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.7;
+  border: 1px solid transparent;
+}
+.feedback.ok { background: var(--ok-soft); border-color: #c3e8d8; color: #196348; }
+.feedback.no { background: var(--no-soft); border-color: #f3c8c4; color: #9e3328; }
+.feedback.info { background: #f5f7fc; border-color: var(--line); color: var(--sub); }
+.feedback b { font-weight: 700; }
+.explanation {
+  margin-top: 9px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: #fbfcff;
+  border: 1px dashed var(--line-strong);
+  color: #46546e;
+  font-size: 13.5px;
+  line-height: 1.85;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.explanation b { color: var(--ink-2); }
+.recite-banner {
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  background: var(--warn-soft);
+  color: var(--warn);
+  font-size: 12.5px;
+  border: 1px solid #f0dfbb;
+}
+.q-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); }
+.q-actions .spacer { flex: 1; }
+.exam-submit-row { margin-top: 14px; display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+
+.empty-state { text-align: center; padding: 48px 18px; color: var(--sub); }
+.empty-state .empty-icon { font-size: 38px; line-height: 1; margin-bottom: 12px; opacity: .85; }
+.empty-state h3 { margin: 0 0 6px; font-size: 17px; color: var(--ink-2); }
+.empty-state p { margin: 0 auto 15px; max-width: 440px; font-size: 13.5px; line-height: 1.8; }
+.empty-state .btn-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+
+.app-footer { max-width: 1240px; margin: 0 auto; padding: 4px 18px 26px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+.app-footer .footer-inner { padding-top: 12px; border-top: 1px solid rgba(210, 217, 232, .75); display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; }
+.app-footer b { color: var(--sub); font-weight: 600; }
+
+.modal-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(15, 24, 47, .48);
+  backdrop-filter: blur(4px);
+  animation: fadeIn .15s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal {
+  width: min(620px, 100%);
+  max-height: calc(100vh - 36px);
+  overflow: auto;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 24px 80px rgba(8, 18, 52, .28);
+  padding: 20px;
+  animation: modalIn .2s ease;
+}
+.modal.wide { width: min(820px, 100%); }
+@keyframes modalIn { from { transform: translateY(8px) scale(.985); opacity: .7; } to { transform: none; opacity: 1; } }
+.modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.modal-head h3 { margin: 0; font-size: 18px; line-height: 1.4; }
+.modal-head p { margin: 4px 0 0; font-size: 12.5px; color: var(--sub); line-height: 1.6; }
+.modal-close { flex: 0 0 auto; width: 30px; height: 30px; border: 0; border-radius: 8px; background: #f1f4fa; color: #5a6780; font-size: 17px; line-height: 1; }
+.modal-close:hover { background: #e6ebf5; }
+.field { margin: 13px 0; }
+.field > label { display: block; margin-bottom: 6px; font-size: 12.5px; font-weight: 700; color: var(--sub); }
+.field select, .field input[type="number"], .field input[type="text"] {
+  width: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  padding: 9px 10px;
+  background: #fbfcff;
+  outline: none;
+  font-size: 14px;
+}
+.field select:focus, .field input:focus { border-color: #9fb2ee; box-shadow: 0 0 0 3px rgba(49, 87, 213, .1); }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.modal-note { font-size: 12px; color: var(--muted); line-height: 1.7; margin-top: 10px; }
+
+.score-hero { text-align: center; padding: 10px 0 4px; }
+.score-hero .score-num { font-size: 46px; line-height: 1.1; font-weight: 800; color: var(--pri); font-variant-numeric: tabular-nums; }
+.score-hero .score-num small { font-size: 15px; font-weight: 500; color: var(--sub); margin-left: 4px; }
+.score-hero .score-sub { margin-top: 7px; font-size: 13px; color: var(--sub); }
+.score-hero .score-verdict { margin-top: 8px; font-size: 14px; font-weight: 700; }
+.score-hero .score-verdict.ok { color: var(--ok); }
+.score-hero .score-verdict.no { color: var(--no); }
+.result-list { margin-top: 14px; display: flex; flex-direction: column; gap: 7px; max-height: 42vh; overflow: auto; padding-right: 4px; }
+.result-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #fbfcff;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.result-item .r-st { flex: 0 0 auto; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+.result-item.ok .r-st { background: var(--ok-soft); color: var(--ok); }
+.result-item.no .r-st { background: var(--no-soft); color: var(--no); }
+.result-item .r-text { flex: 1; min-width: 0; }
+.result-item .r-text .r-stem { color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.result-item .r-text .r-ans { margin-top: 3px; color: var(--sub); font-size: 12px; }
+.result-item .r-text .r-ans b { color: var(--ink-2); font-weight: 600; }
+.result-summary-chips { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.result-summary-chips .rsum { padding: 4px 10px; border-radius: 999px; background: #f2f5fb; color: var(--sub); font-size: 12px; }
+.result-summary-chips .rsum b { color: var(--ink-2); }
+
+.pager-dock {
+  position: fixed;
+  z-index: 70;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(520px, calc(100vw - 24px));
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .96);
+  box-shadow: 0 12px 38px rgba(26, 40, 82, .18);
+  backdrop-filter: blur(12px);
+}
+.pager-dock.hidden { display: none; }
+.dock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 11px;
+  font-size: 15px;
+  font-weight: 700;
+  transition: transform .12s ease, background .12s ease, box-shadow .12s ease, filter .12s ease;
+}
+.dock-btn:disabled { opacity: .38; cursor: not-allowed; }
+.dock-btn:focus-visible { outline: 2px solid var(--pri); outline-offset: 2px; }
+.dock-prev { flex: 1; background: #f2f5fb; color: var(--ink-2); }
+.dock-prev:hover:not(:disabled) { background: #e8eef9; }
+.dock-next { flex: 1.2; background: linear-gradient(135deg, #3157d5, #4c46c9); color: #fff; box-shadow: 0 9px 20px rgba(49, 87, 213, .25); }
+.dock-next:hover:not(:disabled) { filter: brightness(1.06); }
+.dock-pos { flex: 0 0 auto; min-width: 68px; text-align: center; font-size: 12.5px; color: var(--sub); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.toast-host { position: fixed; z-index: 300; right: 18px; bottom: 86px; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+.toast {
+  max-width: min(360px, calc(100vw - 36px));
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: rgba(23, 32, 51, .94);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.6;
+  box-shadow: 0 10px 30px rgba(10, 20, 45, .22);
+  animation: toastIn .18s ease;
+}
+@keyframes toastIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 960px) {
+  .app-wrap { display: block; padding: 14px; }
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 90;
+    width: min(88vw, 360px);
+    max-height: none;
+    padding: 16px 16px calc(24px + env(safe-area-inset-bottom));
+    border: 0;
+    border-right: 1px solid var(--line);
+    border-radius: 0 18px 18px 0;
+    box-shadow: 18px 0 50px rgba(15, 24, 47, .22);
+    transform: translateX(-105%);
+    visibility: hidden;
+    transition: transform .22s ease, visibility .22s ease;
+    overscroll-behavior: contain;
+  }
+  body.side-open .sidebar { transform: none; visibility: visible; }
+  .side-mobile-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 2px 2px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+  .side-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 85;
+    background: rgba(15, 24, 47, .42);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .22s ease, visibility .22s ease;
+  }
+  body.side-open .side-backdrop { opacity: 1; visibility: visible; }
+  body.side-open { overflow: hidden; }
+  .btn.mobile-filter-btn { display: inline-flex; }
+  .btn.chapter-entry-btn { display: inline-flex; flex: 0 0 auto; padding: 6px 9px; font-size: 12.5px; }
+  .title-line { gap: 8px; }
+  .sec-list { max-height: 40vh; }
+  .app-header { padding: 20px 18px 18px; }
+  .header-top { flex-direction: column; gap: 14px; }
+  .header-actions { justify-content: flex-start; }
+}
+@media (max-width: 640px) {
+  .app-wrap { padding: 10px; }
+  .app-header { padding: 16px 14px 14px; }
+  .eyebrow { display: none; }
+  .app-title { font-size: 20px; line-height: 1.4; }
+  .app-sub { margin-top: 5px; font-size: 12px; line-height: 1.6; }
+  .app-sub-types { display: none; }
+  .header-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; }
+  .header-actions .btn { padding: 9px 8px; font-size: 12.5px; }
+  .header-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
+  .stat { justify-content: center; gap: 4px; padding: 5px 4px; border-radius: 10px; font-size: 11.5px; }
+  .stat b { font-size: 14px; }
+  .header-progress, .exam-chip { grid-column: 1 / -1; }
+  .exam-chip { justify-content: center; }
+  .question-card { padding: 14px; border-radius: 14px; min-height: 300px; }
+  .question-card .q-head { margin-bottom: 10px; }
+  .q-stem { font-size: 15.5px; line-height: 1.75; }
+  .option { font-size: 14.5px; padding: 10px 10px; }
+  .nav-strip { margin-bottom: 10px; padding-bottom: 6px; }
+  .nav-pill { min-width: 29px; height: 29px; }
+  .submit-actions { border-top: 0; padding-top: 0; }
+  .field-row { grid-template-columns: 1fr; }
+  .judge-row { flex-direction: column; }
+  .app-footer { padding: 4px 12px 24px; }
+  .modal { padding: 16px; }
+  .toast-host { right: 12px; bottom: 86px; }
+  .pager-dock { bottom: calc(10px + env(safe-area-inset-bottom)); width: calc(100vw - 20px); padding: 7px; border-radius: 15px; }
+  .dock-btn { min-height: 44px; padding: 0 12px; font-size: 14px; }
+  .dock-pos { min-width: 58px; font-size: 12px; }
+  .sidebar { width: min(90vw, 350px); }
+}
+@media print {
+  .app-header, .sidebar, .app-footer, .q-actions, .nav-strip, .top-strip, .modal-mask, .toast-host, .pager-dock, .side-backdrop { display: none !important; }
+  body { background: #fff; padding-bottom: 0; }
+  .app-wrap { display: block; padding: 0; }
+  .question-card { box-shadow: none; border: 0; }
+}
+
+</style>
+</head>
+<body>
+<div id="quiz-root"></div>
+<script>window.QUIZ_DATA = {"title":"《思想道德与法治》","sourceName":"《思想道德与法治》题库2023版更新（2026年）.docx","sections":[{"title":"第一专题 时代新人 开启航程"},{"title":"第二专题 高尚人生 努力追求"},{"title":"第三专题 人生挑战 积极应对"},{"title":"第四专题 理想信念 精神之“钙”"},{"title":"第五专题 青春梦想 实践放飞"},{"title":"第六专题 中国精神 代代相传"},{"title":"第七专题 忠诚爱国 改革创新"},{"title":"第八专题 精神指引 价值遵循"},{"title":"第九专题 勤学修德 明辨笃实"},{"title":"第十专题 道德准则 源远流长"},{"title":"第十一专题 崇德向善 始终践履"},{"title":"第十二专题 法律为民 运行有序"},{"title":"第十三专题 法治道路 法治中国"},{"title":"第十四专题 宪法法律 根本大法"},{"title":"第十五专题 尊法学法 守法用法"}],"items":[{"id":1,"sec":0,"secTitle":"第一专题 时代新人 开启航程","type":"single","num":1,"stem":"经过长期努力，中国特色社会主义进入了新时代，这是我国发展新的（ ）。","opts":[{"k":"A","t":"未来方向"},{"k":"B","t":"未来方位"},{"k":"C","t":"历史方向"},{"k":"D","t":"历史方位"}],"ans":"D","ref":"","extra":[],"explanation":""},{"id":2,"sec":0,"secTitle":"第一专题 时代新人 开启航程","type":"single","num":2,"stem":"“独学而无友，则孤陋而寡闻”，大学的学习生活既需要耐得住寂寞的潜心苦学，也需要相互交流、沟通，树立（ ）。","opts":[{"k":"A","t":"自主学习的理念"},{"k":"B","t":"全面学习的理念"},{"k":"C","t":"创新学习的理念"},{"k":"D","t":"合作学习的理念"}],"ans":"D","ref":"","extra":[],"explanation":""},{"id":3,"sec":0,"secTitle":"第一专题 时代新人 开启航程","type":"single","num":3,"stem":"“少而好学，如日出之阳；壮而好学，如日中之光；老而好学，如秉烛之明”，这句话体现的是（ ）。","opts":[{"k":"A","t":"自主学习的理念"},{"k":"B","t":"全面学习的理念"},{"k":"C","t":"创新学习的理念"},{"k":"D","t":"终身学习的理念"}],"ans":"D","ref":"","extra":[],"explanation":""},{"id":4,"sec":0,"secTitle":"第一专题 时代新人 开启航程","type":"single","num":4,"stem":"“学如弓弩，才如箭镞。识以领之，方能中鸠。”概言之，大学生应把( )作为首要任务,让增长本领成为青春搏击的能量。","opts":[{"k":"A","t":"学习"},{"k":"B","t":"工作"},{"k":"C","t":"生活"},{"k":"D","t":"择业"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":5,"sec":0,"secTitle":"第一专题 时代新人 开启航程","type":"single","num":5,"stem":"“重莫如国，栋莫如德。”这句话说明大学生要担当民族复兴的大任，需要（ ）。","opts":[{"k":"A","t":"立大志"},{"k":"B","t":"明大德"},{"k":"C","t":"成大才"},{"k":"D","t":"担大任"}],"ans":"B","ref":"","extra":[],"explanation":""},{"id":6,"sec":0,"secTitle":"第一专题 时代新人 开启航程","type":"single","num":6,"stem":"“历尽天华成此景，人间万事出艰辛。”青年人要（ ），树立使命在肩，奋斗有我的精神。","opts":[{"k":"A","t":"担大任"},{"k":"B","t":"成大才"},{"k":"C","t":"明大德"},{"k":"D","t":"立大志"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":7,"sec":0,"secTitle":"第一专题 时代新人 开启航程","type":"single","num":7,"stem":"“功崇惟志，业广惟勤。”（ ）是人生和事业的灯塔，决定我们的方向和立场。","opts":[{"k":"A","t":"知识水平"},{"k":"B","t":"技术能力"},{"k":"C","t":"道德情操"},{"k":"D","t":"理想信念"}],"ans":"D","ref":"","extra":[],"explanation":""},{"id":8,"sec":0,"secTitle":"第一专题 时代新人 开启航程","type":"single","num":8,"stem":"人们在思想观念、政治立场、价值取向、道德情操和行为习惯等方面所表现出来的素养和能力称为（ ）。","opts":[{"k":"A","t":"情商"},{"k":"B","t":"人格"},{"k":"C","t":"思想道德素质"},{"k":"D","t":"气质"}],"ans":"C","ref":"","extra":[],"explanation":""},{"id":9,"sec":0,"secTitle":"第一专题 时代新人 开启航程","type":"single","num":9,"stem":"人们学习法律知识、理解法律本质、运用法治思维、依法维护权利与依法履行义务的素质、修养和能力称为（ ）。","opts":[{"k":"A","t":"法律素质"},{"k":"B","t":"法治素养"},{"k":"C","t":"文化素养"},{"k":"D","t":"道德修养"}],"ans":"B","ref":"","extra":[],"explanation":""},{"id":10,"sec":0,"secTitle":"第一专题 时代新人 开启航程","type":"single","num":10,"stem":"（ ）和法治素养，是新时代大学生必须具备的基本素质。","opts":[{"k":"A","t":"思想政治素质"},{"k":"B","t":"思想道德素质"},{"k":"C","t":"道德素质"},{"k":"D","t":"个人修养"}],"ans":"B","ref":"","extra":[],"explanation":""},{"id":11,"sec":0,"secTitle":"第一专题 时代新人 开启航程","type":"single","num":11,"stem":"2016年11月11日，习近平总书记在纪念孙中山先生诞辰150周年大会上的讲话中指出：孙中山先生为当时中国的积贫积弱痛心疾首，第一个响亮喊出（ ）的口号。","opts":[{"k":"A","t":"“振兴中华”"},{"k":"B","t":"“恢复中华”"},{"k":"C","t":"“复兴中华”"},{"k":"D","t":"富强中华"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":12,"sec":0,"secTitle":"第一专题 时代新人 开启航程","type":"multi","num":1,"stem":"实现中华民族伟大复兴是中华民族近代以来最伟大的梦想，下列关于中国梦理解正确的是（ ）。","opts":[{"k":"A","t":"中国梦是历史的、现实的，也是未来的"},{"k":"B","t":"中国梦是国家的、民族的，也是每一个人的梦。"},{"k":"C","t":"中国梦的实现需要付出艰苦的努力"},{"k":"D","t":"中国梦和个人关系不大"}],"ans":"ABC","ref":"","extra":[],"explanation":""},{"id":13,"sec":0,"secTitle":"第一专题 时代新人 开启航程","type":"multi","num":2,"stem":"大学阶段是（ ）形成的关键时期。","opts":[{"k":"A","t":"世界观"},{"k":"B","t":"人生观"},{"k":"C","t":"价值观"},{"k":"D","t":"婚恋观"}],"ans":"ABC","ref":"","extra":[],"explanation":""},{"id":14,"sec":0,"secTitle":"第一专题 时代新人 开启航程","type":"multi","num":3,"stem":"为成为走在时代前列的奋进者、开拓者、奉献者，大学生应该做到（ ）","opts":[{"k":"A","t":"有崇高的理想信念，牢记使命，自信自励"},{"k":"B","t":"要锤炼高尚品格，崇德修身，启润青春"},{"k":"C","t":"有高强的本领才干，勤奋学习，全面发展"},{"k":"D","t":"有天下兴亡、匹夫有责的担当精神，讲求奉献，实干进取"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":15,"sec":0,"secTitle":"第一专题 时代新人 开启航程","type":"multi","num":4,"stem":"良好的思想道德素质和法治素养，需要（ ）","opts":[{"k":"A","t":"在学习中升华"},{"k":"B","t":"在内省中完善"},{"k":"C","t":"在自律中养成"},{"k":"D","t":"在实践中锤炼"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":16,"sec":0,"secTitle":"第一专题 时代新人 开启航程","type":"multi","num":5,"stem":"大学生要有作为中华儿女的骄傲和自豪，不断增强做中国人的志气、骨气、底气，树立正确的（ ）和远大的（ ）。","opts":[{"k":"A","t":"政治方向"},{"k":"B","t":"人生方向"},{"k":"C","t":"价值取向"},{"k":"D","t":"理想信念"}],"ans":"AB","ref":"","extra":[],"explanation":""},{"id":17,"sec":0,"secTitle":"第一专题 时代新人 开启航程","type":"multi","num":6,"stem":"《中共中央关于制定国民经济和社会发展第十五个五年规划的建议》指出要以历史主动精神克难关、战风险、迎挑战，集中力量办好自己的事，续写（ ）新篇章，奋力开创中国式现代化建设新局面。","opts":[{"k":"A","t":"经济快速发展"},{"k":"B","t":"社会长期稳定"},{"k":"C","t":"经济健康发展"},{"k":"D","t":"社会长治久安"}],"ans":"AB","ref":"","extra":[],"explanation":""},{"id":18,"sec":0,"secTitle":"第一专题 时代新人 开启航程","type":"judge","num":1,"stem":"大学阶段的学习，知识的广度和深度大大增加，专业方向基本确定，不需要发挥学习的主动性、创造性。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":19,"sec":0,"secTitle":"第一专题 时代新人 开启航程","type":"judge","num":2,"stem":"中华民族伟大复兴终将在广大青年的接力奋斗中变为现实。 （ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":20,"sec":0,"secTitle":"第一专题 时代新人 开启航程","type":"judge","num":3,"stem":"党的十八大提出了“培养担当民族复兴大任的时代新人”的战略要求。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":21,"sec":0,"secTitle":"第一专题 时代新人 开启航程","type":"judge","num":4,"stem":"新时代为大学生成长成才、勤学报国提供了广阔的舞台和无限机遇。 （ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":22,"sec":0,"secTitle":"第一专题 时代新人 开启航程","type":"judge","num":5,"stem":"思想道德素质与法制素养，是思想政治素质、道德素质和法制素养的有机融合，是新时代大学生必须具备的基本素质。( )","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":23,"sec":0,"secTitle":"第一专题 时代新人 开启航程","type":"judge","num":6,"stem":"身处新时代，勤劳勇敢的中国人民更加自信自尊自强，可以自大于世界之林。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":24,"sec":0,"secTitle":"第一专题 时代新人 开启航程","type":"judge","num":7,"stem":"新时代的大学生朝气蓬勃、好学上进、视野宽广、开放自信，是可爱、可信、可为的一代。 （ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":25,"sec":0,"secTitle":"第一专题 时代新人 开启航程","type":"judge","num":8,"stem":"青年兴则国家兴，青年强则国家强。 （ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":26,"sec":0,"secTitle":"第一专题 时代新人 开启航程","type":"judge","num":9,"stem":"理想指引人生方向，信念决定事业成败。 （ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":27,"sec":0,"secTitle":"第一专题 时代新人 开启航程","type":"judge","num":10,"stem":"是否具备良好的思想道德素质，是一个人能否被社会接纳并更好实现自身价值和社会价值的关键。 （ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":28,"sec":0,"secTitle":"第一专题 时代新人 开启航程","type":"short","num":1,"stem":"简述新时代的基本内涵。","opts":[],"ans":"","ref":"1.简述新时代的基本内涵。\n（1）是承前启后、继往开来、在新的历史条件下继续夺取中国特色社会主义伟大胜利的时代；\n（2）是决胜全面建成小康社会、进而全面建设社会主义现代化强国的时代；\n（3）是全国各族人民团结奋斗、不断创造美好生活、逐步实现全体人民共同富裕的时代；\n（4）是全体中华儿女戮力同心、奋斗实现中华民族伟大复兴中国梦的时代；\n（5）是不断为人类作出更大贡献的时代。","extra":[],"explanation":""},{"id":29,"sec":0,"secTitle":"第一专题 时代新人 开启航程","type":"short","num":2,"stem":"比较思想道德与法律的异同。","opts":[],"ans":"","ref":"2.比较思想道德与法律的异同。\n区别：（1）从表现形式上看，法律表现为国家制定的规范性文件或国家认可的习惯；而道德则是一种意识形态、观念的东西。\n从调节的层面来看，思想道德涉及主要是个体观念和意识形态层面的问题；法律涉及主要是人们行为层面的问题。\n从调节方式来看，思想道德修养主要依据个体内在的要求和信念起作用，是一种“软调控”，法律是通过强制性的外在控制发生作用，是一种“硬控制”。\n从调节范围来看，思想道德涉及范围更为广泛，相对模糊；法律作用的范围较为具体，十分明确。\n联系：（1）中国特色社会主义思想道德为中国特色社会主义法律提供价值基础；\n中国特色社会主义法律为中国特色社会主义思想道德提供制度保障；\n（3）国家和社会治理需要法律和道德共同发挥作用。","extra":[],"explanation":""},{"id":30,"sec":0,"secTitle":"第一专题 时代新人 开启航程","type":"case","num":1,"stem":"未来属于青年，希望寄予青年。一百年前，一群新青年高举马克思主义思想火炬，在风雨如晦的中国苦苦探寻民族复兴的前途。一百年来，在中国共产党的旗帜下，一代代中国青年把青春奋斗融入党和人民事业，成为实现中华民族伟大复兴的先锋力量。新时代的中国青年要以实现中华民族伟大复兴为己任，增强做中国人的志气、骨气、底气，不负时代，不负韶华，不负党和人民的殷切期望！","opts":[],"ans":"","ref":"（1）结合材料，青年如何在新时代担当民族复兴的历史重任？\n答案要点：\n立大志，树立崇高的理想信念，牢记使命，自信自励；\n明大德，要锤炼高尚品格，崇德修身，启润青春；\n成大才，要有高强的本领才干，勤奋学习，全面发展；\n担大任，要有天下兴亡、匹夫有责的担当精神，讲求奉献，实干进取。\n（2）结合大学生活，谈谈如何成大才？\n答案要点：从勤奋学习、全面发展，等方面并结合大学生活，言之有理，均可酌情给分。","extra":["——习近平总书记在庆祝中国共产党成立100周年大会上的讲话, 2021年7月1日","结合材料思考","（1）青年如何在新时代担当民族复兴的历史重任？","（2）结合大学生活，谈谈如何成大才？"],"explanation":""},{"id":31,"sec":1,"secTitle":"第二专题 高尚人生 努力追求","type":"single","num":1,"stem":"人生观与世界观的关系是（ ）。","opts":[{"k":"A","t":"人生观决定世界观"},{"k":"B","t":"世界观决定人生观"},{"k":"C","t":"具有唯心主义世界观，人生观一定是不正确的"},{"k":"D","t":"具有唯物主义世界观，人生观一定是正确的"}],"ans":"B","ref":"","extra":[],"explanation":""},{"id":32,"sec":1,"secTitle":"第二专题 高尚人生 努力追求","type":"single","num":2,"stem":"（ ）是人们在社会实践中关于自身行为的根本指向和人生追求。","opts":[{"k":"A","t":"人生目的"},{"k":"B","t":"人生态度"},{"k":"C","t":"人生价值"},{"k":"D","t":"人生选择"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":33,"sec":1,"secTitle":"第二专题 高尚人生 努力追求","type":"single","num":3,"stem":"被称为是人生价值真正的源头活水、又是实现人生价值的必由之路的是（ ）。","opts":[{"k":"A","t":"明确核心价值体系的要求"},{"k":"B","t":"确立科学的理想信念"},{"k":"C","t":"努力自我提升"},{"k":"D","t":"社会实践"}],"ans":"D","ref":"","extra":[],"explanation":""},{"id":34,"sec":1,"secTitle":"第二专题 高尚人生 努力追求","type":"single","num":4,"stem":"社会主义集体主义原则主张国家利益、社会整体利益高于个人利益，同时也要重视个人的正当利益。下列属于个人的正当利益的是（ ）。","opts":[{"k":"A","t":"全社会劳动人民的共同利益"},{"k":"B","t":"个人在任何情况下的任何需求"},{"k":"C","t":"通过辛勤劳动，在法律允许的范围内获得的合乎道德的个人利益"},{"k":"D","t":"通过非法手段获取的个人利益"}],"ans":"C","ref":"","extra":[],"explanation":""},{"id":35,"sec":1,"secTitle":"第二专题 高尚人生 努力追求","type":"single","num":5,"stem":"“人的本质不是单个人所固有的抽象物，在其现实性上，它是一切社会关系的总和。” 这句话说明（ ）。","opts":[{"k":"A","t":"自然属性是人的本质属性"},{"k":"B","t":"社会属性是人的本质属性"},{"k":"C","t":"自然属性和社会属性都是人的本质属性"},{"k":"D","t":"自然属性和社会属性都不是人的本质属性"}],"ans":"B","ref":"","extra":[],"explanation":""},{"id":36,"sec":1,"secTitle":"第二专题 高尚人生 努力追求","type":"single","num":6,"stem":"人生观主要内容的三个方面相互联系、相辅相成，其中，人生观的核心是（ ）。","opts":[{"k":"A","t":"人生目的"},{"k":"B","t":"人生态度"},{"k":"C","t":"人生价值"},{"k":"D","t":"人生信仰"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":37,"sec":1,"secTitle":"第二专题 高尚人生 努力追求","type":"single","num":7,"stem":"人生观主要内容的三个方面相互联系、相辅相成，其中，人生观的表现和反映是（ ) 。","opts":[{"k":"A","t":"人生目的"},{"k":"B","t":"人生态度"},{"k":"C","t":"人生价值"},{"k":"D","t":"人生信仰"}],"ans":"B","ref":"","extra":[],"explanation":""},{"id":38,"sec":1,"secTitle":"第二专题 高尚人生 努力追求","type":"single","num":8,"stem":"人生态度属于人生观的范畴，是指( )。","opts":[{"k":"A","t":"人生实践活动的总目标"},{"k":"B","t":"人的生活实践对于社会和个人所具有的作用和意义"},{"k":"C","t":"人们在实践中形成的对于人生目的和意义的根本看法"},{"k":"D","t":"人们通过生活实践形成的对人生问题的一种稳定的心理倾向和基本意愿"}],"ans":"D","ref":"","extra":[],"explanation":""},{"id":39,"sec":1,"secTitle":"第二专题 高尚人生 努力追求","type":"single","num":9,"stem":"人生价值属于人生观的范畴，是指( )。","opts":[{"k":"A","t":"人生实践活动的总目标"},{"k":"B","t":"人们在实践中形成的对于人生目的和意义的根本看法"},{"k":"C","t":"人的生活实践对于社会和个人所具有的作用和意义"},{"k":"D","t":"人们通过生活实践形成的对人生问题的一种稳定的心理倾向和基本意愿"}],"ans":"C","ref":"","extra":[],"explanation":""},{"id":40,"sec":1,"secTitle":"第二专题 高尚人生 努力追求","type":"single","num":10,"stem":"在人类历史长河中涌现过形形色色的人生观，但对于当代大学生来说，值得终身践行的科学而高尚的人生观是( ) 。","opts":[{"k":"A","t":"享乐主义的人生观"},{"k":"B","t":"拜金主义的人生观"},{"k":"C","t":"极端个人主义的人生观"},{"k":"D","t":"为人民服务的人生观"}],"ans":"D","ref":"","extra":[],"explanation":""},{"id":41,"sec":1,"secTitle":"第二专题 高尚人生 努力追求","type":"single","num":11,"stem":"《中共中央关于制定国民经济和社会发展第十五个五年规划的建议》指出，到二〇三五年，人均国内生产总值达到（ ）。","opts":[{"k":"A","t":"中等发达国家水平"},{"k":"B","t":"发达国家中等水平"},{"k":"C","t":"发达国家水平"},{"k":"D","t":"发达国家基本水平"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":42,"sec":1,"secTitle":"第二专题 高尚人生 努力追求","type":"multi","num":1,"stem":"（ ）是错误人生观的表现。","opts":[{"k":"A","t":"对什么事都觉得无所谓，做一个所谓佛系青年"},{"k":"B","t":"“浮生如梦”“及时行乐”“今朝有酒今朝醉”"},{"k":"C","t":"人生不如意十之八九，满眼只见烦恼和痛苦"},{"k":"D","t":"满怀希望和激情，自强不息、敢为人先"}],"ans":"ABC","ref":"","extra":[],"explanation":""},{"id":43,"sec":1,"secTitle":"第二专题 高尚人生 努力追求","type":"multi","num":2,"stem":"“人生要进取”，当代大学生（ ）。","opts":[{"k":"A","t":"不能贪图安逸、满足现状、因循守旧、故步自封"},{"k":"B","t":"要发扬自强不息、敢为人先、百折不挠、坚忍不拔的精神"},{"k":"C","t":"要始终保持蓬勃朝气、昂扬锐气"},{"k":"D","t":"要充分发挥创造力，在创新创造中不断书写人生的新篇章"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":44,"sec":1,"secTitle":"第二专题 高尚人生 努力追求","type":"multi","num":3,"stem":"中国共产党第二十届中央委员会第四次全体会议强调，坚持以党的自我革命引领社会革命，持之以恒推进全面从严治党，增强党的（ ），提高党领导经济社会发展能力和水平，为推进中国式现代化凝聚磅礴力量。","opts":[{"k":"A","t":"政治领导力"},{"k":"B","t":"思想引领力"},{"k":"C","t":"群众组织力"},{"k":"D","t":"社会号召力"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":45,"sec":1,"secTitle":"第二专题 高尚人生 努力追求","type":"multi","num":4,"stem":"在习近平新时代中国特色社会主义阶段，我们每个人选择和确立人生目的，错误的选项是（ ）。","opts":[{"k":"A","t":"放弃个人的利益和选择"},{"k":"B","t":"有利于个人利益的实现"},{"k":"C","t":"实现个人的利益并兼顾他人利益"},{"k":"D","t":"服务于人民群众的根本利益"}],"ans":"ABC","ref":"","extra":[],"explanation":""},{"id":46,"sec":1,"secTitle":"第二专题 高尚人生 努力追求","type":"multi","num":5,"stem":"习近平同青年大学生座谈时强调：要树立正确的（ ），掌握了这把总钥匙，再来看看社会万象、人生历程，一切是非、正误、主次，一切真假、善恶、美丑，自然就洞若观火、清澈明了，自然就能作出正确判断、作出正确选择。","opts":[{"k":"A","t":"世界观"},{"k":"B","t":"人生观"},{"k":"C","t":"道德观"},{"k":"D","t":"价值观"}],"ans":"ABD","ref":"","extra":[],"explanation":""},{"id":47,"sec":1,"secTitle":"第二专题 高尚人生 努力追求","type":"multi","num":6,"stem":"下列古诗词表达积极乐观人生态度有( )。","opts":[{"k":"A","t":"青山遮不住，毕竟东流去。"},{"k":"B","t":"发奋忘食，乐以忘忧，不知老之将至。"},{"k":"C","t":"安得广厦千万间，大庇天下寒士俱欢颜。"},{"k":"D","t":"会当凌绝顶，一览众山小。"}],"ans":"ABD","ref":"","extra":[],"explanation":""},{"id":48,"sec":1,"secTitle":"第二专题 高尚人生 努力追求","type":"multi","num":7,"stem":"下列属于正确得失观（ ）。","opts":[{"k":"A","t":"塞翁失马，焉知非福。"},{"k":"B","t":"高尚是高尚者的墓志铭，卑鄙是卑鄙者的通行证。"},{"k":"C","t":"天下者，得之艰难，则失之不易；得之既易，则失之亦然。"},{"k":"D","t":"宁可高尚地蒙受损失，也不愿卑鄙地去获利。"}],"ans":"ACD","ref":"","extra":[],"explanation":""},{"id":49,"sec":1,"secTitle":"第二专题 高尚人生 努力追求","type":"multi","num":8,"stem":"正确的幸福观是( )。","opts":[{"k":"A","t":"人格完善是幸福的重要因素。"},{"k":"B","t":"幸福是相对的，不同的人有不同的幸福观。"},{"k":"C","t":"建筑在别人痛苦上的幸福不是真正的幸福。"},{"k":"D","t":"物质需要的满足是幸福的重要方面。"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":50,"sec":1,"secTitle":"第二专题 高尚人生 努力追求","type":"multi","num":9,"stem":"下列正确的荣辱观是（ ）。","opts":[{"k":"A","t":"荣誉在于劳动的双手"},{"k":"B","t":"先义而后利者荣，先荣而后义者辱。"},{"k":"C","t":"我死国生，我死犹荣，身虽死精神长生。"},{"k":"D","t":"无羞恶之心，非人也。"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":51,"sec":1,"secTitle":"第二专题 高尚人生 努力追求","type":"multi","num":10,"stem":"当代大学生担当新时代赋予的历史责任，应当（ ），在服务人民、奉献社会的实践中创造有意义的人生。","opts":[{"k":"A","t":"个人至上"},{"k":"B","t":"与历史同向"},{"k":"C","t":"与祖国同行"},{"k":"D","t":"与人民同在"}],"ans":"BCD","ref":"","extra":[],"explanation":""},{"id":52,"sec":1,"secTitle":"第二专题 高尚人生 努力追求","type":"judge","num":1,"stem":"马克思说，真正现实人的存在，就是他为别人的存在和别人为他的存在。这说明，人的价值就是人自身的存在。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":53,"sec":1,"secTitle":"第二专题 高尚人生 努力追求","type":"judge","num":2,"stem":"拜金主义只存在于资本主义社会，在社会主义国家不存在。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":54,"sec":1,"secTitle":"第二专题 高尚人生 努力追求","type":"judge","num":3,"stem":"社会实践是实现人生价值的必由之路。（ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":55,"sec":1,"secTitle":"第二专题 高尚人生 努力追求","type":"judge","num":4,"stem":"实现人生幸福离不开一定的物质条件。（ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":56,"sec":1,"secTitle":"第二专题 高尚人生 努力追求","type":"judge","num":5,"stem":"习近平同青年大学生座谈时强调：“要树立正确的世界观、人生观、价值观，掌握了这把总钥匙，再来看看社会万象、人生历程，一切是非、正误、主次，一切真假、善恶、美丑，自然就洞若观火、清澈明了，自然就能作出正确判断、作出正确选择。” （ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":57,"sec":1,"secTitle":"第二专题 高尚人生 努力追求","type":"judge","num":6,"stem":"人生的苦与乐对立不统一，难以相互转化。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":58,"sec":1,"secTitle":"第二专题 高尚人生 努力追求","type":"judge","num":7,"stem":"人生观的主要内容包括人生态度、人生目的和人生贡献。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":59,"sec":1,"secTitle":"第二专题 高尚人生 努力追求","type":"judge","num":8,"stem":"我们应当旗帜鲜明的反对个人主义。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":60,"sec":1,"secTitle":"第二专题 高尚人生 努力追求","type":"judge","num":9,"stem":"个人与社会的关系问题是认识处理人生问题的重要着眼点和出发点。（ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":61,"sec":1,"secTitle":"第二专题 高尚人生 努力追求","type":"judge","num":10,"stem":"与历史同向、与祖国同行、与人民同在才能成就出彩人生。（ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":62,"sec":1,"secTitle":"第二专题 高尚人生 努力追求","type":"short","num":1,"stem":"如何理解人生目的、人生态度和人生价值的关系?","opts":[],"ans":"","ref":"1.如何理解人生目的,人生态度和人生价值的关系?\n关系：人生目的、人生态度和人生价值相互联系、相辅相成，是一个有机整体。\n人生目的决定着人们对待实际生活的态度和人生价值的评判；\n人生态度影响着人们对人生目的的持守和人生价值的实现；\n人生价值制约着人生目的和人生态度的选择。","extra":[],"explanation":""},{"id":63,"sec":1,"secTitle":"第二专题 高尚人生 努力追求","type":"short","num":2,"stem":"根据马克思主义关于个人与社会关系的原理,说明人生的自我价值与社会价值的关系。","opts":[],"ans":"","ref":"2.根据马克思主义关于个人与社会关系的原理,说明人生的自我价值与社会价值的关系。\n(1)人生的自我价值,是个体的人生活动对自己的生存和发展所具有的价值,要表现为对自身物质和精神需要的满足程度。\n(2)人生的社会价值,是个体的人生活动对社会、他人所具有的价值。\n(3)二者相互区别,又密切联系、相互依存,共同构成了人生价值的矛盾统一体。\n(4)人生的自我价值是个体生存和发展的必要条件,人生自我价值的实现是个体为社会制造更大价值的前提。个体通过努力提高自我价值的过程,也是其创造社会价值的过程。\n(5)人生的社会价值是社会存在和发展的必然要求,人生社会价值的实现是个体自我完善、全面发展的保障。自身物质和精神需要能否得到满足和满足程度,取决于他的人生活动对社会和他人的贡献,即社会价值。","extra":[],"explanation":""},{"id":64,"sec":1,"secTitle":"第二专题 高尚人生 努力追求","type":"short","num":3,"stem":"正确评价人生价值的方法有哪些？","opts":[],"ans":"","ref":"3.正确评价人生价值的方法有哪些？\n答：①既要看贡献的大小，也要看尽力的程度。\n②既要尊重物质贡献，也要尊重精神贡献。\n③既要注重社会贡献，也要注重自身完善。","extra":[],"explanation":""},{"id":65,"sec":1,"secTitle":"第二专题 高尚人生 努力追求","type":"case","num":1,"stem":"材料一：变局蕴含机遇，挑战激发斗志。全党要深刻领悟“两个确立”的决定性意义，增强“四个意识”、坚定“四个自信”、做到“两个维护”，保持战略定力，增强必胜信心，积极识变应变求变，敢于斗争、善于斗争，勇于面对风高浪急甚至惊涛骇浪的重大考验，以历史主动精神克难关、战风险、迎挑战，奋力开创中国式现代化建设新局面。——《中共中央关于制定国民经济和社会发展第十五个五年规划的建议》节选。","opts":[],"ans":"","ref":"结合材料，论述作为时代新人，我们如何树立积极进取的人生态度，为中国式现代化建设做出自己的贡献。\n（1）人生需认真，已认真的态度对待人生，严肃思考人的生命应有的意义。\n（2）人生当务实，用科学的态度对待人生，以务实的精神创造人生。\n（3）人生要进取，以开拓进取的态度迎接人生的各种挑战。\n（4）人生应乐观。乐观豁达，热爱生活，对人生充满自信。","extra":["结合材料一，论述作为时代新人，我们如何树立积极进取的人生态度，为中国式现代化建设做出自己的贡献。"],"explanation":""},{"id":66,"sec":2,"secTitle":"第三专题 人生挑战 积极应对","type":"single","num":1,"stem":"爱因斯坦说：“一个人对社会的价值，首先取决于他的感情、思想和行动对增进人类利益有多大作用，而不应看他取得什么。”这意味着在人生价值中( )","opts":[{"k":"A","t":"个人价值就是社会价值"},{"k":"B","t":"社会价值就是个人价值"},{"k":"C","t":"个人对社会的责任和贡献是第一位的"},{"k":"D","t":"社会对个人的尊重和满足是第一位的"}],"ans":"C","ref":"","extra":[],"explanation":""},{"id":67,"sec":2,"secTitle":"第三专题 人生挑战 积极应对","type":"single","num":2,"stem":"“个人的抱负不可能孤立地实现，只有把它同时代和人民的要求紧密结合起来，用自己的知识和本领为祖国、为人民服务，才能使自身价值得到充分实现。如果脱离时代、脱离人民，必将一事无成。”这段话的意思是（ ）","opts":[{"k":"A","t":"不实现个人抱负，就不会创造社会价值"},{"k":"B","t":"实现自我价值是因，创造社会价值是果"},{"k":"C","t":"社会价值的创造过程与自我价值的实现过程是不相关的"},{"k":"D","t":"人生的自我价值必须与社会价值相结合，并通过社会价值表现出来"}],"ans":"D","ref":"","extra":[],"explanation":""},{"id":68,"sec":2,"secTitle":"第三专题 人生挑战 积极应对","type":"single","num":3,"stem":"人生价值的根本内容是以（ ） 的关系为实际内容的人与人之间的价值关系。","opts":[{"k":"A","t":"自我与他人"},{"k":"B","t":"索取与享受"},{"k":"C","t":"劳动与创造"},{"k":"D","t":"贡献与索取"}],"ans":"D","ref":"","extra":[],"explanation":""},{"id":69,"sec":2,"secTitle":"第三专题 人生挑战 积极应对","type":"single","num":4,"stem":"实现人生价值的根本途径是（ ）","opts":[{"k":"A","t":"树立科学的人生观"},{"k":"B","t":"进行有益于社会的创造性的实践活动"},{"k":"C","t":"自觉提高自身素质"},{"k":"D","t":"选择正确的人生价值目标"}],"ans":"B","ref":"","extra":[],"explanation":""},{"id":70,"sec":2,"secTitle":"第三专题 人生挑战 积极应对","type":"single","num":5,"stem":"下列不属于人生价值实现的个人条件的是（ ）","opts":[{"k":"A","t":"良好的经济、政治、社会环境"},{"k":"B","t":"不断增强自身能力和本领"},{"k":"C","t":"立足自身实际，坚守岗位做贡献"},{"k":"D","t":"自强不息的精神"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":71,"sec":2,"secTitle":"第三专题 人生挑战 积极应对","type":"single","num":6,"stem":"毛泽东在《纪念白求恩》一文指出：我们大家要学习他毫无自私自利之心的精神。一个人能力有大小，但只要有这点精神，就是一个高尚的人，一个纯粹的人，一个有道德的人。这说明毛泽东要求我们评价一个人的人生价值要（ ）","opts":[{"k":"A","t":"坚持物质贡献与精神贡献相统一"},{"k":"B","t":"坚持完善自身与贡献社会相统一"},{"k":"C","t":"坚持能力有大小与贡献需尽力相统一"},{"k":"D","t":"坚持动机与效果相统一"}],"ans":"C","ref":"","extra":[],"explanation":""},{"id":72,"sec":2,"secTitle":"第三专题 人生挑战 积极应对","type":"single","num":7,"stem":"以下关于对人生态度的理解正确的是（ ）","opts":[{"k":"A","t":"人生态度就是人生价值观"},{"k":"B","t":"人生态度就是低层次的人生观"},{"k":"C","t":"人生态度是指人为什么活着"},{"k":"D","t":"人生态度是人们通过生活实践形成的对人生问题的一种稳定的心理倾向和基本意愿"}],"ans":"D","ref":"","extra":[],"explanation":""},{"id":73,"sec":2,"secTitle":"第三专题 人生挑战 积极应对","type":"single","num":8,"stem":"评价人生价值的根本标准是（ ）","opts":[{"k":"A","t":"掌握知识的多寡"},{"k":"B","t":"拥有金钱的多少"},{"k":"C","t":"官位的高低和权力的大小"},{"k":"D","t":"是否促进社会发展和历史进步"}],"ans":"D","ref":"","extra":[],"explanation":""},{"id":74,"sec":2,"secTitle":"第三专题 人生挑战 积极应对","type":"single","num":9,"stem":"人生目的在人生实践中的作用，说法不正确的是（ ）","opts":[{"k":"A","t":"人生目的决定人生道路"},{"k":"B","t":"人生目的决定人生态度"},{"k":"C","t":"人生目的决定人生理想"},{"k":"D","t":"人生目的决定人生价值标准"}],"ans":"C","ref":"","extra":[],"explanation":""},{"id":75,"sec":2,"secTitle":"第三专题 人生挑战 积极应对","type":"single","num":10,"stem":"下列选项不属于人生观范畴的是( )","opts":[{"k":"A","t":"人为什么活着"},{"k":"B","t":"怎样生活才有价值"},{"k":"C","t":"人类社会的发展规律是什么"},{"k":"D","t":"如何对待人生道路上的困难和矛盾"}],"ans":"C","ref":"","extra":[],"explanation":""},{"id":76,"sec":2,"secTitle":"第三专题 人生挑战 积极应对","type":"multi","num":1,"stem":"下列选项属于人生观范畴的是（ ）","opts":[{"k":"A","t":"人为什么活着"},{"k":"B","t":"如何对待人生道路"},{"k":"C","t":"怎样生活才有价值"},{"k":"D","t":"人类社会的发展"}],"ans":"ABC","ref":"","extra":[],"explanation":""},{"id":77,"sec":2,"secTitle":"第三专题 人生挑战 积极应对","type":"multi","num":2,"stem":"客观、公正、准确评价社会成员价值大小的评价方式有（ ）","opts":[{"k":"A","t":"坚持能力有大小与贡献须尽力相统一"},{"k":"B","t":"坚持个人评价与社会评价相统一"},{"k":"C","t":"坚持物质贡献与精神贡献相统一"},{"k":"D","t":"坚持完善自身和贡献社会相统一"}],"ans":"ACD","ref":"","extra":[],"explanation":""},{"id":78,"sec":2,"secTitle":"第三专题 人生挑战 积极应对","type":"multi","num":3,"stem":"有人说，任何人都只能在一定的主客观条件下实现价值。这句话说明（ ）","opts":[{"k":"A","t":"实现人生价值要从社会客观条件出发"},{"k":"B","t":"实现人生价值要从个体自身条件出发"},{"k":"C","t":"要不断增强实现人生价值的能力和本领"},{"k":"D","t":"人生价值制约人生目的和人生态度的选择"}],"ans":"ABC","ref":"","extra":[],"explanation":""},{"id":79,"sec":2,"secTitle":"第三专题 人生挑战 积极应对","type":"multi","num":4,"stem":"历史唯物主义关于人民群众创造历史的理论反映到人生目的上，必须是（ ）","opts":[{"k":"A","t":"为人民服务"},{"k":"B","t":"为绝大多数人谋利益"},{"k":"C","t":"为个人和全家求温饱"},{"k":"D","t":"为千千万万劳动人民服务"}],"ans":"ABD","ref":"","extra":[],"explanation":""},{"id":80,"sec":2,"secTitle":"第三专题 人生挑战 积极应对","type":"multi","num":5,"stem":"人生目的决定着一个人（ ）","opts":[{"k":"A","t":"走什么样的人生道路"},{"k":"B","t":"持什么样的人生态度"},{"k":"C","t":"选择什么样的人生价值标准"},{"k":"D","t":"用怎样的世界观去观察和对待人生问题"}],"ans":"ABC","ref":"","extra":[],"explanation":""},{"id":81,"sec":2,"secTitle":"第三专题 人生挑战 积极应对","type":"multi","num":6,"stem":"马克思说：“作为确定的人，现实的人，你就有规定、就有使命，就有任务，至于你是否意识到这一点，那是无所谓的。”这里说的确定的人，现实的人的规定、使命、任务，就是指人生的（ ）","opts":[{"k":"A","t":"目的"},{"k":"B","t":"目标"},{"k":"C","t":"责任"},{"k":"D","t":"使命"}],"ans":"CD","ref":"","extra":[],"explanation":""},{"id":82,"sec":2,"secTitle":"第三专题 人生挑战 积极应对","type":"multi","num":7,"stem":"人生价值内在包含有（ ）","opts":[{"k":"A","t":"自我价值"},{"k":"B","t":"个人荣誉"},{"k":"C","t":"社会贡献"},{"k":"D","t":"社会价值"}],"ans":"AD","ref":"","extra":[],"explanation":""},{"id":83,"sec":2,"secTitle":"第三专题 人生挑战 积极应对","type":"multi","num":8,"stem":"关于幸福观的理解，正确的是（ ）","opts":[{"k":"A","t":"幸福是一个总体性的范畴，意味着人总体上生活得美好"},{"k":"B","t":"个人的幸福要靠自己奋斗，与他人无关"},{"k":"C","t":"幸福的实现，需要一定的物质条件"},{"k":"D","t":"精神生活的充实是幸福生活更重要的方面"}],"ans":"ACD","ref":"","extra":[],"explanation":""},{"id":84,"sec":2,"secTitle":"第三专题 人生挑战 积极应对","type":"multi","num":9,"stem":"哪些思想代表了人类社会迄今为止最先进的人生追求。（ ）","opts":[{"k":"A","t":"人生在世，吃喝玩乐"},{"k":"B","t":"生当作人杰，死亦为鬼雄"},{"k":"C","t":"服务人民，奉献社会"},{"k":"D","t":"追逐名利"}],"ans":"BC","ref":"","extra":[],"explanation":""},{"id":85,"sec":2,"secTitle":"第三专题 人生挑战 积极应对","type":"multi","num":10,"stem":"《中共中央关于制定国民经济和社会发展第十五个五年规划的建议》提出要健全各类要素由市场评价贡献、按贡献决定报酬的初次分配机制，促进（ ）。","opts":[{"k":"A","t":"多劳者多得"},{"k":"B","t":"技高者多得"},{"k":"C","t":"创新者多得"},{"k":"D","t":"不劳者不得"}],"ans":"ABC","ref":"","extra":[],"explanation":""},{"id":86,"sec":2,"secTitle":"第三专题 人生挑战 积极应对","type":"judge","num":1,"stem":"人生价值评价的客观标准是对知识的掌握，也就是说谁掌握的知识多，谁的人生价值就大。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":87,"sec":2,"secTitle":"第三专题 人生挑战 积极应对","type":"judge","num":2,"stem":"“主观为自己，客观为别人”也是一种积极的人生价值观。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":88,"sec":2,"secTitle":"第三专题 人生挑战 积极应对","type":"judge","num":3,"stem":"服务祖国和人民与实现自身价值是统一的。（ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":89,"sec":2,"secTitle":"第三专题 人生挑战 积极应对","type":"judge","num":4,"stem":"在社会主义市场经济条件下，既然价值观念存在多种多样性，那么价值导向也应该是多元的。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":90,"sec":2,"secTitle":"第三专题 人生挑战 积极应对","type":"judge","num":5,"stem":"任何个人的个体性都打上了深深的“社会性”的烙印。（ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":91,"sec":2,"secTitle":"第三专题 人生挑战 积极应对","type":"judge","num":6,"stem":"享受个人权利是承担社会责任的先决条件。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":92,"sec":2,"secTitle":"第三专题 人生挑战 积极应对","type":"judge","num":7,"stem":"所谓反对拜金主义，就是要坚持中国传统道德，鄙视金钱，因为孔子说:”君子喻于义，小人喻于利”。 （ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":93,"sec":2,"secTitle":"第三专题 人生挑战 积极应对","type":"judge","num":8,"stem":"反对个人主义，就是在任何时候，都把集体利益置于个人利益之上。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":94,"sec":2,"secTitle":"第三专题 人生挑战 积极应对","type":"judge","num":9,"stem":"拜金主义、享乐主义和极端个人主义人生观都没有把握个人与社会的正确关系。（ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":95,"sec":2,"secTitle":"第三专题 人生挑战 积极应对","type":"judge","num":10,"stem":"幸福是相对的，不同的人有不同的幸福观。（ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":96,"sec":2,"secTitle":"第三专题 人生挑战 积极应对","type":"short","num":1,"stem":"如何正确认识和处理人生矛盾？","opts":[],"ans":"","ref":"1.如何正确认识和处理人生矛盾？\n① 正确看待得与失。\n② 正确看待苦与乐。\n③ 正确看待顺与逆。\n④ 正确看待生与死。\n⑤ 正确看待荣与辱。","extra":[],"explanation":""},{"id":97,"sec":2,"secTitle":"第三专题 人生挑战 积极应对","type":"short","num":2,"stem":"新时代的大学生如何成就出彩人生？","opts":[],"ans":"","ref":"2.新时代的大学生如何成就出彩人生？\n① 与历史同向。\n② 与祖国同行。\n③ 与人民同在。\n④ 在实践中创造有价值的人生。\n一代人有一代人的责任和担当，青春的底色永远离不开奋斗两字。","extra":[],"explanation":""},{"id":98,"sec":2,"secTitle":"第三专题 人生挑战 积极应对","type":"case","num":1,"stem":"材料一：今天，我们的生活条件好了，但奋斗精神一点都不能少，中国青年永久奋斗的好传统一点都不能丢。在实现中华民族伟大复兴的新征程上，必然会有艰巨繁重的任务，必然会有艰难险阻甚至惊涛骇浪，特别需要我们发扬艰苦奋斗精神。奋斗不只是响亮的口号，而是要在做好每一件小事、完成每一项任务、履行每一项职责中见精神。奋斗的道路不会一帆风顺，往往荆棘丛生、充满坎坷。强者，总是从挫折中不断奋起、永不气馁。","opts":[],"ans":"","ref":"新时代是奋斗者的时代，只有奋斗的人生才称得上幸福的人生。请结合材料，谈谈新时代大学生如何创造有意义的人生。\n（1）辩证对待人生矛盾\n正确看待得与失。\n正确看待苦与乐。\n正确看待顺与逆。\n正确看待生与死。\n正确看待荣与辱。\n（2）反对错误人生观\n反对拜金主义\n反对享乐主义\n反对极端个人主义\n（3）成就出彩人生\n与历史同向。\n与祖国同行。\n与人民同在。\n在实践中创造有价值的人生。\n一代人有一代人的责任和担当，青春的底色永远离不开奋斗两字","extra":["——摘自习近平在纪念五四运动100周年大会上的讲话请","新时代是奋斗者的时代，只有奋斗的人生才称得上幸福的人生。请结合材料，谈谈新时代大学生如何创造有意义的人生。"],"explanation":""},{"id":99,"sec":3,"secTitle":"第四专题 理想信念 精神之“钙”","type":"single","num":1,"stem":"“饥寒的年代里，理想是温饱;温饱的年代里，理想是文明;离乱的年代里，理想是安定;安定的年代里，理想是繁荣。”这首诗反映了理想的（ ）。","opts":[{"k":"A","t":"可能性"},{"k":"B","t":"时代性"},{"k":"C","t":"实践性"},{"k":"D","t":"超越性"}],"ans":"B","ref":"","extra":[],"explanation":""},{"id":100,"sec":3,"secTitle":"第四专题 理想信念 精神之“钙”","type":"single","num":2,"stem":"抗日女英雄赵一曼在被捕后，无论敌人如何严刑拷打，用尽残忍至极的手段都不肯屈服，痛的几次昏了过去，仍坚贞不屈说：“我的目的，我的主义，我的信念，就是反满抗日。”这充分体现出信念的（ ）。","opts":[{"k":"A","t":"执着性"},{"k":"B","t":"层次性"},{"k":"C","t":"多样性"},{"k":"D","t":"妥协性"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":101,"sec":3,"secTitle":"第四专题 理想信念 精神之“钙”","type":"single","num":3,"stem":"人的精神世界的核心是（ ）。","opts":[{"k":"A","t":"宗教信仰"},{"k":"B","t":"理想信念"},{"k":"C","t":"科学思想"},{"k":"D","t":"美好爱情"}],"ans":"B","ref":"","extra":[],"explanation":""},{"id":102,"sec":3,"secTitle":"第四专题 理想信念 精神之“钙”","type":"single","num":4,"stem":"（ ）是中国特色社会主义最本质的特征","opts":[{"k":"A","t":"马克思主义"},{"k":"B","t":"公有制"},{"k":"C","t":"改革开放"},{"k":"D","t":"中国共产党的领导"}],"ans":"D","ref":"","extra":[],"explanation":""},{"id":103,"sec":3,"secTitle":"第四专题 理想信念 精神之“钙”","type":"single","num":5,"stem":"以下关于理想的表述错误的是（ ）","opts":[{"k":"A","t":"理想同任何一种社会意识形式一样，都是一定时代的产物，都带着特定历史时代的烙印。"},{"k":"B","t":"理想是多方面和多类型的。"},{"k":"C","t":"理想是信念的保障。"},{"k":"D","t":"理想因其远大而为理想。"}],"ans":"C","ref":"","extra":[],"explanation":""},{"id":104,"sec":3,"secTitle":"第四专题 理想信念 精神之“钙”","type":"single","num":6,"stem":"现阶段我国各族人民建设中国特色社会主义的共同理想和我们党建立共产主义社会的最高理想，属于人生理想中（ ）的内容。","opts":[{"k":"A","t":"道德理想"},{"k":"B","t":"职业理想"},{"k":"C","t":"生活理想"},{"k":"D","t":"社会政治理想"}],"ans":"D","ref":"","extra":[],"explanation":""},{"id":105,"sec":3,"secTitle":"第四专题 理想信念 精神之“钙”","type":"single","num":7,"stem":"（ ）是人们在一定的认识基础上确立的对某种思想或事物坚信不疑并身体力行的精神状态。","opts":[{"k":"A","t":"意念"},{"k":"B","t":"理想"},{"k":"C","t":"信念"},{"k":"D","t":"梦想"}],"ans":"C","ref":"","extra":[],"explanation":""},{"id":106,"sec":3,"secTitle":"第四专题 理想信念 精神之“钙”","type":"single","num":8,"stem":"信念的最高层次是( )。","opts":[{"k":"A","t":"道德"},{"k":"B","t":"意识"},{"k":"C","t":"理想"},{"k":"D","t":"信仰"}],"ans":"D","ref":"","extra":[],"explanation":""},{"id":107,"sec":3,"secTitle":"第四专题 理想信念 精神之“钙”","type":"multi","num":1,"stem":"以下关于共产主义社会的论述，正确的是（ ）","opts":[{"k":"A","t":"共产主义社会是物质财富极大丰富、实现按需分配、人的精神境界极大提高、每个人自由而全面发展的社会。"},{"k":"B","t":"共产主义只有在社会主义社会充分发展和高度发达的基础上才能实现。"},{"k":"C","t":"共产主义社会就是楼上楼下，电灯电话。"},{"k":"D","t":"共产主义社会是马克思预测的未来社会的理想状态。"}],"ans":"ABD","ref":"","extra":[],"explanation":""},{"id":108,"sec":3,"secTitle":"第四专题 理想信念 精神之“钙”","type":"multi","num":2,"stem":"信念具有（ ）等特征。","opts":[{"k":"A","t":"支撑性"},{"k":"B","t":"多样性"},{"k":"C","t":"执着性"},{"k":"D","t":"现实性"}],"ans":"ABC","ref":"","extra":[],"explanation":""},{"id":109,"sec":3,"secTitle":"第四专题 理想信念 精神之“钙”","type":"multi","num":3,"stem":"改革开放以来我们取得一切成绩和进步的根本原因，归结起来就是：（ ）","opts":[{"k":"A","t":"开辟了中国特色社会主义道路"},{"k":"B","t":"形成了中国特色社会主义理论体系"},{"k":"C","t":"确立了中国特色社会主义制度"},{"k":"D","t":"发展了中国特色社会主义文化"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":110,"sec":3,"secTitle":"第四专题 理想信念 精神之“钙”","type":"multi","num":4,"stem":"实现中华民族伟大复兴，是中华民族近代以来最伟大的梦想。这个梦想，就是要实现（ ）。","opts":[{"k":"A","t":"国家富强"},{"k":"B","t":"社会和谐"},{"k":"C","t":"民族振兴"},{"k":"D","t":"人民幸福"}],"ans":"ACD","ref":"","extra":[],"explanation":""},{"id":111,"sec":3,"secTitle":"第四专题 理想信念 精神之“钙”","type":"multi","num":5,"stem":"下列对于理想的表述正确的是（ ）。","opts":[{"k":"A","t":"理想是人们在实践中形成的"},{"k":"B","t":"理想具有实现的可能性"},{"k":"C","t":"理想是对未来社会和自身发展目标的向往与追求"},{"k":"D","t":"理想集中体现出人们的世界观、人生观和价值观"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":112,"sec":3,"secTitle":"第四专题 理想信念 精神之“钙”","type":"multi","num":6,"stem":"理想是人们的（ ）在奋斗目标上的集中体现。","opts":[{"k":"A","t":"道德观"},{"k":"B","t":"世界观"},{"k":"C","t":"价值观"},{"k":"D","t":"人生观"}],"ans":"BCD","ref":"","extra":[],"explanation":""},{"id":113,"sec":3,"secTitle":"第四专题 理想信念 精神之“钙”","type":"judge","num":1,"stem":"共产主义是现实运动和长远目标相统一的过程。（ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":114,"sec":3,"secTitle":"第四专题 理想信念 精神之“钙”","type":"judge","num":2,"stem":"所有的信念都是科学的。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":115,"sec":3,"secTitle":"第四专题 理想信念 精神之“钙”","type":"judge","num":3,"stem":"马克思主义诞生于19世纪，现在21世纪，俨然是过时的。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":116,"sec":3,"secTitle":"第四专题 理想信念 精神之“钙”","type":"judge","num":4,"stem":"理想具有时代性、超越性和实践性。（ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":117,"sec":3,"secTitle":"第四专题 理想信念 精神之“钙”","type":"judge","num":5,"stem":"艰苦奋斗是实现理想的重要条件。（ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":118,"sec":3,"secTitle":"第四专题 理想信念 精神之“钙”","type":"short","num":1,"stem":"简述理想信念对大学生成长成才的重要意义。","opts":[],"ans":"","ref":"1.简述理想信念对大学生成长成才的重要意义。\n（1）理想信念昭示奋斗目标。\n（2）理想信念催生前进动力。\n（3）理想信念提供精神支柱。\n（4）理想信念提高精神境界。","extra":[],"explanation":""},{"id":119,"sec":3,"secTitle":"第四专题 理想信念 精神之“钙”","type":"short","num":2,"stem":"为什么要信仰马克主义？","opts":[],"ans":"","ref":"2.为什么要信仰马克主义？\n（1）马克思主义是我们认识世界、改造世界的强大思想武器。\n（2）马克思主义是科学的理论，创造性地揭示了人类社会发展规律。\n（3）马克思主义是人民的理论，第一次创立了人民实现自身解放的思想体系。\n（4）马克思主义是实践的理论，指引着人民改造世界的行动。\n（5）马克思主义是不断发展的开放的理论，始终站在时代前沿。","extra":[],"explanation":""},{"id":120,"sec":3,"secTitle":"第四专题 理想信念 精神之“钙”","type":"case","num":1,"stem":"阅读以下材料，回答问题：","opts":[],"ans":"","ref":"请回答：\n(1)结合材料，谈谈理想信念的特征。\n(2)结合材料，联系实际，谈谈这则材料给你的启示。\n（1) 理想作为一种精神现象，是人们在实践中形成的、有实现可能性的、对未来社会和自身发展目标的向往与追求，是人们的世界观、人生观和价值观在奋斗目标上的集中体现。理想具有超越性、实践性、时代性。\n信念是认知、情感和意志的有机统一体，是人们在一定的认识基础上确立的对某种思想或事物坚信不疑并身体力行的心理态度和精神状态，它是人们追求理想的强大动力，会使人们坚贞不渝、百折不挠地追求自己的理想。信念具有执着性、支撑性、多样性。\n材料中南仁东先生在1993年便确立了建立中国的大射电望远镜，通过二十多年的不断实践探索，直到2016年终于实现，这体现了理想的超越性与实践性。同时，这个理想的提出是由于大会上的科学家们认为在当下，在全球电波环境继续恶化之前，需要建造新一代射电望远镜，接收更多来自外太空的讯息，这是理想时代性的体现。此外，材料中南仁东先生无论遇到什么困难都从未停止，这体现了信念的执着性和支撑性。\n（2）可以从理想信念的定义、特征、关系、重要意义以及信仰、信念、信心等多方面分析，言之有理即可","extra":["红军长征的伟大胜利之路，是依靠坚定的革命意志走出来的。长征期间，面对异乎寻常的艰难曲折，党和红军信念如磐，在枪林弹雨中向死而生，在生存极限中绝境求生，在千锤百炼中浴火重生，展现出百折不挠、一往无前、英勇战斗、视死如归的崇高革命精神。用钢铁意志武装起来的共产党员和红军将士，挨饿受冻不拿群众一针一线，截掉伤腿还誓要爬到陕北，奏响了一曲曲感天动地的英雄凯歌。历史雄辩地证明，革命理想、革命信念能够迸发出克顽敌、撼山岳的无穷力量，具有崇高理想和坚定信念的队伍是不可战胜的。——习近平：在纪念中国工农红军长征胜利90周年大会上的讲话节选。","请回答：","(1)结合材料，谈谈理想信念的特征。","(2)结合材料，联系实际，谈谈这则材料给你的启示。"],"explanation":""},{"id":121,"sec":4,"secTitle":"第五专题 青春梦想 实践放飞","type":"single","num":1,"stem":"在整个理想体系中，（ ）是最根本、最重要的。","opts":[{"k":"A","t":"职业理想"},{"k":"B","t":"道德理想"},{"k":"C","t":"个人理想"},{"k":"D","t":"社会理想"}],"ans":"D","ref":"","extra":[],"explanation":""},{"id":122,"sec":4,"secTitle":"第五专题 青春梦想 实践放飞","type":"single","num":2,"stem":"中国民主革命的先行者孙中山曾激励广大青年，要立志（ ），不要立志做大官。","opts":[{"k":"A","t":"做大事"},{"k":"B","t":"当高远"},{"k":"C","t":"须谨慎"},{"k":"D","t":"须践行"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":123,"sec":4,"secTitle":"第五专题 青春梦想 实践放飞","type":"single","num":3,"stem":"关于理想与现实的关系的表述错误的是（ ）.","opts":[{"k":"A","t":"理想来源于现实"},{"k":"B","t":"理想可以脱离现实而存在"},{"k":"C","t":"理想与现实是对立统一的"},{"k":"D","t":"理想是未来的现实"}],"ans":"B","ref":"","extra":[],"explanation":""},{"id":124,"sec":4,"secTitle":"第五专题 青春梦想 实践放飞","type":"single","num":4,"stem":"( )是实现理想的重要条件,是我们党的传家宝。","opts":[{"k":"A","t":"乐观向上"},{"k":"B","t":"冥思苦想"},{"k":"C","t":"艰苦奋斗"},{"k":"D","t":"刻苦钻研"}],"ans":"C","ref":"","extra":[],"explanation":""},{"id":125,"sec":4,"secTitle":"第五专题 青春梦想 实践放飞","type":"single","num":5,"stem":"远大的志向如太阳，唯其大，才有永不枯竭的热能；如灯塔，唯其高，才能照亮前进的航程。因此，我们要注意，（ ）.","opts":[{"k":"A","t":"立志要务实"},{"k":"B","t":"敢于担当"},{"k":"C","t":"知行合一"},{"k":"D","t":"立鸿鹄志，做奋斗者"}],"ans":"D","ref":"","extra":[],"explanation":""},{"id":126,"sec":4,"secTitle":"第五专题 青春梦想 实践放飞","type":"single","num":6,"stem":"下列关于艰苦奋斗的认识不正确的是（ ）。","opts":[{"k":"A","t":"艰苦奋斗是我们的传家宝"},{"k":"B","t":"艰苦奋斗是实现理想的重要条件"},{"k":"C","t":"艰苦奋斗精神已经过时了"},{"k":"D","t":"艰苦奋斗是成就人生事业不可或缺的条件"}],"ans":"C","ref":"","extra":[],"explanation":""},{"id":127,"sec":4,"secTitle":"第五专题 青春梦想 实践放飞","type":"single","num":7,"stem":"个人理想与社会理想的关系实质是（ ）。","opts":[{"k":"A","t":"个人与社会矛盾的体现"},{"k":"B","t":"社会对个人的支撑体现"},{"k":"C","t":"个人与社会关系在理想层面的反映"},{"k":"D","t":"社会与个人互动关系的体现"}],"ans":"C","ref":"","extra":[],"explanation":""},{"id":128,"sec":4,"secTitle":"第五专题 青春梦想 实践放飞","type":"single","num":8,"stem":"个人理想的实现，必须以（ ）的实现为前提和基础。","opts":[{"k":"A","t":"社会理想"},{"k":"B","t":"社会主义理想"},{"k":"C","t":"共产主义理想"},{"k":"D","t":"共同理想"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":129,"sec":4,"secTitle":"第五专题 青春梦想 实践放飞","type":"multi","num":1,"stem":"理想和现实是一对矛盾，它们之间的关系既对立又统一。下面表述错误的是（ ）。","opts":[{"k":"A","t":"理想等同于现实，是可以立即实现的"},{"k":"B","t":"理想源于现实，在将来又会变成新的现实"},{"k":"C","t":"理想是对现实随心所欲的想象"},{"k":"D","t":"理想是完美的，现实是有缺陷的"}],"ans":"ACD","ref":"","extra":[],"explanation":""},{"id":130,"sec":4,"secTitle":"第五专题 青春梦想 实践放飞","type":"multi","num":2,"stem":"大学生肩负实现中华民族伟大复兴的历史重任，只有把实现理想的道路建立在脚踏实地的奋斗上，才能放飞青春梦想，实现人生理想。因此，大学生应当做到（ ）。","opts":[{"k":"A","t":"立鸿鹄志，做奋斗者"},{"k":"B","t":"心怀“国之大者”，敢于担当"},{"k":"C","t":"自觉躬身实践，知行合一"},{"k":"D","t":"立志须现实"}],"ans":"ABC","ref":"","extra":[],"explanation":""},{"id":131,"sec":4,"secTitle":"第五专题 青春梦想 实践放飞","type":"multi","num":3,"stem":"关于艰苦奋斗的论述正确的是（ ）","opts":[{"k":"A","t":"人类的美好理想，都不可能唾手可得，都离不开筚路蓝缕、手胼足胝的艰苦奋斗。"},{"k":"B","t":"—个没有艰苦奋斗精神作支撑的民族，是难以自立自强的。"},{"k":"C","t":"艰苦奋斗的精神是永远不会过时的。"},{"k":"D","t":"我们的国家，我们的民族，从积贫积弱一步一步走到今天的发展繁荣,靠的就是一代又一代人的艰苦奋斗。"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":132,"sec":4,"secTitle":"第五专题 青春梦想 实践放飞","type":"multi","num":4,"stem":"“十五五”时期我国发展环境面临深刻复杂变化。从国内看，我国经济（ ），长期向好的支撑条件和基本趋势没有变。","opts":[{"k":"A","t":"基础稳"},{"k":"B","t":"优势多"},{"k":"C","t":"韧性强"},{"k":"D","t":"潜能大"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":133,"sec":4,"secTitle":"第五专题 青春梦想 实践放飞","type":"multi","num":5,"stem":"大学生在处理理想与现实的关系时要防止（ ）的错误倾向。","opts":[{"k":"A","t":"以现实否定理想"},{"k":"B","t":"直面现实"},{"k":"C","t":"以理想否定现实"},{"k":"D","t":"超越现实"}],"ans":"AC","ref":"","extra":[],"explanation":""},{"id":134,"sec":4,"secTitle":"第五专题 青春梦想 实践放飞","type":"multi","num":6,"stem":"下列名言警句说明“自觉躬身实践”的有（ ）。","opts":[{"k":"A","t":"生于忧患，死于安乐"},{"k":"B","t":"九层之台，起于垒土"},{"k":"C","t":"千里之行，始于足下"},{"k":"D","t":"合抱之木，生于毫末"}],"ans":"BCD","ref":"","extra":[],"explanation":""},{"id":135,"sec":4,"secTitle":"第五专题 青春梦想 实践放飞","type":"judge","num":1,"stem":"每一个青年的前途离不开国家的前途，没有国家的前途也就没有青年的前途。（ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":136,"sec":4,"secTitle":"第五专题 青春梦想 实践放飞","type":"judge","num":2,"stem":"艰苦奋斗是老一辈的事，当代青年不需要艰苦奋斗。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":137,"sec":4,"secTitle":"第五专题 青春梦想 实践放飞","type":"judge","num":3,"stem":"个人理想只有同国家的前途、民族的命运相结合，个人的向往和追求只有同社会的需要和人民的利益相一致，才可能变为现实。（ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":138,"sec":4,"secTitle":"第五专题 青春梦想 实践放飞","type":"judge","num":4,"stem":"大学生肩负实现中华民族伟大复兴的中国梦的历史责任，只有把实现理想的道路建立在脚踏实地的奋斗上，才能放飞青春梦想，实现人生理想。（ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":139,"sec":4,"secTitle":"第五专题 青春梦想 实践放飞","type":"judge","num":5,"stem":"艰苦奋斗是实现理想的重要条件。（ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":140,"sec":4,"secTitle":"第五专题 青春梦想 实践放飞","type":"short","num":1,"stem":"如何科学地把握理想与现实的辩证统一？","opts":[],"ans":"","ref":"1.如何科学地把握理想与现实的辩证统一？\n（1）辩证看待理想与现实的矛盾。理想与现实是对立统一的关系。\n（2）理想和现实存在着对立的一面，二者的矛盾与冲突，属于“应然”和“实然”的矛盾。\n（3）理想与现实又是统一的。理想受现实的规定和制约，是在对现实认识的基础上发展起来的。一方面，现实中包含着理想的因素，孕育着理想的发展；另一方面，理想中也包含着现实，既包含着现实中必然发展的因素，又包含着由理想转化为现实的条件，在一定的条件下，理想就可以转化为未来的现实。","extra":[],"explanation":""},{"id":141,"sec":4,"secTitle":"第五专题 青春梦想 实践放飞","type":"short","num":2,"stem":"简述个人理想与社会理想的关系。","opts":[],"ans":"","ref":"2.简述个人理想与社会理想的关系。\n（1）个人理想以社会理想为指引。\n（2）社会理想是对个人理想的凝练和升华。\n（3）得其大者可以兼其小。","extra":[],"explanation":""},{"id":142,"sec":4,"secTitle":"第五专题 青春梦想 实践放飞","type":"case","num":1,"stem":"青年强，则国家强。当代中国青年生逢其时，施展才干的舞台无比广阔，实现梦想的前景无比光明。全党要把青年工作作为战略性工作来抓，用党的科学理论武装青年，用党的初心使命感召青年，做青年朋友的知心人、青年工作的热心人、青年群众的引路人。广大青年要坚定不移听党话、跟党走，怀抱梦想又脚踏实地，敢想敢为又善作善成，立志做有理想、敢担当、能吃苦、肯奋斗的新时代好青年，让青春在全面建设社会主义现代化国家的火热实践中绽放绚丽之花。","opts":[],"ans":"","ref":"新时代的中国青年要以实现中华民族伟大复兴为己任，结合材料分析青年应如何在实现中国梦的实践中放飞青春梦想。\n青年人肩负着实现中华民族伟大复兴的中国梦的历史重任，只有把实现理想的道路建立在脚踏实地的奋斗上，才能在实现中国梦的实践中放飞青春梦想，实现人生理想。\n（1）立鸿鹄志，做奋斗者。青年志存高远，就能激发奋进潜力，青春岁月就不会像无舵之舟漂泊不定。树雄心、立壮志，是关系大学生一生前途命运的重大课题。\n（2）心怀“国之大者”，敢于担当。新时代的大学生应该肩负历史使命，把个人命运与国家和人民的命运联系在一起，立为国奉献之志，立为民服务之志，让青春在为祖国和人民利益的不懈奋斗中绽放绚丽之花。\n（3）自觉躬身实践，知行合一。崇高理想的实现需要一点一滴地奋斗，需要在实干中成就。大学生要牢记“空谈误国、实干兴邦”，志存高远、脚踏实地、埋头苦干，充分展现自己的抱负和激情，在“真刀真枪”的实干中成就一番事业.","extra":["——习近平《高举中国特色社会主义伟大旗帜 为全面建设社会主义现代化国家而团结奋斗》——在中国共产党第二十次全国代表大会上的报告, 2022年10月16日","新时代的中国青年要以实现中华民族伟大复兴为己任，结合材料分析青年应如何在实现中国梦的实践中放飞青春梦想。"],"explanation":""},{"id":143,"sec":5,"secTitle":"第六专题 中国精神 代代相传","type":"single","num":1,"stem":"科学家杨叔子院士有一句名言：一个国家没有科学技术，一打就垮；然而，一个国家没有民族精神，不打就垮。这生动说明了( )是凝聚中国力量的精神纽带。","opts":[{"k":"A","t":"传统文化"},{"k":"B","t":"中国精神"},{"k":"C","t":"现代文化"},{"k":"D","t":"创新精神"}],"ans":"B","ref":"","extra":[],"explanation":""},{"id":144,"sec":5,"secTitle":"第六专题 中国精神 代代相传","type":"single","num":2,"stem":"孔子所说“一箪食，一瓢饮，在陋巷，人不堪其忧，回也不改其乐”的精神追求是（ ）","opts":[{"k":"A","t":"对理想的不懈追求上"},{"k":"B","t":"对道德修养和道德教化的重视上"},{"k":"C","t":"对物质生活与精神生活相互关系的独到理解上"},{"k":"D","t":"对理想人格的推崇"}],"ans":"C","ref":"","extra":[],"explanation":""},{"id":145,"sec":5,"secTitle":"第六专题 中国精神 代代相传","type":"single","num":3,"stem":"以下（ ）不是表现为对矢志不渝的坚守理想。","opts":[{"k":"A","t":"“志士仁人，无求生以害仁，有杀身以成仁”"},{"k":"B","t":"“兼相爱，交相利”"},{"k":"C","t":"“自天子以至于庶人，壹是皆以修身为本”"},{"k":"D","t":"“为天地立心，为生民立命，为往圣继绝学，为万世开太平”"}],"ans":"C","ref":"","extra":[],"explanation":""},{"id":146,"sec":5,"secTitle":"第六专题 中国精神 代代相传","type":"single","num":4,"stem":"下列成语最能体现中华民族精神的核心的是（ ）","opts":[{"k":"A","t":"万众一心，众志成城"},{"k":"B","t":"克勤于邦，可俭于家"},{"k":"C","t":"天下兴亡，匹夫有责"},{"k":"D","t":"夸父逐日，精卫填海"}],"ans":"C","ref":"","extra":[],"explanation":""},{"id":147,"sec":5,"secTitle":"第六专题 中国精神 代代相传","type":"single","num":5,"stem":"（ ）体现了人们对自己祖国的深厚感情，揭示了个人对祖国的依存关系。","opts":[{"k":"A","t":"爱国主义"},{"k":"B","t":"民族精神"},{"k":"C","t":"时代精神"},{"k":"D","t":"改革创新"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":148,"sec":5,"secTitle":"第六专题 中国精神 代代相传","type":"single","num":6,"stem":"时代精神是在新的历史条件下形成和发展的，是体现民族特质、顺应时代潮流的思想观念、行为方式、价值取向、精神风貌和社会风尚的总和。时代精神的核心在于（ ）","opts":[{"k":"A","t":"实事求是"},{"k":"B","t":"与时俱进"},{"k":"C","t":"改革创新"},{"k":"D","t":"艰苦奋斗"}],"ans":"C","ref":"","extra":[],"explanation":""},{"id":149,"sec":5,"secTitle":"第六专题 中国精神 代代相传","type":"single","num":7,"stem":"都江堰设计巧妙，成效卓著，是闻名世界的水利工程，在2000多年中持续使用，体现的中国精神内涵是（ ）。","opts":[{"k":"A","t":"伟大创造精神"},{"k":"B","t":"伟大奋斗精神"},{"k":"C","t":"伟大团结精神"},{"k":"D","t":"伟大梦想精神"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":150,"sec":5,"secTitle":"第六专题 中国精神 代代相传","type":"single","num":8,"stem":"2026年10月22日，习近平总书记在纪念中国工农红军长征胜利（ ）周年大会上的讲话中强调：红军长征这一惊天动地的革命壮举，在我们党、国家、军队历史上具有伟大意义，对中华民族伟大复兴进程产生了深远影响。（ ）。","opts":[{"k":"A","t":"90"},{"k":"B","t":"100"},{"k":"C","t":"95"},{"k":"D","t":"80"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":151,"sec":5,"secTitle":"第六专题 中国精神 代代相传","type":"multi","num":1,"stem":"伟大建党精神是（ ）","opts":[{"k":"A","t":"坚持真理、坚守理想"},{"k":"B","t":"践行初心、担当使命"},{"k":"C","t":"不怕牺牲、英勇斗争"},{"k":"D","t":"对党忠诚、不负人民"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":152,"sec":5,"secTitle":"第六专题 中国精神 代代相传","type":"multi","num":2,"stem":"实现中华民族伟大复兴的中国梦，必须弘扬中国精神，这就是以（ ）为核心的民族精神和以（ ）为核心的时代精神。","opts":[{"k":"A","t":"爱国主义"},{"k":"B","t":"社会主义"},{"k":"C","t":"改革创新"},{"k":"D","t":"公平主义"}],"ans":"AC","ref":"","extra":[],"explanation":""},{"id":153,"sec":5,"secTitle":"第六专题 中国精神 代代相传","type":"multi","num":3,"stem":"鲁迅曾说:“没有民魂是值得宝贵的，没有他发扬起来，中国才有真进步。”实现中国梦必须弘扬中国精神，中国精神是兴国强国之魂是（ ）","opts":[{"k":"A","t":"激发创新创造的精神动力"},{"k":"B","t":"凝聚中国力量的精神纽带"},{"k":"C","t":"推进复兴伟业的精神支柱"},{"k":"D","t":"政治文明建设的重要内容"}],"ans":"ABC","ref":"","extra":[],"explanation":""},{"id":154,"sec":5,"secTitle":"第六专题 中国精神 代代相传","type":"multi","num":4,"stem":"时代精神与民族精神的关系表现在（ ）","opts":[{"k":"A","t":"都是中华民族赖以生存和发展的精神支撑"},{"k":"B","t":"都是中国精神的重要组成部分"},{"k":"C","t":"民族精神是时代精神的时代性体现"},{"k":"D","t":"两者紧密关联"}],"ans":"ABD","ref":"","extra":[],"explanation":""},{"id":155,"sec":5,"secTitle":"第六专题 中国精神 代代相传","type":"multi","num":5,"stem":"精神所在，就是力量所在。伟大长征精神充分彰显了（ ）。","opts":[{"k":"A","t":"忠诚的力量"},{"k":"B","t":"真理的力量"},{"k":"C","t":"正义的力量"},{"k":"D","t":"团结的力量"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":156,"sec":5,"secTitle":"第六专题 中国精神 代代相传","type":"judge","num":1,"stem":"检验一个人对祖国的忠诚程度的试金石是对社会的贡献。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":157,"sec":5,"secTitle":"第六专题 中国精神 代代相传","type":"judge","num":2,"stem":"时代精神的核心是爱国主义。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":158,"sec":5,"secTitle":"第六专题 中国精神 代代相传","type":"judge","num":3,"stem":"新时代爱国主义的鲜明主题是实现中华民族伟大复兴。（ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":159,"sec":5,"secTitle":"第六专题 中国精神 代代相传","type":"judge","num":4,"stem":"科学没有国界，但科学家有祖国。（ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":160,"sec":5,"secTitle":"第六专题 中国精神 代代相传","type":"judge","num":5,"stem":"不在乎大国崛起，只在乎小民尊严。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":161,"sec":5,"secTitle":"第六专题 中国精神 代代相传","type":"short","num":1,"stem":"简述中国精神的科学内涵。","opts":[],"ans":"","ref":"1.简述中国精神的科学内涵。\n中国精神，就是以爱国主义为核心的民族精神和以改革创新为核心的时代精神，是兴国强国之魂。大力弘扬中国精神，培育中华民族共同的精神家园，既需要大力弘扬以爱国主义为核心的伟大民族精神，也需要大力弘扬以改革创新为核心的伟大时代精神。","extra":[],"explanation":""},{"id":162,"sec":5,"secTitle":"第六专题 中国精神 代代相传","type":"short","num":2,"stem":"简述民族精神和时代精神的辩证统一。","opts":[],"ans":"","ref":"2.简述民族精神和时代精神的辩证统一。\n民族精神与时代精神紧密关联，都是一个民族赖以生存和发展的精神支撑。民族精神是时代精神形成的重要基础和依托，时代精神是民族精神的时代体现，牵引着民族精神的发展方向，赋予民族精神以时代内涵，随着历史的发展，时代精神逐步融为民族精神之中。","extra":[],"explanation":""},{"id":163,"sec":5,"secTitle":"第六专题 中国精神 代代相传","type":"case","num":1,"stem":"材料1：2017年上映的《战狼2》讲述了被“开除军籍”的主人公冷锋卷入了一场非洲国家叛乱，本可以安全撤离，却因无法忘记曾经为军人的使命，孤身犯险冲回沦陷区，带领身陷屠杀中的同胞和难民，展开生死逃亡。","opts":[],"ans":"","ref":"（1）上述案例共同表现出了什么情感？\n（2）看过上述电影后，你有什么启示和感悟？\n（1）上述案例表现出了我们所共有的爱国主义，爱国主义体现了人们对自己祖国的深厚感情，揭示了个人对祖国的依存关系，是人们对自己家园以及民族和文化的归属感、认同感、尊严感与荣誉感的统一。这种情感表现出爱国是一种奉献，祖国人民的利益高于一切，爱国是一种信念，是发自内心的、最真挚的感情。爱国的具体表现为：爱祖国大好河山；爱自己的骨肉同胞；爱祖国的灿烂文化；爱自己的国家。\n（2）①可结合改革开放四十周年，我国取得的辉煌成就，强烈地感受到了对祖国的认同感、自豪感，由此激发学生的爱国情感，为实现中华民族的伟大复兴而奋斗。\n②可结合家是最小国，国是千万家的角度，让人民感受到不论身在何处，你的背后都有一个强大的祖国支撑着你保护着你，我们个人的命运和国家的命运是紧紧联系在一起的，，我们每个人的发展时刻同国家的发展进步紧密关联。\n③可从中国人民解放军不顾个人的生命安危，保卫国家保卫人民角度来看看军人的爱国情怀，——是不惧生死地战斗！“苟利国家生死以，岂因祸福避趋之”，为了民族独立、人民解放、国家安宁、主权完整，中国青年怀着深厚的爱国情怀踊跃参军，前赴后继地投入硝烟弥漫的战场，与敌人展开了殊死搏斗，他们不惧生死、英勇善战，取得了一次又一次的胜利！。”","extra":["材料2：2018年院线火热上映的《红海行动》获得了广泛的好评，以“也门撤侨”事件为背景，讲述了中国海军蛟龙突击队奉命成功执行撤侨任务。","材料3：2018年3月2日上映的记录片《厉害了，我的国》将近几年中国的发展和成就，第一次用纪录片的形式在电影院里用90分钟展示给大家，为我们诠释自党的十八大以来中国取得了改革开放和社会主义现代化建设的历史性成就。","（1）上述案例共同表现出了什么情感？","（2）看过上述电影后，你有什么启示和感悟？"],"explanation":""},{"id":164,"sec":6,"secTitle":"第七专题 忠诚爱国 改革创新","type":"single","num":1,"stem":"“一方水土养一方人”禾苗离土即死，国家无土难存\"。每一个爱国者都会把“保我国土”“爱我家乡”、维护祖国领土的完整和统一，作为自己的神圣使命和义不容辞的责任。它体现了爱国主义的基本内涵是（ ）。","opts":[{"k":"A","t":"爱祖国的灿烂文化"},{"k":"B","t":"爱自己的骨肉同胞"},{"k":"C","t":"爱自己的国家"},{"k":"D","t":"爱祖国的大好河山"}],"ans":"D","ref":"","extra":[],"explanation":""},{"id":165,"sec":6,"secTitle":"第七专题 忠诚爱国 改革创新","type":"single","num":2,"stem":"我国国家安全内涵和外延比历史上任何时候都要丰富，必须坚持（ ）。","opts":[{"k":"A","t":"国家安全意识"},{"k":"B","t":"国际安全观"},{"k":"C","t":"国家利益至上"},{"k":"D","t":"总体国家安全观"}],"ans":"D","ref":"","extra":[],"explanation":""},{"id":166,"sec":6,"secTitle":"第七专题 忠诚爱国 改革创新","type":"single","num":3,"stem":"国家安全的根本是（ ）","opts":[{"k":"A","t":"人民安全"},{"k":"B","t":"政治安全"},{"k":"C","t":"经济安全"},{"k":"D","t":"军事安全"}],"ans":"B","ref":"","extra":[],"explanation":""},{"id":167,"sec":6,"secTitle":"第七专题 忠诚爱国 改革创新","type":"single","num":4,"stem":"（ ）是当代中国最鲜明的特色。","opts":[{"k":"A","t":"改革开放"},{"k":"B","t":"民族复兴"},{"k":"C","t":"爱国主义"},{"k":"D","t":"共产主义"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":168,"sec":6,"secTitle":"第七专题 忠诚爱国 改革创新","type":"single","num":5,"stem":"中国特色社会主义进入新时代。为了大力弘扬爱国主义精神，中共中央、国务院印发了《新时代爱国主义教育实施纲要》，明确规定新时代爱国主义教育的着力点是（ ）。","opts":[{"k":"A","t":"坚持维护祖国统一和民族团结"},{"k":"B","t":"坚持依法治国和以德治国相结合"},{"k":"C","t":"坚持实现中华民族伟大复兴的中国梦"},{"k":"D","t":"坚持立足中国又面向世界"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":169,"sec":6,"secTitle":"第七专题 忠诚爱国 改革创新","type":"single","num":6,"stem":"目前，虽然我国经济总量跃居世界第二，但大而不强、臃肿虚胖体弱问题相当突出，主要体现在（ ）。","opts":[{"k":"A","t":"文化建设落后于经济建设"},{"k":"B","t":"创新能力不强"},{"k":"C","t":"改革力度不大"},{"k":"D","t":"基础科学薄弱"}],"ans":"B","ref":"","extra":[],"explanation":""},{"id":170,"sec":6,"secTitle":"第七专题 忠诚爱国 改革创新","type":"multi","num":1,"stem":"怎样增强改革创新的本领？（ ）","opts":[{"k":"A","t":"实现自我价值"},{"k":"B","t":"夯实创新基础"},{"k":"C","t":"培养创新思维"},{"k":"D","t":"投身创新实践"}],"ans":"BCD","ref":"","extra":[],"explanation":""},{"id":171,"sec":6,"secTitle":"第七专题 忠诚爱国 改革创新","type":"multi","num":2,"stem":"如何维护和推进祖国统一（ ）","opts":[{"k":"A","t":"坚持一个中国的原则"},{"k":"B","t":"推进两岸交流合作"},{"k":"C","t":"促进两岸同胞团结奋斗"},{"k":"D","t":"旗帜鲜明地反对一切损害两岸关系的言行"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":172,"sec":6,"secTitle":"第七专题 忠诚爱国 改革创新","type":"multi","num":3,"stem":"《中共中央关于制定国民经济和社会发展第十五个五年规划的建议》提出要全面提升国际话语权，讲好中国故事，展现（ ）的中国形象。","opts":[{"k":"A","t":"可信"},{"k":"B","t":"可爱"},{"k":"C","t":"可敬"},{"k":"D","t":"可亲"}],"ans":"ABC","ref":"","extra":[],"explanation":""},{"id":173,"sec":6,"secTitle":"第七专题 忠诚爱国 改革创新","type":"multi","num":4,"stem":"处理好民族问题，促进民族团结，意义重大，是（ ）的大事。","opts":[{"k":"A","t":"关系祖国统一和边疆巩固"},{"k":"B","t":"关系民族团结和社会稳定"},{"k":"C","t":"关系国家长治久安和中华民族繁荣昌盛"},{"k":"D","t":"关系世界和平发展"}],"ans":"ABC","ref":"","extra":[],"explanation":""},{"id":174,"sec":6,"secTitle":"第七专题 忠诚爱国 改革创新","type":"multi","num":5,"stem":"党的十八大以来，习近平总书记多次强调，要“促进各民族像石榴籽一样紧紧抱在一起”，这句话还被郑重写入党的十九大报告。“促进各民族像石榴籽一样紧紧抱在一起”旨在（ ）。","opts":[{"k":"A","t":"建设各民族共有精神家园"},{"k":"B","t":"铸牢中华民族共同体意识"},{"k":"C","t":"巩固和发展平等团结互助和谐的社会主义民族关系"},{"k":"D","t":"使各民族在中华民族大家庭中手足相亲、守望相助"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":175,"sec":6,"secTitle":"第七专题 忠诚爱国 改革创新","type":"multi","num":6,"stem":"爱国主义的本质就是坚持（ ）高度统一。","opts":[{"k":"A","t":"爱国"},{"k":"B","t":"爱人民"},{"k":"C","t":"爱党"},{"k":"D","t":"爱社会主义"}],"ans":"ACD","ref":"","extra":[],"explanation":""},{"id":176,"sec":6,"secTitle":"第七专题 忠诚爱国 改革创新","type":"judge","num":1,"stem":"改革创新是中华民族进步的灵魂，是我国兴旺发达的不竭动力，是中国共产党永葆生机的源泉。（ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":177,"sec":6,"secTitle":"第七专题 忠诚爱国 改革创新","type":"judge","num":2,"stem":"必须坚持总体国家安全观，以军事、文化、社会安全为基础。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":178,"sec":6,"secTitle":"第七专题 忠诚爱国 改革创新","type":"judge","num":3,"stem":"一个中国原则是两岸关系的政治基础。（ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":179,"sec":6,"secTitle":"第七专题 忠诚爱国 改革创新","type":"judge","num":4,"stem":"经济全球化条件下谈爱国主义已经不合时宜了。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":180,"sec":6,"secTitle":"第七专题 忠诚爱国 改革创新","type":"judge","num":5,"stem":"国家主体性和人类命运共同体是对立的。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":181,"sec":6,"secTitle":"第七专题 忠诚爱国 改革创新","type":"short","num":1,"stem":"简述新时代爱国主义的基本要求。","opts":[],"ans":"","ref":"1.简述新时代爱国主义的基本要求。\n坚持爱党爱国爱社会主义相统一；维护祖国统一和民族团结；尊重和传承中华民族历史和文化；坚持立足中国又面向世界。","extra":[],"explanation":""},{"id":182,"sec":6,"secTitle":"第七专题 忠诚爱国 改革创新","type":"short","num":2,"stem":"如何做改革创新的生力军。","opts":[],"ans":"","ref":"2.如何做改革创新的生力军。\n新时代的大学生应当以时代使命为己任，增强创新创造的能力和本领，勇做改革创新的实践者，将弘扬改革创新精神贯穿于实践中、体现在行动上。\n（1）树立改革创新的自觉意识。\n①增强改革创新的责任感。\n②树立敢于突破陈规的意识。\n③树立大胆探索未知领域的信心。\n（2）增强改革创新的能力本领。\n①夯实创新基础。\n②培养创新思维。\n③投身创新实践。","extra":[],"explanation":""},{"id":183,"sec":6,"secTitle":"第七专题 忠诚爱国 改革创新","type":"short","num":3,"stem":"简述新时代大学生应如何尊重和传承中华民族历史文化？","opts":[],"ans":"","ref":"3.简述新时代大学生应如何尊重和传承中华民族历史文化？\n作为中华儿女，我们要了解中华民族历史，传承中华文化基因，提升民族自豪感和文化自信心，增强做中国人的志气、骨气、底气。第一，认识到历史文化是一个民族生生不息的丰厚滋养。第二，要旗帜鲜明反对历史虚无主义。新时代大学生要树立大历史观和正确党史观，准确把握党的历史发展的主题主线、主流本质，深刻领悟中国共产党为什么能、马克思主义为什么行、中国特色社会主义为什么好的历史逻辑、理论逻辑、实践逻辑，真正理解历史、把握历史，增强历史自觉和历史自信。","extra":[],"explanation":""},{"id":184,"sec":7,"secTitle":"第八专题 精神指引 价值遵循","type":"single","num":1,"stem":"（ ）承载着一个民族、一个国家的精神追求，体现着一个社会评判是非曲直的价值标准。","opts":[{"k":"A","t":"社会主义核心价值观"},{"k":"B","t":"核心价值观"},{"k":"C","t":"社会主义荣辱观"},{"k":"D","t":"中华民族伟大复兴的中国梦"}],"ans":"B","ref":"","extra":[],"explanation":""},{"id":185,"sec":7,"secTitle":"第八专题 精神指引 价值遵循","type":"single","num":2,"stem":"（ ）反映了人们对美好社会的期望和憧憬，是衡量现代社会是否高度发展、充满活力、和谐有序的重要标志。","opts":[{"k":"A","t":"富强、民主、文明、和谐"},{"k":"B","t":"爱国、敬业、诚信、友善"},{"k":"C","t":"爱岗、敬业、公平、正义"},{"k":"D","t":"自由、平等、公正、法治"}],"ans":"D","ref":"","extra":[],"explanation":""},{"id":186,"sec":7,"secTitle":"第八专题 精神指引 价值遵循","type":"single","num":3,"stem":"（ ）是对待生产劳动和人类生存的一种根本价值态度。","opts":[{"k":"A","t":"爱国"},{"k":"B","t":"诚信"},{"k":"C","t":"敬业"},{"k":"D","t":"友善"}],"ans":"C","ref":"","extra":[],"explanation":""},{"id":187,"sec":7,"secTitle":"第八专题 精神指引 价值遵循","type":"single","num":4,"stem":"（ ）是人类社会进步的标尺，是社会主义制度的本质要求。","opts":[{"k":"A","t":"公正"},{"k":"B","t":"友善"},{"k":"C","t":"爱国"},{"k":"D","t":"敬业"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":188,"sec":7,"secTitle":"第八专题 精神指引 价值遵循","type":"single","num":5,"stem":"（ ）是涵养社会主义核心价值观的重要源泉。","opts":[{"k":"A","t":"中华优秀传统文化"},{"k":"B","t":"马克思主义理论"},{"k":"C","t":"中华民族传统美德"},{"k":"D","t":"中国特色社会主义理想信念"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":189,"sec":7,"secTitle":"第八专题 精神指引 价值遵循","type":"single","num":6,"stem":"社会主义核心价值观的（ ），集中体现在它是社会主义所坚持和追求的价值理念。","opts":[{"k":"A","t":"先进性"},{"k":"B","t":"人民性"},{"k":"C","t":"真实性"},{"k":"D","t":"实践性"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":190,"sec":7,"secTitle":"第八专题 精神指引 价值遵循","type":"single","num":7,"stem":"（ ）是社会主义核心价值观的根本特性。","opts":[{"k":"A","t":"先进性"},{"k":"B","t":"人民性"},{"k":"C","t":"真实性"},{"k":"D","t":"实践性"}],"ans":"B","ref":"","extra":[],"explanation":""},{"id":191,"sec":7,"secTitle":"第八专题 精神指引 价值遵循","type":"single","num":8,"stem":"“名非天造，必从其实”。社会主义核心价值观的道义力量还源于它的（ ）","opts":[{"k":"A","t":"先进性"},{"k":"B","t":"人民性"},{"k":"C","t":"真实性"},{"k":"D","t":"实践性"}],"ans":"C","ref":"","extra":[],"explanation":""},{"id":192,"sec":7,"secTitle":"第八专题 精神指引 价值遵循","type":"single","num":9,"stem":"社会主义核心价值观之所以彰显出强大的生命力、吸引力和感召力，正因其深深地扎根于（ ）的生动实践之中。","opts":[{"k":"A","t":"中国特色社会主义经济建设"},{"k":"B","t":"中国特色社会主义政治建设"},{"k":"C","t":"中国特色社会主义建设"},{"k":"D","t":"中国特色社会主义文化建设"}],"ans":"C","ref":"","extra":[],"explanation":""},{"id":193,"sec":7,"secTitle":"第八专题 精神指引 价值遵循","type":"single","num":10,"stem":"（ ）是我们党执政的最深厚的基础和最大底气。","opts":[{"k":"A","t":"发展"},{"k":"B","t":"制度"},{"k":"C","t":"人民"},{"k":"D","t":"共同富裕"}],"ans":"C","ref":"","extra":[],"explanation":""},{"id":194,"sec":7,"secTitle":"第八专题 精神指引 价值遵循","type":"multi","num":1,"stem":"社会主义核心价值体系主要包括（ ）","opts":[{"k":"A","t":"马克思主义指导思想"},{"k":"B","t":"中国特色社会主义共同理想"},{"k":"C","t":"以爱国主义为核心的民族精神和以改革创新为核心的时代精神"},{"k":"D","t":"社会主义荣辱观"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":195,"sec":7,"secTitle":"第八专题 精神指引 价值遵循","type":"multi","num":2,"stem":"社会主义核心价值观是对我们要（ ）等重大问题的深刻解答。","opts":[{"k":"A","t":"建设什么样的国家"},{"k":"B","t":"建设什么样的社会"},{"k":"C","t":"培育什么样的公民"},{"k":"D","t":"走什么样的道路"}],"ans":"ABC","ref":"","extra":[],"explanation":""},{"id":196,"sec":7,"secTitle":"第八专题 精神指引 价值遵循","type":"multi","num":3,"stem":"深入挖掘和阐发中华优秀传统文化讲仁爱、重民本（ ）的时代价值，使中华优秀传统文化成为涵养社会主义核心价值观的重要源泉。","opts":[{"k":"A","t":"守诚信"},{"k":"B","t":"崇正义"},{"k":"C","t":"尚和合"},{"k":"D","t":"求大同"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":197,"sec":7,"secTitle":"第八专题 精神指引 价值遵循","type":"multi","num":4,"stem":"社会主义核心价值观以其（ ）而居于人类社会的价值制高点，具有强大的道义力量。","opts":[{"k":"A","t":"实践性"},{"k":"B","t":"人民性"},{"k":"C","t":"先进性"},{"k":"D","t":"真实性"}],"ans":"BCD","ref":"","extra":[],"explanation":""},{"id":198,"sec":7,"secTitle":"第八专题 精神指引 价值遵循","type":"multi","num":5,"stem":"党的十八大提出了“三个倡导”，明确概括为“社会主义核心价值观的基本内容”，“三个倡导”的具体内容是（ ）。","opts":[{"k":"A","t":"倡导富强民主文明和谐"},{"k":"B","t":"倡导自由平等公正法治"},{"k":"C","t":"倡导自由平等公正法制"},{"k":"D","t":"倡导爱国敬业诚信友善"}],"ans":"ABD","ref":"","extra":[],"explanation":""},{"id":199,"sec":7,"secTitle":"第八专题 精神指引 价值遵循","type":"multi","num":6,"stem":"党的二十届四中全会提出：要顺应信息技术发展潮流，发展具有强大（ ）的新时代中国特色社会主义文化，扎实推进文化强国建设。","opts":[{"k":"A","t":"思想引领力"},{"k":"B","t":"精神凝聚力"},{"k":"C","t":"价值感召力"},{"k":"D","t":"国际影响力"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":200,"sec":7,"secTitle":"第八专题 精神指引 价值遵循","type":"judge","num":1,"stem":"价值观，承载着一个民族、一个国家的精神追求，体现着一个社会评判是非曲直的价值标准。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":201,"sec":7,"secTitle":"第八专题 精神指引 价值遵循","type":"judge","num":2,"stem":"社会主义核心价值体系是社会主义核心价值观的精神内核，体现了社会主义核心价值观的根本性质和基本特征。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":202,"sec":7,"secTitle":"第八专题 精神指引 价值遵循","type":"judge","num":3,"stem":"文化的力量，归根到底来自于凝结其中的价值观的影响力和感召力；文化软实力的竞争，本质上是不同文化所代表的核心价值观的竞争。( )","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":203,"sec":7,"secTitle":"第八专题 精神指引 价值遵循","type":"judge","num":4,"stem":"《共产党宣言》庄严指出：“过去的一切运动都是少数人的，或者为少数人谋利益的运动。无产阶级的运动是绝大多数人的，为绝大多数人谋利益的独立的运动”。","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":204,"sec":7,"secTitle":"第八专题 精神指引 价值遵循","type":"short","num":1,"stem":"社会主义核心价值观三个层面的倡导分别是什么？","opts":[],"ans":"","ref":"1.社会主义核心价值观三个层面的倡导:\n（1）国家层面：富强、民主、文明、和谐；\n（2）社会层面：自由、平等、公正、法治；\n（3）个人层面：爱国、敬业、诚信、友善。","extra":[],"explanation":""},{"id":205,"sec":7,"secTitle":"第八专题 精神指引 价值遵循","type":"short","num":2,"stem":"社会主义核心价值观和社会主义核心价值体系之间的关系？","opts":[],"ans":"","ref":"2.社会主义核心价值观和社会主义核心价值体系之间的关系:\n（1）社会主义核心价值观和社会主义核心价值体系，两者是紧密联系、互为依存、相辅相成的。\n（2）社会主义核心价值体系主要包括马克思主义指导思想、中国特色社会主义共同理想、以爱国主义为核心的民族精神和以改革创新为核心的时代精神、社会主义荣辱观。\n（3）社会主义核心价值观是社会主义核心价值体系的精神内核，它体现了社会主义核心价值体系的根本性质和基本特征，反映了社会主义核心价值体系的丰富内涵和实践要求，是社会主义核心价值体系的高度凝练和集中表达。\n（4）社会主义核心价值观与社会主义核心价值体系具有内在的一致性，都体现了社会主义意识形态的本质要求，体现了社会主义制度在思想和精神层面的质的规定性，是建设中国特色社会主义现代化强国、实现中华民族伟大复兴中国梦的价值引领。","extra":[],"explanation":""},{"id":206,"sec":8,"secTitle":"第九专题 勤学修德 明辨笃实","type":"single","num":1,"stem":"2018年3月，（ ）通过宪法修正案，把国家倡导社会主义核心价值观正式写入宪法，进一步凸显了社会主义核心价值观的重大意义。","opts":[{"k":"A","t":"十九届一中全会"},{"k":"B","t":"十九届二中全会"},{"k":"C","t":"十三届全国人大一次会议"},{"k":"D","t":"十三届全国人大二次会议"}],"ans":"C","ref":"","extra":[],"explanation":""},{"id":207,"sec":8,"secTitle":"第九专题 勤学修德 明辨笃实","type":"single","num":2,"stem":"（ ）是文化软实力的灵魂、文化软实力建设的重点。这是决定文化性质和方向的最深层次要素。","opts":[{"k":"A","t":"核心价值观"},{"k":"B","t":"民族精神"},{"k":"C","t":"文化承载力"},{"k":"D","t":"中华优秀传统文化"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":208,"sec":8,"secTitle":"第九专题 勤学修德 明辨笃实","type":"single","num":3,"stem":"知识是树立社会主义核心价值观的重要基础。大学生正处于学习科学知识的黄金时期，所以要做到（ ）。","opts":[{"k":"A","t":"勤学"},{"k":"B","t":"修德"},{"k":"C","t":"明辨"},{"k":"D","t":"笃实"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":209,"sec":8,"secTitle":"第九专题 勤学修德 明辨笃实","type":"single","num":4,"stem":"蔡元培曾经说过：“若无德，则虽体魄智力发达，适足助其为恶。”道德之于个人、之于社会，都具有基础性意义，做人做事第一位的是（ ）。","opts":[{"k":"A","t":"崇德修身"},{"k":"B","t":"志存高远"},{"k":"C","t":"明辨是非"},{"k":"D","t":"自强自立"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":210,"sec":8,"secTitle":"第九专题 勤学修德 明辨笃实","type":"single","num":5,"stem":"有人说：“圣人是肯做工夫的庸人，庸人是不肯做工夫的圣人。”这句话表达的是做人做事要（ ）。","opts":[{"k":"A","t":"笃实"},{"k":"B","t":"修德"},{"k":"C","t":"诚信"},{"k":"D","t":"爱国"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":211,"sec":8,"secTitle":"第九专题 勤学修德 明辨笃实","type":"single","num":6,"stem":"增强党性是全面从严治党的根本性任务。必须推动全体党员、干部坚持党的性质和宗旨，增强党的意识、党员意识、先锋队意识，把加强( )作为终身课题。","opts":[{"k":"A","t":"党性修养"},{"k":"B","t":"道德修养"},{"k":"C","t":"法治素养"},{"k":"D","t":"政治修养"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":212,"sec":8,"secTitle":"第九专题 勤学修德 明辨笃实","type":"multi","num":1,"stem":"一个国家的文化软实力，从根本上说，取决于其核心价值观的（ ）。","opts":[{"k":"A","t":"生命力"},{"k":"B","t":"凝聚力"},{"k":"C","t":"向心力"},{"k":"D","t":"感召力"}],"ans":"ABD","ref":"","extra":[],"explanation":""},{"id":213,"sec":8,"secTitle":"第九专题 勤学修德 明辨笃实","type":"multi","num":2,"stem":"对大学生而言，使社会主义核心价值观融入生活，在实践中感知它、领悟它，这就要求在培育和弘扬的过程中，切实做到（ ）","opts":[{"k":"A","t":"勤学"},{"k":"B","t":"修德"},{"k":"C","t":"明辨"},{"k":"D","t":"笃实"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":214,"sec":8,"secTitle":"第九专题 勤学修德 明辨笃实","type":"multi","num":3,"stem":"大学生要坚持由易到难、由近及远，从现在做起，从自己做起……为实现（ ）中国梦凝聚强大的青春能量。","opts":[{"k":"A","t":"社会进步"},{"k":"B","t":"国家富强"},{"k":"C","t":"民族振兴"},{"k":"D","t":"人民幸福"}],"ans":"BCD","ref":"","extra":[],"explanation":""},{"id":215,"sec":8,"secTitle":"第九专题 勤学修德 明辨笃实","type":"multi","num":4,"stem":"2018年习近平总书记在北京大学师生座谈会上对广大青年提出的“四点希望”是（ ）。","opts":[{"k":"A","t":"爱国"},{"k":"B","t":"励志"},{"k":"C","t":"求真"},{"k":"D","t":"力行"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":216,"sec":8,"secTitle":"第九专题 勤学修德 明辨笃实","type":"multi","num":5,"stem":"《中共中央关于持之以恒推进全面从严治党若干重大问题的决定》指出要挖掘用好中华优秀传统文化中（ ）、重自省等道德观念，深化政德教育，引导党员、干部明大德、守公德、严私德，培养家国情怀，涵养浩然正气，经得起权力、金钱、美色的考验。","opts":[{"k":"A","t":"讲忠信"},{"k":"B","t":"尚气节"},{"k":"C","t":"知廉耻"},{"k":"D","t":"存戒惧"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":217,"sec":8,"secTitle":"第九专题 勤学修德 明辨笃实","type":"judge","num":1,"stem":"青年的价值取向决定了未来整个社会的价值取向，而青年又处在价值观形成和确立的时期，抓好这一时期的价值观养成十分重要。（ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":218,"sec":8,"secTitle":"第九专题 勤学修德 明辨笃实","type":"judge","num":2,"stem":"社会主义核心价值观就是当今中华民族、全体中华儿女心往一处想、劲往一处使劲的“号子”，是凝聚人心、汇聚民力的强大力量。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":219,"sec":8,"secTitle":"第九专题 勤学修德 明辨笃实","type":"judge","num":3,"stem":"文化软实力的竞争，本质上是价值观的竞争。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":220,"sec":8,"secTitle":"第九专题 勤学修德 明辨笃实","type":"judge","num":4,"stem":"普世价值就是全世界具有普遍意义、共同遵守的价值观。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":221,"sec":8,"secTitle":"第九专题 勤学修德 明辨笃实","type":"judge","num":5,"stem":"普世价值和全人类共同价值具有内在一致性。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":222,"sec":8,"secTitle":"第九专题 勤学修德 明辨笃实","type":"short","num":1,"stem":"社会主义核心价值观为什么是当代中国发展进步的精神指引？","opts":[],"ans":"","ref":"1.社会主义核心价值观是当代中国发展进步的精神指引\n（1）坚持和发展中国特色社会主义的价值遵循。\n（2）提高国家文化软实力的迫切要求。\n（3）增进社会团结和谐的最大公约数。","extra":[],"explanation":""},{"id":223,"sec":8,"secTitle":"第九专题 勤学修德 明辨笃实","type":"short","num":2,"stem":"作为大学生，如何使社会主义核心价值观成为一言一行的基本遵循？","opts":[],"ans":"","ref":"2.大学生要切实做到勤学、修德、明辨、笃实，使社会主义核心价值观成为一言一行的基本遵循，做到知行合一。\n（1）勤学，下得苦功夫，求得真学问。\n（2）修德，加强道德修养，注重道德实践。\n（3）明辨，善于明辨是非，善于决断选择。\n（4）笃实，扎扎实实干事，踏踏实实做人。","extra":[],"explanation":""},{"id":224,"sec":8,"secTitle":"第九专题 勤学修德 明辨笃实","type":"case","num":1,"stem":"材料一：我们要学习孙中山先生热爱祖国、献身祖国的崇高风范。孙中山先生最大的特点是热爱祖国，一生追求实现民族独立和发展振兴的理想，对此矢志不移、无比坚定。孙中山先生说：“做人的最大事情是什么呢？就是要知道怎么样爱国”。他总是以“爱国若命”、“一息尚存，不忘救国”等鞭策自己。孙中山先生具有高度的民族自尊和民族自信，不泥古、不守旧，不崇洋、不媚外，强调“中国的社会既然是和欧美的不同，所以管理社会的政治自然也是和欧美不同”；“发展之权，操之在我则存，操之在人则亡”。他从坎坷人生经历和长期斗争实践中得出一个道理，就是改造中国必须从中国实际出发，走适合中国国情的道路。","opts":[],"ans":"","ref":"（1）坚持爱国爱党爱社会主义相统一。\n（2）维护祖国统一和民族团结。\n（3）尊重和传承中华民族优秀文化。\n（4）坚持立足中国又面向世界。","extra":["古今中外的历史都告诉我们，世界上没有一个民族能够亦步亦趋走别人的道路实现自己的发展振兴，也没有一种一成不变的道路可以引导所有民族实现发展振兴；一切成功发展振兴的民族，都是找到了适合自己实际的道路的民族。今天，我们要开创中华民族伟大复兴新局面，必须大力弘扬伟大的爱国主义精神，坚信中华民族有能力走出一条成功的复兴之路。","——习近平：在纪念孙中山先生诞辰150周年大会上的讲话节选","结合材料一：思考青年如何做新时代忠诚爱国者。"],"explanation":""},{"id":225,"sec":9,"secTitle":"第十专题 道德准则 源远流长","type":"single","num":1,"stem":"（ ）是以善恶为评价方式，主要依靠社会舆论、传统习俗和内心信念来发挥作用的行为规范的总和。","opts":[{"k":"A","t":"法律"},{"k":"B","t":"规范"},{"k":"C","t":"道德"},{"k":"D","t":"法规"}],"ans":"C","ref":"","extra":[],"explanation":""},{"id":226,"sec":9,"secTitle":"第十专题 道德准则 源远流长","type":"single","num":2,"stem":"道德起源的首要前提是（ ）","opts":[{"k":"A","t":"社会关系"},{"k":"B","t":"生产力的发展"},{"k":"C","t":"自我意识"},{"k":"D","t":"劳动"}],"ans":"D","ref":"","extra":[],"explanation":""},{"id":227,"sec":9,"secTitle":"第十专题 道德准则 源远流长","type":"single","num":3,"stem":"道德的（ ）功能，是指道德反映社会关系特别是反映社会经济关系的功效与能力。","opts":[{"k":"A","t":"认识"},{"k":"B","t":"规范"},{"k":"C","t":"调节"},{"k":"D","t":"激励"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":228,"sec":9,"secTitle":"第十专题 道德准则 源远流长","type":"single","num":4,"stem":"（ ）是齐家、治国、平天下的基础和前提。","opts":[{"k":"A","t":"格物"},{"k":"B","t":"致知"},{"k":"C","t":"修身"},{"k":"D","t":"诚意"}],"ans":"C","ref":"","extra":[],"explanation":""},{"id":229,"sec":9,"secTitle":"第十专题 道德准则 源远流长","type":"single","num":5,"stem":"社会主义道德的核心（ ）","opts":[{"k":"A","t":"为人民服务"},{"k":"B","t":"集体主义"},{"k":"C","t":"社会主义"},{"k":"D","t":"共产主义"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":230,"sec":9,"secTitle":"第十专题 道德准则 源远流长","type":"single","num":6,"stem":"社会主义道德的原则（ ）","opts":[{"k":"A","t":"集体主义"},{"k":"B","t":"社会主义"},{"k":"C","t":"为人民服务"},{"k":"D","t":"共产主义"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":231,"sec":9,"secTitle":"第十专题 道德准则 源远流长","type":"single","num":7,"stem":"马克思主义道德观认为，道德是反映（ ）的特殊意识形态。","opts":[{"k":"A","t":"社会政治关系"},{"k":"B","t":"社会经济关系"},{"k":"C","t":"社会文化关系"},{"k":"D","t":"社会舆论关系"}],"ans":"B","ref":"","extra":[],"explanation":""},{"id":232,"sec":9,"secTitle":"第十专题 道德准则 源远流长","type":"single","num":8,"stem":"（ ）是道德产生的主观条件。","opts":[{"k":"A","t":"人的自我意识"},{"k":"B","t":"人的道德意识"},{"k":"C","t":"人的互助意识"},{"k":"D","t":"人的共生意识"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":233,"sec":9,"secTitle":"第十专题 道德准则 源远流长","type":"single","num":9,"stem":"“国而忘家，公而忘私”反映的是中华传统美德中（ ）的内容。","opts":[{"k":"A","t":"重视整体利益、强调责任奉献"},{"k":"B","t":"推崇仁爱原则，注重以和为贵"},{"k":"C","t":"注重人伦关系，重视道德义务"},{"k":"D","t":"强调道德修养，注重道德践履"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":234,"sec":9,"secTitle":"第十专题 道德准则 源远流长","type":"single","num":10,"stem":"毛泽东曾经在纪念革命战士张思德时，明确把“为人民服务”作为对张思德及一切革命者崇高品质的概括，强调一切革命者都要想到大多数人民的利益，彻底地为人民的利益工作，反映的是中国革命道德（ ）的内容。","opts":[{"k":"A","t":"始终把革命利益放在首位"},{"k":"B","t":"全心全意为人民服务"},{"k":"C","t":"为实现社会主义和共产主义理想而奋斗"},{"k":"D","t":"修身自律，保持节操"}],"ans":"B","ref":"","extra":[],"explanation":""},{"id":235,"sec":9,"secTitle":"第十专题 道德准则 源远流长","type":"multi","num":1,"stem":"道德发挥其功能的方式主要有（ ）","opts":[{"k":"A","t":"内心信念"},{"k":"B","t":"社会舆论"},{"k":"C","t":"国家强制力"},{"k":"D","t":"传统习俗"}],"ans":"ABD","ref":"","extra":[],"explanation":""},{"id":236,"sec":9,"secTitle":"第十专题 道德准则 源远流长","type":"multi","num":2,"stem":"下列属于中国革命道德主要内容的有( )","opts":[{"k":"A","t":"全心全意为人民服务"},{"k":"B","t":"始终把革命利益放在首位"},{"k":"C","t":"树立社会新风，建立新型人际关系"},{"k":"D","t":"修身自律，保持节操"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":237,"sec":9,"secTitle":"第十专题 道德准则 源远流长","type":"multi","num":3,"stem":"集体主义的道德要求是( )","opts":[{"k":"A","t":"无私奉献、一心为公"},{"k":"B","t":"先公后私、先人后己"},{"k":"C","t":"顾全大局、遵纪守法、热爱祖国、诚实劳动"},{"k":"D","t":"追求自我价值，实现自身发展"}],"ans":"ABC","ref":"","extra":[],"explanation":""},{"id":238,"sec":9,"secTitle":"第十专题 道德准则 源远流长","type":"multi","num":4,"stem":"道德起源的条件包括（ ）。","opts":[{"k":"A","t":"社会关系是道德赖以产生的客观条件"},{"k":"B","t":"人的自我意识是道德产生的主观条件"},{"k":"C","t":"社会革命是道德产生的前提条件"},{"k":"D","t":"劳动是道德产生的首要前提"}],"ans":"ABD","ref":"","extra":[],"explanation":""},{"id":239,"sec":9,"secTitle":"第十专题 道德准则 源远流长","type":"multi","num":5,"stem":"在道德的功能系统中，最基本的功能有（ ）。","opts":[{"k":"A","t":"道德的认识功能"},{"k":"B","t":"道德的调节功能"},{"k":"C","t":"道德的规范功能"},{"k":"D","t":"道德的警示功能"}],"ans":"ABC","ref":"","extra":[],"explanation":""},{"id":240,"sec":9,"secTitle":"第十专题 道德准则 源远流长","type":"judge","num":1,"stem":"人的自我意识是道德产生的首要前提。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":241,"sec":9,"secTitle":"第十专题 道德准则 源远流长","type":"judge","num":2,"stem":"道德属于上层建筑的范畴，是一种特殊的社会意识形态。（ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":242,"sec":9,"secTitle":"第十专题 道德准则 源远流长","type":"judge","num":3,"stem":"道德作为社会意识，具有相对独立性。（ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":243,"sec":9,"secTitle":"第十专题 道德准则 源远流长","type":"judge","num":4,"stem":"传统道德中的义利之辨、理欲之辨，其核心和本质是公私之辨。（ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":244,"sec":9,"secTitle":"第十专题 道德准则 源远流长","type":"judge","num":5,"stem":"为人民服务是社会主义经济基础和人际关系的客观要求。（ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":245,"sec":9,"secTitle":"第十专题 道德准则 源远流长","type":"short","num":1,"stem":"请简述马克思主义道德观关于道德起源的基本观点。","opts":[],"ans":"","ref":"1.请简述马克思主义道德观关于道德起源的基本观点。\n劳动是道德起源的首要前提；\n社会关系是道德赖以产生的客观条件；\n人的自我意识是道德产生的主观条件。","extra":[],"explanation":""},{"id":246,"sec":9,"secTitle":"第十专题 道德准则 源远流长","type":"short","num":2,"stem":"中华传统美德的基本精神有哪些？","opts":[],"ans":"","ref":"2.中华传统美德的基本精神有哪些？\n（1）重视整体利益，强调责任奉献；\n（2）推崇“仁爱”原则，注重以和为贵；\n（3）提倡人伦价值，重视道德义务；\n（4）追求精神境界，向往理想人格；\n（5）强调道德修养，注重道德践履。","extra":[],"explanation":""},{"id":247,"sec":9,"secTitle":"第十专题 道德准则 源远流长","type":"short","num":3,"stem":"中国革命道德的主要内容有哪些？","opts":[],"ans":"","ref":"3.中国革命道德的主要内容有哪些？\n为实现社会主义和共产主义理想而奋斗；\n全心全意为人民服务；\n始终把革命利益放在首位；\n树立社会新风，建立新型人际关系；\n修身自律，保持节操。","extra":[],"explanation":""},{"id":248,"sec":10,"secTitle":"第十一专题 崇德向善 始终践履","type":"single","num":1,"stem":"公共生活是相对于私人生活而言的，具有鲜明的（ ），对社会的影响更为直接和广泛。","opts":[{"k":"A","t":"封闭性和隐秘性"},{"k":"B","t":"开放性和透明性"},{"k":"C","t":"公共性和社会性"},{"k":"D","t":"群体性和丰富性"}],"ans":"B","ref":"","extra":[],"explanation":""},{"id":249,"sec":10,"secTitle":"第十一专题 崇德向善 始终践履","type":"single","num":2,"stem":"（ ）是指人们由于社会分工所从事的具有专门业务和特定职责，并以此作为主要生活来源的社会活动。","opts":[{"k":"A","t":"职业"},{"k":"B","t":"职业生活"},{"k":"C","t":"岗位"},{"k":"D","t":"事业"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":250,"sec":10,"secTitle":"第十一专题 崇德向善 始终践履","type":"single","num":3,"stem":"（ ）体现的是从业者热爱自己的工作岗位、对工作极端负责、敬重自己所从事职业的道德操守。","opts":[{"k":"A","t":"诚实守信"},{"k":"B","t":"爱岗敬业"},{"k":"C","t":"服务群众"},{"k":"D","t":"办事公道"}],"ans":"B","ref":"","extra":[],"explanation":""},{"id":251,"sec":10,"secTitle":"第十一专题 崇德向善 始终践履","type":"single","num":4,"stem":"关于择业与创业观，下列说法错误的是（ ）。","opts":[{"k":"A","t":"职业活动是人们谋生的手段，从理想的角度谈不上崇高与否"},{"k":"B","t":"择业和创业既要考虑个人的兴趣和意愿，也要充分考虑社会的需要"},{"k":"C","t":"大学生树立正确的择业观和创业观，要培养敢于创业的勇气和能力"},{"k":"D","t":"任何一名劳动者，兢兢业业、精益求精，就能够造就闪光的人生"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":252,"sec":10,"secTitle":"第十一专题 崇德向善 始终践履","type":"single","num":5,"stem":"在现实生活中，社会公德、职业道德和家庭美德的状况，最终都是以每个社会成员的道德品质为基础。个人品德是通过社会道德教育和个人自觉的道德修养所形成的（ ）心理状态和行为习惯。","opts":[{"k":"A","t":"一般的"},{"k":"B","t":"一定的"},{"k":"C","t":"特殊的"},{"k":"D","t":"稳定的"}],"ans":"D","ref":"","extra":[],"explanation":""},{"id":253,"sec":10,"secTitle":"第十一专题 崇德向善 始终践履","type":"multi","num":1,"stem":"公共生活具有以下特征（ ）","opts":[{"k":"A","t":"活动内容的开放性"},{"k":"B","t":"活动范围的广泛性"},{"k":"C","t":"交往对象的复杂性"},{"k":"D","t":"活动方式多样性"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":254,"sec":10,"secTitle":"第十一专题 崇德向善 始终践履","type":"multi","num":2,"stem":"道德修养的正确方法（ ）","opts":[{"k":"A","t":"学思并重"},{"k":"B","t":"省察克制"},{"k":"C","t":"知行合一"},{"k":"D","t":"积善成德"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":255,"sec":10,"secTitle":"第十一专题 崇德向善 始终践履","type":"multi","num":3,"stem":"职业生活中的道德规范有（ ）","opts":[{"k":"A","t":"爱岗敬业"},{"k":"B","t":"遵纪守法"},{"k":"C","t":"诚实守信"},{"k":"D","t":"奉献社会"}],"ans":"ACD","ref":"","extra":[],"explanation":""},{"id":256,"sec":10,"secTitle":"第十一专题 崇德向善 始终践履","type":"multi","num":4,"stem":"大学生投身崇德向善的道德实践，做社会主义道德的示范者和引领者，促成（ ）、促和谐的社会风尚。","opts":[{"k":"A","t":"知荣辱"},{"k":"B","t":"讲正气"},{"k":"C","t":"树新风"},{"k":"D","t":"作奉献"}],"ans":"ABD","ref":"","extra":[],"explanation":""},{"id":257,"sec":10,"secTitle":"第十一专题 崇德向善 始终践履","type":"multi","num":5,"stem":"家庭是社会的基本细胞，是人生的第一所学校。无论时代发生多大变化，生活格局发生多大变化，都要重视家庭建设，注重( )","opts":[{"k":"A","t":"家庭"},{"k":"B","t":"家教"},{"k":"C","t":"家风"},{"k":"D","t":"家训"}],"ans":"ABC","ref":"","extra":[],"explanation":""},{"id":258,"sec":10,"secTitle":"第十一专题 崇德向善 始终践履","type":"multi","num":6,"stem":"志愿服务的精神是（ ）","opts":[{"k":"A","t":"奉献"},{"k":"B","t":"友爱"},{"k":"C","t":"互助"},{"k":"D","t":"进步"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":259,"sec":10,"secTitle":"第十一专题 崇德向善 始终践履","type":"judge","num":1,"stem":"志愿服务的精神是奉献、友善、互助、进步。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":260,"sec":10,"secTitle":"第十一专题 崇德向善 始终践履","type":"judge","num":2,"stem":"个体品德在社会道德建设中具有基础性作用。 （ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":261,"sec":10,"secTitle":"第十一专题 崇德向善 始终践履","type":"short","num":1,"stem":"请简述公共生活中的道德规范。","opts":[],"ans":"","ref":"1.请简述公共生活中的道德规范。\n社会公德涵盖了人与人、人与社会、人与自然之间的关系。包括大学生在内的每一个社会成员，都应遵守以文明礼貌、助人为乐、爱护公物、保护环境、遵纪守法为主要内容的社会公德。","extra":[],"explanation":""},{"id":262,"sec":10,"secTitle":"第十一专题 崇德向善 始终践履","type":"short","num":2,"stem":"“网络空间天朗气清、生态良好，符合人民利益。网络空间乌烟瘴气、生态恶化，不符合人民利益。”请谈谈大学生应当如何网络生活中的道德要求？","opts":[],"ans":"","ref":"2.网络空间要求。\n正确使用网络工具；加强网络文明自律；营造良好网络道德环境。","extra":[],"explanation":""},{"id":263,"sec":10,"secTitle":"第十一专题 崇德向善 始终践履","type":"short","num":3,"stem":"简述恋爱中的道德规范。","opts":[],"ans":"","ref":"3.简述恋爱中的道德规范。\n恋爱中的道德规范主要有（1）尊重人格平等；（2）自觉承担责任；（3）文明相亲相爱。","extra":[],"explanation":""},{"id":264,"sec":10,"secTitle":"第十一专题 崇德向善 始终践履","type":"case","num":1,"stem":"材料一：点亮乡村女孩人生梦想的优秀人民教师，推动创办了面向贫困山区女孩的免费女子高中，帮助近2000名贫困山区女孩圆了大学梦，拖着病体忘我工作，坚持用红色基因树人铸魂，被孩子们亲切地称为“张妈妈”。","opts":[],"ans":"","ref":"（1）结合材料，谈谈张桂梅身上所具有的高尚道德品质。\n（2）大学生要向道德模范学习，结合实际，谈谈如何崇德向善、见贤思齐。\n答：（1）爱岗敬业、勇于奉献、勇于担当的无私精神等；言之成理可。\n（2）第一，大学生学习道德模范，就是要学习道德模范助人为乐、关爱他人的高尚情怀，在关心他人、帮助他人的过程中创造人生价值；第二，学习他们见义勇为、勇于担当的无畏精神，在危难和考验关头挺身而出；第三，学习他们以诚待人、守信践诺的崇高品格，老老实实做人、踏踏实实做事；第四，学习他们敬业奉献、勤勉做事的职业操守，干一行爱一行，钻一行精一行；第五，学习他们孝老爱亲、血脉相依的至美真情，常怀感恩之心、敬爱之情。","extra":["材料二：1972年，为响应党和国家号召，15岁的东北姑娘张桂梅跟着姐姐辗转千里，来到云南参与“三线建设”。“既然户口已经迁到云南，我就在这儿安心扎根了。”张桂梅说，这一扎根，便是50年。1995年，相濡以沫的丈夫病故，张桂梅的世界彻底崩塌了，无儿无女、心如死灰的她决定离开伤心之地，从云南大理来到川滇交界处的小城华坪，进入华坪民族中学教书。","“要办一所免费女子高中？”张桂梅的“宏伟蓝图”遭到不少人的质疑，但张桂梅没有放弃，为此饱尝了常人难以想象的辛酸。到企业“化缘”、上电视录制节目……她一遍遍复述自己的所思所想，一次次讲述乡村里的辍学故事。在省、市、县各级党委的支持和社会各界的捐助下，张桂梅的办学梦想最终实现。2008年8月，全国第一所全免费的女子高级中学建成。同年9月1日，94名贫困女孩走进了女子高中的校园。","“有人说我爱岗敬业，有人说我疯了，也有人说我为了荣誉。有人不理解，一个人浑身是病，却比正常人还苦得起。支撑着我的，是共产党员的初心和使命，让我直面这片热土时，心里不愧。”张桂梅说，她还要多抢一点时间，多培养合格的社会主义事业接班人，这样就一生无憾了。","（1）结合材料，谈谈张桂梅身上所具有的高尚道德品质。","（2）大学生要向道德模范学习，结合实际，谈谈如何崇德向善、见贤思齐。"],"explanation":""},{"id":265,"sec":11,"secTitle":"第十二专题 法律为民 运行有序","type":"single","num":1,"stem":"我国宪法的规定，中国特色社会主义最本质的特征是（ ）","opts":[{"k":"A","t":"中国共产党领导"},{"k":"B","t":"社会主义公有制"},{"k":"C","t":"人民民主专政"},{"k":"D","t":"人民代表大会"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":266,"sec":11,"secTitle":"第十二专题 法律为民 运行有序","type":"single","num":2,"stem":"下列哪项说法是错误的（ )","opts":[{"k":"A","t":"法律是由国家创制和实施的行为规范"},{"k":"B","t":"法律具有国家强制力"},{"k":"C","t":"违反道德的行为就会违反法律"},{"k":"D","t":"法律由一定的社会物质生活条件所决定"}],"ans":"C","ref":"","extra":[],"explanation":""},{"id":267,"sec":11,"secTitle":"第十二专题 法律为民 运行有序","type":"single","num":3,"stem":"关于法律的创制，正确的是（ ）","opts":[{"k":"A","t":"只能由国家制定"},{"k":"B","t":"只能由国家认可"},{"k":"C","t":"不能由国家认可"},{"k":"D","t":"可以由国家制定或认可"}],"ans":"D","ref":"","extra":[],"explanation":""},{"id":268,"sec":11,"secTitle":"第十二专题 法律为民 运行有序","type":"single","num":4,"stem":"下列说法正确的是（ ）","opts":[{"k":"A","t":"法律从原始社会即存在"},{"k":"B","t":"法律不会消失"},{"k":"C","t":"法律从来就是有的"},{"k":"D","t":"法律不是从来就有的，也不是永恒存在的"}],"ans":"D","ref":"","extra":[],"explanation":""},{"id":269,"sec":11,"secTitle":"第十二专题 法律为民 运行有序","type":"single","num":5,"stem":"下列哪一说法是正确的？( )","opts":[{"k":"A","t":"国务院制定法律"},{"k":"B","t":"全国人大及其常务委员会修改宪法，制定法律"},{"k":"C","t":"地方人大及其常务委员会指定政府规章"},{"k":"D","t":"省级人民政府制定地方性法规"}],"ans":"B","ref":"","extra":[],"explanation":""},{"id":270,"sec":11,"secTitle":"第十二专题 法律为民 运行有序","type":"multi","num":1,"stem":"从法律的历史发展看，法律分为（ ）。","opts":[{"k":"A","t":"奴隶制法律"},{"k":"B","t":"封建制法律"},{"k":"C","t":"资本主义法律"},{"k":"D","t":"社会主义法律"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":271,"sec":11,"secTitle":"第十二专题 法律为民 运行有序","type":"multi","num":2,"stem":"我国社会主义法律的本质特征是（ ）。","opts":[{"k":"A","t":"体现了党的主张和人民意志的统一"},{"k":"B","t":"具有科学性和先进性"},{"k":"C","t":"是中国特色社会主义建设的重要保障"},{"k":"D","t":"是全世界所有人的价值追求"}],"ans":"ABC","ref":"","extra":[],"explanation":""},{"id":272,"sec":11,"secTitle":"第十二专题 法律为民 运行有序","type":"multi","num":3,"stem":"要坚持和完善中国特色社会主义法治体系，更好发挥法治对改革发展稳定的引领、规范、保障作用，建设高素质法治工作队伍，逐步实现国家治理（ ）","opts":[{"k":"A","t":"制度化"},{"k":"B","t":"程序化"},{"k":"C","t":"规范化"},{"k":"D","t":"法治化"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":273,"sec":11,"secTitle":"第十二专题 法律为民 运行有序","type":"multi","num":4,"stem":"法律的运行包括（ ）","opts":[{"k":"A","t":"法律制定"},{"k":"B","t":"法律执行"},{"k":"C","t":"法律适用"},{"k":"D","t":"法律遵守"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":274,"sec":11,"secTitle":"第十二专题 法律为民 运行有序","type":"multi","num":5,"stem":"我国行政执法的主体大体分为（ ）","opts":[{"k":"A","t":"中央和地方各级政府"},{"k":"B","t":"各级政府中享有执法权的下属行政机构"},{"k":"C","t":"法律授权的社会组织、行政机关依法委托社会组织在一定范围内执行法律并承担相应法律责任"},{"k":"D","t":"大型企业"}],"ans":"ABC","ref":"","extra":[],"explanation":""},{"id":275,"sec":11,"secTitle":"第十二专题 法律为民 运行有序","type":"judge","num":1,"stem":"法律从原始社会即存在。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":276,"sec":11,"secTitle":"第十二专题 法律为民 运行有序","type":"judge","num":2,"stem":"法律是由国家政权统治者的意志，不由特定社会物质生活条件所决定。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":277,"sec":11,"secTitle":"第十二专题 法律为民 运行有序","type":"judge","num":3,"stem":"立法活动大体包括法律案的提出、法律案的审议、法律案的表决和法律的公布。（ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":278,"sec":11,"secTitle":"第十二专题 法律为民 运行有序","type":"judge","num":4,"stem":"国家为了公共利益的需要，可以依照法律规定对公民的私有财产实行征收或者征用并不需要给予补偿。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":279,"sec":11,"secTitle":"第十二专题 法律为民 运行有序","type":"judge","num":5,"stem":"人民法院行使审判权和法律监督权。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":280,"sec":11,"secTitle":"第十二专题 法律为民 运行有序","type":"short","num":1,"stem":"简述法律的含义。","opts":[],"ans":"","ref":"1.简述法律的含义。\n法律是由国家指定或认可并由国家强制力保证实施的，反映由特定社会物质生活条件所决定的统治阶级意志的规范体系。","extra":[],"explanation":""},{"id":281,"sec":11,"secTitle":"第十二专题 法律为民 运行有序","type":"short","num":2,"stem":"简述我国社会主义法律的本质特征。","opts":[],"ans":"","ref":"2.简述我国社会主义法律的本质特征。\n从本质上说，我国社会主义法律是中国特色社会主义制度的重要组成部分，是党领导人民当家作主的制度保障。\n(1)我国社会主义法律体现了党的主张和人民意志的统一。\n(2)我国社会主义法律具有科学性和先进性。\n(3)我国社会主义法律是中国特色社会主义建设的重要保障。","extra":[],"explanation":""},{"id":282,"sec":11,"secTitle":"第十二专题 法律为民 运行有序","type":"short","num":3,"stem":"简述我国社会主义法律的运行机制。","opts":[],"ans":"","ref":"3.简述我国社会主义法律的运行机制。\n(1)法律制定。法律制定是指有立法权的国家机关，依照法定职权和程序制定规范性法律文件的活动，是法律运行的起始性和关键性环节。\n(2)法律执行。法律执行是指国家机关及其公职人员，在国家和公共事管理中依照法定职权和程序，贯彻和实施法律的活动。\n(3)法律适用。法律适用是指国家司法机关及其公职人员依照法定职权和程序适用法律处理案件的专门活动。\n(4)法律遵守。法律遵守是指国家机关、社会组织和公民个人依照法律规定行使权力或者权利及旅行职责或义务的活动。","extra":[],"explanation":""},{"id":283,"sec":12,"secTitle":"第十三专题 法治道路 法治中国","type":"single","num":1,"stem":"2020年（ ）月，中央全面依法治国工作会议正式提出习近平法治思想。","opts":[{"k":"A","t":"9"},{"k":"B","t":"10"},{"k":"C","t":"11"},{"k":"D","t":"12"}],"ans":"C","ref":"","extra":[],"explanation":""},{"id":284,"sec":12,"secTitle":"第十三专题 法治道路 法治中国","type":"single","num":2,"stem":"习近平在中央全面依法治国工作会议上的重要讲话中，用（ )对全面依法治国进行了系统阐释和部署。","opts":[{"k":"A","t":"“十一个坚持”"},{"k":"B","t":"“十一个方面”"},{"k":"C","t":"“十个坚持”"},{"k":"D","t":"“十个方面”"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":285,"sec":12,"secTitle":"第十三专题 法治道路 法治中国","type":"single","num":3,"stem":"全面依法治国的宏伟目标是（ ）","opts":[{"k":"A","t":"建设法治中国"},{"k":"B","t":"建设法治社会"},{"k":"C","t":"建设文明社会主义国家"},{"k":"D","t":"建设和谐社会"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":286,"sec":12,"secTitle":"第十三专题 法治道路 法治中国","type":"single","num":4,"stem":"全面依法治国的总抓手是（ ）","opts":[{"k":"A","t":"建设中国特色社会主义法治体系"},{"k":"B","t":"建设中国特色社会主义法制体系"},{"k":"C","t":"建设中国特色社会主义法律体系"},{"k":"D","t":"建设法治国家"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":287,"sec":12,"secTitle":"第十三专题 法治道路 法治中国","type":"single","num":5,"stem":"习近平法治思想深刻回答了如何处理的各种重大关系中，不包括( )","opts":[{"k":"A","t":"政治与法治"},{"k":"B","t":"改革与法治"},{"k":"C","t":"德治与法治"},{"k":"D","t":"自治与他治"}],"ans":"D","ref":"","extra":[],"explanation":""},{"id":288,"sec":12,"secTitle":"第十三专题 法治道路 法治中国","type":"single","num":6,"stem":"建设中国特色社会主义法治体系，就是要形成完备的法律规范体系、高效的法治实施体系、严密的法治监督体系、有力的法治保障体系，以及（）。","opts":[{"k":"A","t":"完善的党内法规体系"},{"k":"B","t":"高尚的道德体系"},{"k":"C","t":"全面的社会规章制度"},{"k":"D","t":"现代的社会文明"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":289,"sec":12,"secTitle":"第十三专题 法治道路 法治中国","type":"single","num":7,"stem":"2014年，第十二届全国人民代表大会常务委员会第十一次会议通过 《全国人民代表大会常务委员会关于设立国家宪法日的决定》，采用法律的形式将每年的（ ）设立为国家宪法日。","opts":[{"k":"A","t":"1月1日"},{"k":"B","t":"10月1日"},{"k":"C","t":"12月1日"},{"k":"D","t":"12月4日"}],"ans":"D","ref":"","extra":[],"explanation":""},{"id":290,"sec":12,"secTitle":"第十三专题 法治道路 法治中国","type":"single","num":8,"stem":"我国社会主义法律的最本质特征是（ ）","opts":[{"k":"A","t":"党领导制定宪法和法律"},{"k":"B","t":"维护人民的根本利益"},{"k":"C","t":"党的主张和人民意志的统一"},{"k":"D","t":"党自身必须在宪法法律范围内活动"}],"ans":"C","ref":"","extra":[],"explanation":""},{"id":291,"sec":12,"secTitle":"第十三专题 法治道路 法治中国","type":"multi","num":1,"stem":"在习近平法治思想的丰富内涵中，下列正确的是（ ）。","opts":[{"k":"A","t":"坚持党对全面依法治国的领导"},{"k":"B","t":"坚持以人民为中心"},{"k":"C","t":"坚持走中国特色社会主义法治道路"},{"k":"D","t":"坚持推进对内法治和对外法治"}],"ans":"ABC","ref":"","extra":[],"explanation":""},{"id":292,"sec":12,"secTitle":"第十三专题 法治道路 法治中国","type":"multi","num":2,"stem":"习近平法治思想提出，要坚持全面推进（ ）。","opts":[{"k":"A","t":"科学立法"},{"k":"B","t":"严格执法"},{"k":"C","t":"公正司法"},{"k":"D","t":"全民守法"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":293,"sec":12,"secTitle":"第十三专题 法治道路 法治中国","type":"multi","num":3,"stem":"习近平法治思想提出，要坚持（ ）共同推进。","opts":[{"k":"A","t":"依法治国"},{"k":"B","t":"依法执政"},{"k":"C","t":"依法行政"},{"k":"D","t":"依法治军"}],"ans":"ABC","ref":"","extra":[],"explanation":""},{"id":294,"sec":12,"secTitle":"第十三专题 法治道路 法治中国","type":"multi","num":4,"stem":"习近平法治思想提出，要坚持（ ）一体建设。","opts":[{"k":"A","t":"法治国家"},{"k":"B","t":"法治政府"},{"k":"C","t":"法治社会"},{"k":"D","t":"法治个人"}],"ans":"ABC","ref":"","extra":[],"explanation":""},{"id":295,"sec":12,"secTitle":"第十三专题 法治道路 法治中国","type":"multi","num":5,"stem":"走中国特色社会主义法治道路，坚持从中国实际出发，要做好（ ）","opts":[{"k":"A","t":"以我为主、为我所用"},{"k":"B","t":"认真鉴别、合理吸收"},{"k":"C","t":"可以全面移植"},{"k":"D","t":"不能照搬照抄"}],"ans":"ABD","ref":"","extra":[],"explanation":""},{"id":296,"sec":12,"secTitle":"第十三专题 法治道路 法治中国","type":"multi","num":6,"stem":"《中共中央关于制定国民经济和社会发展第十五个五年规划的建议》指出要规范司法权力运行，完善司法公正实现和评价机制，提高司法裁判（ ）","opts":[{"k":"A","t":"公正性"},{"k":"B","t":"稳定性"},{"k":"C","t":"权威性"},{"k":"D","t":"正当性"}],"ans":"ABC","ref":"","extra":[],"explanation":""},{"id":297,"sec":12,"secTitle":"第十三专题 法治道路 法治中国","type":"judge","num":1,"stem":"习近平法治思想深刻揭示了社会主义法治的生命力和优越性。（ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":298,"sec":12,"secTitle":"第十三专题 法治道路 法治中国","type":"judge","num":2,"stem":"道德是社会主义法治最根本的保证。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":299,"sec":12,"secTitle":"第十三专题 法治道路 法治中国","type":"judge","num":3,"stem":"“党大还是法大”是一个伪命题，“权大还是法大”是一个真命题。（ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":300,"sec":12,"secTitle":"第十三专题 法治道路 法治中国","type":"judge","num":4,"stem":"法律面前人人平等，但不适用于高级领导干部。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":301,"sec":12,"secTitle":"第十三专题 法治道路 法治中国","type":"judge","num":5,"stem":"恶法亦法，所以可以不用立善法。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":302,"sec":12,"secTitle":"第十三专题 法治道路 法治中国","type":"judge","num":6,"stem":"“天下之事，不难于立法，而难于法之必行。”提醒我们建设完备的法律规范体系，是中国特色社会主义法治体系的前提。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":303,"sec":12,"secTitle":"第十三专题 法治道路 法治中国","type":"judge","num":7,"stem":"法治思维是指以法治价值和法治精神为导向，运用法律原则、法律规则、法律方法思考和处理问题的思维模式。（ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":304,"sec":12,"secTitle":"第十三专题 法治道路 法治中国","type":"judge","num":8,"stem":"全体社会成员尊重和维护法律权威，不仅是保证法律发挥作用的基本前提和要求，而且是保障个人平安幸福的底线和红线。 （ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":305,"sec":12,"secTitle":"第十三专题 法治道路 法治中国","type":"short","num":1,"stem":"简述为什么要走中国特色社会主义法治道路。","opts":[],"ans":"","ref":"1.简述为什么要走中国特色社会主义法治道路。\n（1）走中国特色社会主义法治道路，是历史的必然结论。\n（2）走中国特色社会主义法治道路，是由我国社会主义国家性质所决定的。\n（3）走中国特色社会主义法治道路，是立足我国基本国情的必然选择。","extra":[],"explanation":""},{"id":306,"sec":12,"secTitle":"第十三专题 法治道路 法治中国","type":"short","num":2,"stem":"简述坚持中国特色社会主义法治道路必须遵循的原则。","opts":[],"ans":"","ref":"2.简述坚持中国特色社会主义法治道路必须遵循的原则。\n（1）坚持中国共产党的领导。\n（2）坚持人民主体地位。\n（3）坚持法律面前人人平等。\n（4）坚持依法治国和以德治国相结合。\n（5）坚持从中国实际出发。","extra":[],"explanation":""},{"id":307,"sec":12,"secTitle":"第十三专题 法治道路 法治中国","type":"short","num":3,"stem":"简述建设中国特色社会主义法治体系的主要内容。","opts":[],"ans":"","ref":"3.简述建设中国特色社会主义法治体系的主要内容。\n（1）完备的法律规范体系\n（2）高效的法治实施体系\n（3）严密的法治监督体系\n（4）有力的法治保障体系\n（5）完善的党内法规体系","extra":[],"explanation":""},{"id":308,"sec":12,"secTitle":"第十三专题 法治道路 法治中国","type":"case","num":1,"stem":"材料一：坚持全面依法治国，协同推进科学立法、严格执法、公正司法、全民守法。加强宪法法律实施和监督，完善维护国家法治统一制度机制。加强立法规划和立法审查，提高立法质量。强化法治政府建设，全面落实行政规范性文件备案审查，完善实质性化解行政争议机制。推进政法工作数字化平台建设，强化跨部门执法司法协同和监督。强化检察监督，加强公益诉讼。依法保障人身权、财产权、人格权，健全规范涉企执法长效机制，防止和纠正违规异地执法、趋利性执法。健全国家执行体制，有效解决“执行难”问题。加快涉外法治体系和能力建设，健全国际商事调解、仲裁、诉讼等机制。加强领导干部依法办事监督检查，完善综合性法治评价工作机制。推进法治社会建设，营造全社会崇尚法治、恪守规则、尊重契约、维护公正的良好环境。","opts":[],"ans":"","ref":"1.结合材料一，思考如何建设法治中国。\n（1）要以建设中国特色社会主义法治体系为总抓手。\n（2）要围绕保障和促进社会公平正义，坚持依法治国、依法执政、依法行政共同推进，法治国家、法治政府、法治社会一体建设。\n（3）要全面推进科学立法、严格执法、公正司法、全民守法。\n（4）要维护宪法的权威，加强宪法的实施与监督\n（5）要整体谋划，更加注重法治中国建设的系统性、整体性、协同性。","extra":["——《中共中央关于制定国民经济和社会发展第十五个五年规划的建议》节选。","1.结合材料一，思考如何建设法治中国。"],"explanation":""},{"id":309,"sec":13,"secTitle":"第十四专题 宪法法律 根本大法","type":"single","num":1,"stem":"（ ）是国家的根本大法，是治国安邦的总章程.","opts":[{"k":"A","t":"宪法"},{"k":"B","t":"民法"},{"k":"C","t":"行政法"},{"k":"D","t":"社会保障法"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":310,"sec":13,"secTitle":"第十四专题 宪法法律 根本大法","type":"single","num":2,"stem":"我国的第一部宪法是（）。","opts":[{"k":"A","t":"《铁定宪法大纲》"},{"k":"B","t":"《中华民国宪法》"},{"k":"C","t":"《1954年宪法》"},{"k":"D","t":"《1982年宪法》"}],"ans":"C","ref":"","extra":[],"explanation":""},{"id":311,"sec":13,"secTitle":"第十四专题 宪法法律 根本大法","type":"single","num":3,"stem":"我国现行宪法于（ ）年，五届全国人大五次会议通过。","opts":[{"k":"A","t":"1954"},{"k":"B","t":"1975"},{"k":"C","t":"1982"},{"k":"D","t":"2018"}],"ans":"C","ref":"","extra":[],"explanation":""},{"id":312,"sec":13,"secTitle":"第十四专题 宪法法律 根本大法","type":"single","num":4,"stem":"对我国现行宪法共进行了几次部分修改？（ ）","opts":[{"k":"A","t":"三"},{"k":"B","t":"四"},{"k":"C","t":"六"},{"k":"D","t":"五"}],"ans":"D","ref":"","extra":[],"explanation":""},{"id":313,"sec":13,"secTitle":"第十四专题 宪法法律 根本大法","type":"single","num":5,"stem":"关于宪法宣誓，下列说法准确的是（ ）。","opts":[{"k":"A","t":"所有机关工作人员就职时应当按照法律规定公开进行宪法宣誓。"},{"k":"B","t":"党的机关工作人员就职时应当按照法律规定公开进行宪法宣誓。"},{"k":"C","t":"党和国家工作人员就职时应当按照法律规定公开进行宪法宣誓。"},{"k":"D","t":"国家工作人员就职时应当按照法律规定公开进行宪法宣誓。"}],"ans":"D","ref":"","extra":[],"explanation":""},{"id":314,"sec":13,"secTitle":"第十四专题 宪法法律 根本大法","type":"single","num":6,"stem":"我国宪法是根本法，是（ ）的集中体现。","opts":[{"k":"A","t":"党和人民意志"},{"k":"B","t":"中华民族团结"},{"k":"C","t":"国家根本制度"},{"k":"D","t":"中国政治体制"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":315,"sec":13,"secTitle":"第十四专题 宪法法律 根本大法","type":"single","num":7,"stem":"“依法治国，建设社会主义法治国家”被写入宪法是在（ ）。","opts":[{"k":"A","t":"1993年"},{"k":"B","t":"1997年"},{"k":"C","t":"1999年"},{"k":"D","t":"2004年"}],"ans":"C","ref":"","extra":[],"explanation":""},{"id":316,"sec":13,"secTitle":"第十四专题 宪法法律 根本大法","type":"single","num":8,"stem":"中华人民共和国的一切权力属于（ ）","opts":[{"k":"A","t":"公民"},{"k":"B","t":"居民"},{"k":"C","t":"人民"},{"k":"D","t":"国民"}],"ans":"C","ref":"","extra":[],"explanation":""},{"id":317,"sec":13,"secTitle":"第十四专题 宪法法律 根本大法","type":"single","num":9,"stem":"（ ）是其他法律的立法基础和立法依据。","opts":[{"k":"A","t":"基本法"},{"k":"B","t":"宪法"},{"k":"C","t":"民法"},{"k":"D","t":"刑法"}],"ans":"B","ref":"","extra":[],"explanation":""},{"id":318,"sec":13,"secTitle":"第十四专题 宪法法律 根本大法","type":"single","num":10,"stem":"宪法的生命在于（ ），宪法的权威也在于（ ）。","opts":[{"k":"A","t":"监督"},{"k":"B","t":"实施"},{"k":"C","t":"解释"},{"k":"D","t":"效力"}],"ans":"B","ref":"","extra":[],"explanation":""},{"id":319,"sec":13,"secTitle":"第十四专题 宪法法律 根本大法","type":"multi","num":1,"stem":"在我国，宪法和法律赋予公民享有监督权。下列做法中属于正确行使监督权的是( )","opts":[{"k":"A","t":"小东向媒体反映某网吧有未成年人学生出入"},{"k":"B","t":"小明向当地环保部门反映某化工企业偷排污水"},{"k":"C","t":"小阳在小区橱窗内张贴“广场舞”扰民的大字报"},{"k":"D","t":"小亮向人大代表反映校门口长期存在的交通拥堵问题"}],"ans":"ABD","ref":"","extra":[],"explanation":""},{"id":320,"sec":13,"secTitle":"第十四专题 宪法法律 根本大法","type":"multi","num":2,"stem":"2020年6月，山东冠县农家女陈春秀被冒名顶替上学的事件引发舆论关注。7月2日，教育部针对公众关心的“冒名顶替”问题，专门作出了严肃表态。12月26日，第十三届全国人大常委会表决通过的刑法修正案，将冒名顶替他人高等教育入学资格认定为犯罪。这说明（ ）","opts":[{"k":"A","t":"国家尊重和保障人权"},{"k":"B","t":"坚持党的领导"},{"k":"C","t":"民主集中制"},{"k":"D","t":"尊重和保障人权是立法活动的基本要求"}],"ans":"AD","ref":"","extra":[],"explanation":""},{"id":321,"sec":13,"secTitle":"第十四专题 宪法法律 根本大法","type":"multi","num":3,"stem":"我国宪法的基本原则包括（ ）","opts":[{"k":"A","t":"党的领导原则"},{"k":"B","t":"人民主权原则"},{"k":"C","t":"责权相当原则"},{"k":"D","t":"民主集中制原则"}],"ans":"ABD","ref":"","extra":[],"explanation":""},{"id":322,"sec":13,"secTitle":"第十四专题 宪法法律 根本大法","type":"multi","num":4,"stem":"中华人民共和国设立（ ）和（ ）","opts":[{"k":"A","t":"国家监察委员会"},{"k":"B","t":"国家安全委员会"},{"k":"C","t":"地方各级监察委员会"},{"k":"D","t":"地方各级安全委员会"}],"ans":"AC","ref":"","extra":[],"explanation":""},{"id":323,"sec":13,"secTitle":"第十四专题 宪法法律 根本大法","type":"multi","num":5,"stem":"完善我国宪法的监督包括（）","opts":[{"k":"A","t":"健全人大工作机制"},{"k":"B","t":"健全宪法解释机制"},{"k":"C","t":"健全备案审查机制"},{"k":"D","t":"健全合宪性审查机制"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":324,"sec":13,"secTitle":"第十四专题 宪法法律 根本大法","type":"judge","num":1,"stem":"民法因其是保护人民群众最普遍的权利所以是我国最根本、最重要的法律。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":325,"sec":13,"secTitle":"第十四专题 宪法法律 根本大法","type":"judge","num":2,"stem":"人民当家作主是社会主义民主政治的本质和核心。（ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":326,"sec":13,"secTitle":"第十四专题 宪法法律 根本大法","type":"judge","num":3,"stem":"国家权力运行和行使必须接受各种形式的监督。（ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":327,"sec":13,"secTitle":"第十四专题 宪法法律 根本大法","type":"judge","num":4,"stem":"中国共产党只要遵守常规，不需要在法律范围内活动。（ ）","opts":[],"ans":"F","ref":"","extra":[],"explanation":""},{"id":328,"sec":13,"secTitle":"第十四专题 宪法法律 根本大法","type":"judge","num":5,"stem":"依法治国是坚持和发展中国特色社会主义的本质要求和重要保障，是实现国家治理体系和治理能力现代化的必然要求。（ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":329,"sec":13,"secTitle":"第十四专题 宪法法律 根本大法","type":"short","num":1,"stem":"我国宪法的基本原则有哪些？","opts":[],"ans":"","ref":"（1）党的领导原则。\n（2）人民当家作主原则。\n（3）尊重和保障人权原则。\n（4）社会主义法治原则。\n（5）民主集中制原则。","extra":[],"explanation":""},{"id":330,"sec":13,"secTitle":"第十四专题 宪法法律 根本大法","type":"case","num":1,"stem":"立善法于天下,则天下治;立善法于一国,则一国治。70年来,党领导人民不断探索实践,逐步形成了中国特色社会主义国家制度和法律体系,为当代中国国家治理和科学发展提供了全面的制度保障。","opts":[],"ans":"","ref":"答题要点：\n（1）宪法是国家的根本法，是党和人民意志的集中体现。宪法是党和人民意志的集中体现，是通过科学民主程序形成的国家根本法，宪法制定与修改要广察民情、广纳民意、广聚民智，充分体现人民的意志。\n（2）我国宪法是国家各项制度和法律法规的总依据。在法律效力上，宪法的法律效力最高。具体来说即宪法不仅是制定普通法的依据，任何法律、法规都不得与宪法的原则和精神相违背，而且宪法是一切国家机关、社会团体和全体公民的最高行为准则。\n（3）我国宪法规定了国家的根本制度。宪法不仅反映着一个国家政治、经济、文化和社会生活等各方面的主要内容及其发展方向，而且从社会制度和国家制度的根本原则上规范着整个国家的活动，因而具有国家总章程的意义。\n（4）宪法是维系一个国家、一个民族凝聚力的根本纽带。宪法作为国家根本法，在历史中造就，维系着一个国家的基本认同。在利益格局多元、结构高度复杂、充满不确定性的现代社会，宪法是实现国家认同，促进社会整合，确保人民稳定预期的重要保证。","extra":["今天,在浙江省杭州市北山街84号历史资料陈列馆的墙壁上,仍然镌刻着毛主席当年说过的话:“治国须有一部大法。”","在中华人民共和国第一届全国人民代表大会第一次会议上,新中国第一部宪法以全体代表全票赞成的结果诞生!","中华人民共和国宪法是我国的根本大法，是治国安邦的总章程。中国特色社会主义法律体系以宪法为统帅，由法律、行政法规、地方性法规等多个层次的法律规范构成。这些法律规范由不同立法主体按照宪法和法律规定的立法权限制定，具有不同法律效力，都是中国特色社会主义法律体系的有机组成部分，共同构成一个科学和谐的统一整体。","结合材料回答：试述宪法的地位。"],"explanation":""},{"id":331,"sec":14,"secTitle":"第十五专题 尊法学法 守法用法","type":"single","num":1,"stem":"关于法律面前人人平等，下列说法不准确的是（ ）。","opts":[{"k":"A","t":"平等享受公民权利、平等履行公民义务"},{"k":"B","t":"一切违反宪法法律的行为都必须平等予以追究"},{"k":"C","t":"只要是公民有诉求，就应当得到平等对待"},{"k":"D","t":"只要是合法权益，就应当依法得到平等保护"}],"ans":"C","ref":"","extra":[],"explanation":""},{"id":332,"sec":14,"secTitle":"第十五专题 尊法学法 守法用法","type":"single","num":2,"stem":"关于权力制约，下列表述不准确的是（ ）。","opts":[{"k":"A","t":"权力由法定，即法无授权不可为，是指国家机关的职权必须来自法律明确授予"},{"k":"B","t":"有权必有责，是指国家机关在获得权力的同时必须承担相应的职责和责任"},{"k":"C","t":"用权受监督，是指国家权力的运行和行使接受法律监督部门的监督"},{"k":"D","t":"违法受追究，是指国家工作人员违法行使权力必须受到法律的追究和制裁"}],"ans":"C","ref":"","extra":[],"explanation":""},{"id":333,"sec":14,"secTitle":"第十五专题 尊法学法 守法用法","type":"single","num":3,"stem":"在对法律问题的思考与处理上，应当坚持（ ）优先原则。","opts":[{"k":"A","t":"道德思维"},{"k":"B","t":"经济思维"},{"k":"C","t":"政治思维"},{"k":"D","t":"法律思维"}],"ans":"D","ref":"","extra":[],"explanation":""},{"id":334,"sec":14,"secTitle":"第十五专题 尊法学法 守法用法","type":"single","num":4,"stem":"下列关于法治与法制的表述正确的是（ ）","opts":[{"k":"A","t":"法治的核心是权利保障与权力制约"},{"k":"B","t":"法治与法制的根本区别在于社会对法律的重视程度不同"},{"k":"C","t":"实现了法制，就不会出现牺牲个案实体正义的情况"},{"k":"D","t":"法治要求法律全面地、全方位地介入社会生活，这意味着法律取代了其他社会调整手段"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":335,"sec":14,"secTitle":"第十五专题 尊法学法 守法用法","type":"single","num":5,"stem":"法律权威是就国家和社会管理过程中法律地位和作用而言，是指（ ）","opts":[{"k":"A","t":"法的国家强制性"},{"k":"B","t":"法的普遍性"},{"k":"C","t":"法的国家意志性"},{"k":"D","t":"法的不可违抗性"}],"ans":"D","ref":"","extra":[],"explanation":""},{"id":336,"sec":14,"secTitle":"第十五专题 尊法学法 守法用法","type":"single","num":6,"stem":"生命健康权，即维持生命存在的权利。其中，（）是人最基本、最原始的权利，具有神圣性与不可转让性，不可非法剥夺，是人享有其他各项权利的前提。","opts":[{"k":"A","t":"生命权"},{"k":"B","t":"健康权"},{"k":"C","t":"劳动权"},{"k":"D","t":"休息权"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":337,"sec":14,"secTitle":"第十五专题 尊法学法 守法用法","type":"single","num":7,"stem":"对个人而言，（ ）是公民权利的重要内容，是公民在社会生活中获得自由与实现经济利益的必要途径。","opts":[{"k":"A","t":"社会经济权利"},{"k":"B","t":"人身权利"},{"k":"C","t":"政治权利"},{"k":"D","t":"文化教育权利"}],"ans":"A","ref":"","extra":[],"explanation":""},{"id":338,"sec":14,"secTitle":"第十五专题 尊法学法 守法用法","type":"single","num":8,"stem":"（ ）是公民赖以生存的基础，是行使其他权利的物质保障。","opts":[{"k":"A","t":"休息权"},{"k":"B","t":"社会保障权"},{"k":"C","t":"劳动权"},{"k":"D","t":"物质帮助权"}],"ans":"C","ref":"","extra":[],"explanation":""},{"id":339,"sec":14,"secTitle":"第十五专题 尊法学法 守法用法","type":"single","num":9,"stem":"没有无权利的义务，也没有无义务的权利，这句话说明（ ）","opts":[{"k":"A","t":"公民的权利与义务是对立的"},{"k":"B","t":"公民的权利和义务是平等的"},{"k":"C","t":"公民的权利和义务是统一的"},{"k":"D","t":"公民的权利和义务没有区别"}],"ans":"C","ref":"","extra":[],"explanation":""},{"id":340,"sec":14,"secTitle":"第十五专题 尊法学法 守法用法","type":"single","num":10,"stem":"法律的权威源自于（ ）","opts":[{"k":"A","t":"司法的公正"},{"k":"B","t":"人民的内心拥护和真诚信仰"},{"k":"C","t":"严格的执法"},{"k":"D","t":"法治宣传"}],"ans":"B","ref":"","extra":[],"explanation":""},{"id":341,"sec":14,"secTitle":"第十五专题 尊法学法 守法用法","type":"multi","num":1,"stem":"侵害英雄烈士等的（ ），损害社会公共利益的，应当承担民事责任。","opts":[{"k":"A","t":"名誉"},{"k":"B","t":"肖像"},{"k":"C","t":"荣誉"},{"k":"D","t":"姓名"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":342,"sec":14,"secTitle":"第十五专题 尊法学法 守法用法","type":"multi","num":2,"stem":"政治权利是公民参与国家政治生活的权利和自由的统称，主要包括（ ）","opts":[{"k":"A","t":"选举权"},{"k":"B","t":"表达权"},{"k":"C","t":"民主管理权"},{"k":"D","t":"监督权"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":343,"sec":14,"secTitle":"第十五专题 尊法学法 守法用法","type":"multi","num":3,"stem":"社会经济权利是公民权利的重要内容，主要包括（ ）","opts":[{"k":"A","t":"劳动权"},{"k":"B","t":"休息权"},{"k":"C","t":"社会保障权"},{"k":"D","t":"物质帮助权"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":344,"sec":14,"secTitle":"第十五专题 尊法学法 守法用法","type":"multi","num":4,"stem":"依法行使权利要求公民在行使权利是做到（ ）","opts":[{"k":"A","t":"权利行使目的的正当性"},{"k":"B","t":"权力行使的必要限度"},{"k":"C","t":"权力行使方式的法定性"},{"k":"D","t":"权利行使的程序正当"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":345,"sec":14,"secTitle":"第十五专题 尊法学法 守法用法","type":"multi","num":5,"stem":"人身权利主要包括（ ）。","opts":[{"k":"A","t":"生命健康权"},{"k":"B","t":"人格尊严权"},{"k":"C","t":"通信自由权"},{"k":"D","t":"住宅安全权"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":346,"sec":14,"secTitle":"第十五专题 尊法学法 守法用法","type":"multi","num":6,"stem":"财产权利，是指公民、法人或其他组织通过劳动或其他合法方式取得财产和（ ）财产的权利。","opts":[{"k":"A","t":"占有"},{"k":"B","t":"使用"},{"k":"C","t":"收益"},{"k":"D","t":"处分"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":347,"sec":14,"secTitle":"第十五专题 尊法学法 守法用法","type":"multi","num":7,"stem":"关于法律义务下列说法正确的是（ ）。","opts":[{"k":"A","t":"法律义务是历史的"},{"k":"B","t":"法律义务源于现实需要"},{"k":"C","t":"法律义务必须依法设定"},{"k":"D","t":"法律义务可能发生变化"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":348,"sec":14,"secTitle":"第十五专题 尊法学法 守法用法","type":"multi","num":8,"stem":"关于法律权利下列说法正确的是（ ）。","opts":[{"k":"A","t":"法律权利的内容、种类和实现程度受社会物质生活条件的制约"},{"k":"B","t":"法律权利的内容、分配和实现方式因社会制度和国家法律的不同而存在差异"},{"k":"C","t":"法律权利不仅由法律规定或认可，而且受法律维护或保障，具有不可侵犯性"},{"k":"D","t":"法律权利必须依法行使，不能不择手段地行使法律权利"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":349,"sec":14,"secTitle":"第十五专题 尊法学法 守法用法","type":"multi","num":9,"stem":"关于法治思维下列说法正确的是（ ）。","opts":[{"k":"A","t":"是一种正当性思维"},{"k":"B","t":"是一种规范性思维"},{"k":"C","t":"是一种可靠的逻辑思维"},{"k":"D","t":"是一种符合规律、尊重事实的科学思维"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":350,"sec":14,"secTitle":"第十五专题 尊法学法 守法用法","type":"multi","num":10,"stem":"人身权利，是指公民的人身不受非法侵犯的权利。它是公民参加国家政治、经济与社会生活的基础，是公民权利的重要内容。人身权利主要包括（ ）","opts":[{"k":"A","t":"生命健康权"},{"k":"B","t":"人身自由权"},{"k":"C","t":"人格尊严权"},{"k":"D","t":"住宅安全权"}],"ans":"ABCD","ref":"","extra":[],"explanation":""},{"id":351,"sec":14,"secTitle":"第十五专题 尊法学法 守法用法","type":"judge","num":1,"stem":"尊法学法守法用法，必须养成良好的法治思维和行为方式，做到在法治之下，而不是法治之外，更不是法治之上（ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":352,"sec":14,"secTitle":"第十五专题 尊法学法 守法用法","type":"judge","num":2,"stem":"任何公民享有宪法和法律规定的权利，同时也必须履行宪法和法律规定的义务。（ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":353,"sec":14,"secTitle":"第十五专题 尊法学法 守法用法","type":"judge","num":3,"stem":"只有在思想上尊法崇法，才能在实践中守法护法（ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":354,"sec":14,"secTitle":"第十五专题 尊法学法 守法用法","type":"judge","num":4,"stem":"尊重和维护法律权威的重要意义之一是实现人民意志、维护人民利益、保障人民权利的基本途径（ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":355,"sec":14,"secTitle":"第十五专题 尊法学法 守法用法","type":"judge","num":5,"stem":"尊重和维护法律权威的基本要求有信仰法律、遵守法律、服从法律、维护法律（ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":356,"sec":14,"secTitle":"第十五专题 尊法学法 守法用法","type":"judge","num":6,"stem":"任何公民享有宪法和法律规定的权利，同时也必须履行宪法和法律规定的义务。（ ）","opts":[],"ans":"T","ref":"","extra":[],"explanation":""},{"id":357,"sec":14,"secTitle":"第十五专题 尊法学法 守法用法","type":"short","num":1,"stem":"如何提升法治素养？","opts":[],"ans":"","ref":"1.如何提升法治素养\n尊重法律权威，信仰法律，对法律常怀敬畏之心。\n学习法律知识，通过各种途径开展法律知识的学习，这是提升法治素养的前提。\n养成守法习惯，增强规则意识，守住法律底线。\n提高用法能力，维护自身权利的同时维护社会利益。","extra":[],"explanation":""},{"id":358,"sec":14,"secTitle":"第十五专题 尊法学法 守法用法","type":"short","num":2,"stem":"简析法律权利与法律义务的关系。","opts":[],"ans":"","ref":"2.简析法律权利与法律义务的关系\n法律权利和法律义务是相互统一，相互依存的。\n公民在享受权利的同时需要承担相应的义务。\n法律权利和义务是平等的，没有超越法律的特权。\n总之在日常生活中我们要将二者统一起来依法行使权力和履行义务。","extra":[],"explanation":""},{"id":359,"sec":14,"secTitle":"第十五专题 尊法学法 守法用法","type":"case","num":1,"stem":"案例一：孙某接受某保洁公司服务后，因对服务质量及服务人员态度不满，以“避雷帖”为题在小红书发布个人体验（用词包括“服务太差了”“大家一定避雷”等），详细描述商家服务的细节，并附上服务前后对比照片及与该保洁公司服务人员的微信聊天截图，引起网友对保洁公司的负面评论。保洁公司认为，孙某的发帖行为构成污蔑、造谣、误导公众认知，对该保洁公司构成名誉权侵权，影响了保洁公司的业务量，遂诉至法院，请求法院判令孙某赔礼道歉并赔偿损失。","opts":[],"ans":"","ref":"（1）结合材料，什么是言论自由？\n要点：\n言论自由权是公民政治权利的重要内容，我国宪法规定公民有言论、出版、集会、结社、游行、示威的自由。公民在行使自由和权利的时候，不得损害国家的、社会的、集体的利益和其他公民的合法的自由和权利。\n（2）结合自身，谈谈如何行使言论自由的权利？\n要点：\n（1）言论自由必须依法行使。（2）不得损害国家的、社会的、集体的利益（3）言论自由不得侵害他人合法的自由和权利。围绕此三方面酌情给分","extra":["法院经审理认为，孙某基于其自身感受在网络平台发帖描述个人不良感受，虽然内容涉及对保洁公司的负面评论，亦引起了网民的负面跟评。但法院结合孙某提交的保洁服务前后对比照片、双方沟通的微信聊天记录、证人证言、当事人陈述等证据查明，孙某的言论并无不实之处，亦不存在侮辱性等不恰当言辞，仅是对保洁公司服务的客观、真实描述，且受众在查看孙某发布的帖子时，亦能够根据孙某所附的微信聊天截图、服务前后对比照片客观判断孙某所述内容是否客观、真实，并不会导致受众仅仅以孙某编写的部分激烈言辞而片面地看待双方的争执，孙某的发帖行为尚不能达到侮辱、诽谤的程度，故法院认定孙某的行为不构成名誉权侵权。","案例二：某某智能门锁店师傅杨某在为吕某房屋安装智能门锁时与吕某发生分歧，之后，吕某在网络平台发布“避雷某某智能锁”帖子（措辞包括“太垃圾了”“挂羊头卖狗肉”“什么问题都不解决，只知道收钱”等），导致网民负面跟评、转发。某某智能锁以吕某发布不实、侮辱性言论，对其构成名誉权侵权为由诉至法院，请求法院判令吕某停止侵害、消除影响、赔礼道歉。","法院经审理认为，从吕某的发帖内容来看，吕某大段描述了杨某在安装门锁时出现的问题和侮辱性评价，而某某智能门锁店在本案中提交的微信聊天记录内容、现场视频可以证实，杨某在提供门锁安装服务时虽然出现了一些小问题，但杨某已在第一时间积极予以了回应和解决，服务态度友好。在此情况下，吕某因服务完成之后其提出的打折需求未得到满足而对某某智能门锁店耿耿于怀，在网络平台上进行具有侮辱性的片面不实评论，并引发评论区的负面讨论，构成对某某智能门锁店的名誉权侵权，法院最终判令吕某删除帖子、消除影响，并在网络平台上公开发布道歉声明并保留30天以上。","（1）结合材料，什么是言论自由？","（2）结合自身，谈谈如何行使言论自由的权利？","《思想道德与法治》"],"explanation":""}]};</script>
+<script>
+(function () {
+  'use strict';
+
+  var TYPE_ORDER = ['single', 'multi', 'judge', 'short', 'case'];
+  var TYPE_NAMES = { single: '单选题', multi: '多选题', judge: '判断题', short: '简答题', case: '材料分析题' };
+  var TYPE_ICONS = { single: 'A', multi: '多', judge: '判', short: '简', case: '材' };
+  var LETTERS = 'ABCDEFGH';
+
+  function esc(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function cleanName(value) {
+    return String(value == null ? '' : value).replace(/\s+/g, '');
+  }
+  function hashString(text) {
+    var h = 2166136261;
+    for (var i = 0; i < text.length; i++) {
+      h ^= text.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(36);
+  }
+  function shuffle(list) {
+    var arr = list.slice();
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  function sortLetters(value) {
+    return String(value || '').toUpperCase().replace(/[^A-H]/g, '').split('')
+      .filter(function (c, i, a) { return a.indexOf(c) === i; }).sort().join('');
+  }
+
+  function createPlayer(bank) {
+    bank = bank || {};
+    var items = Array.isArray(bank.items) ? bank.items.filter(function (it) { return it && it.stem; }) : [];
+    var sections = Array.isArray(bank.sections) ? bank.sections.slice() : [];
+    if (!sections.length) sections = [{ title: '题库', idx: 0 }];
+    sections.forEach(function (sec, idx) { sec.idx = idx; });
+    var byId = {};
+    items.forEach(function (it, idx) {
+      if (it.id == null) it.id = idx + 1;
+      byId[it.id] = it;
+    });
+    var presentTypes = TYPE_ORDER.filter(function (t) { return items.some(function (it) { return it.type === t; }); });
+    if (!presentTypes.length) presentTypes = TYPE_ORDER.slice();
+    var fingerprint = [bank.title || '', items.length, items.length ? items[0].stem : '', items.length ? items[items.length - 1].stem : ''].join('|');
+    var storageKey = 'quiz-note:' + hashString(fingerprint);
+
+    function loadStore() {
+      try {
+        var raw = localStorage.getItem(storageKey);
+        var parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === 'object' ? parsed : {};
+      } catch (err) { return {}; }
+    }
+    var saved = loadStore();
+    var state = {
+      ans: (saved.ans && typeof saved.ans === 'object') ? saved.ans : {},
+      wrong: (saved.wrong && typeof saved.wrong === 'object') ? saved.wrong : {},
+      sec: -1,
+      types: presentTypes.slice(),
+      kw: '',
+      recite: false,
+      pos: 0,
+      mode: '',
+      poolIds: null,
+      exam: null,
+      examAns: {},
+      wrongFresh: {},
+      pending: {},
+      revealed: {},
+      timerId: null,
+      autoTimer: null,
+      autoNext: saved.autoNext !== false,
+      view: 'quiz'
+    };
+
+    Object.keys(state.ans).forEach(function (id) { if (!byId[id]) delete state.ans[id]; });
+    Object.keys(state.wrong).forEach(function (id) { if (!byId[id]) delete state.wrong[id]; });
+
+    function saveStore() {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify({ ans: state.ans, wrong: state.wrong, autoNext: state.autoNext }));
+      } catch (err) { /* localStorage may be unavailable on file:// */ }
+    }
+
+    var root = document.getElementById('quiz-root');
+    if (!root) {
+      root = document.createElement('div');
+      root.id = 'quiz-root';
+      document.body.appendChild(root);
+    }
+
+    var title = bank.title || '题库练习';
+    var subtitleTypes = presentTypes.map(function (t) { return TYPE_NAMES[t]; }).join(' / ');
+    root.innerHTML =
+      '<header class="app-header">' +
+        '<div class="header-inner">' +
+          '<div class="header-top">' +
+            '<div class="header-title-wrap">' +
+              '<div class="eyebrow">OFFLINE PRACTICE</div>' +
+              '<div class="title-line">' +
+                '<h1 class="app-title">' + esc(title) + ' · 题库练习</h1>' +
+                '<button class="btn btn-glass btn-sm chapter-entry-btn" id="btnOpenChapters" aria-controls="sidebar" aria-label="选择章节">章节 ▾</button>' +
+              '</div>' +
+              '<div class="app-sub">共 ' + items.length + ' 道题 · ' + sections.length + ' 个专题 <span class="app-sub-types">· ' + esc(subtitleTypes) + '</span><span class="app-sub-save"> · 进度保存在本机</span></div>' +
+            '</div>' +
+            '<div class="header-actions">' +
+              '<button class="btn btn-light btn-sm" id="btnExam">开始模拟考试</button>' +
+              '<button class="btn btn-glass btn-sm" id="btnWrong">错题重练</button>' +
+              '<button class="btn btn-glass btn-sm" id="btnRand">随机抽 20 题</button>' +
+              '<button class="btn btn-glass btn-sm" id="btnReset">清空进度</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="header-stats">' +
+            '<span class="stat">已做 <b id="sDone">0</b></span>' +
+            '<span class="stat">答对 <b id="sOk">0</b></span>' +
+            '<span class="stat">正确率 <b id="sRate">-</b></span>' +
+            '<span class="stat">错题 <b id="sWrong">0</b></span>' +
+            '<span class="header-progress" title="总体进度"><i id="sBar"></i></span>' +
+            '<span class="exam-chip" id="examTimer">剩余 00:00</span>' +
+          '</div>' +
+        '</div>' +
+      '</header>' +
+      '<div class="app-wrap">' +
+        '<div class="side-backdrop" id="sideBackdrop" aria-hidden="true"></div>' +
+        '<aside class="sidebar" id="sidebar">' +
+          '<div class="side-mobile-head"><span>筛选与设置</span><button class="modal-close" id="sideClose" aria-label="关闭筛选">×</button></div>' +
+          '<section class="side-block">' +
+            '<h3 class="side-title">专题范围 <small id="secHint"></small></h3>' +
+            '<div class="sec-list" id="secList"></div>' +
+          '</section>' +
+          '<section class="side-block">' +
+            '<h3 class="side-title">题型 <small>可多选</small></h3>' +
+            '<div class="chip-row" id="typeChips"></div>' +
+          '</section>' +
+          '<section class="side-block">' +
+            '<h3 class="side-title">搜索题目</h3>' +
+            '<div class="search-box"><input id="kw" placeholder="输入关键词，如：法治" autocomplete="off"><span class="search-icon">⌕</span></div>' +
+          '</section>' +
+          '<section class="side-block">' +
+            '<p class="side-hint">快捷键：<kbd>1</kbd>–<kbd>4</kbd> 选择选项，<kbd>T</kbd>/<kbd>F</kbd> 判断，<kbd>Enter</kbd> 下一题，<kbd>Shift</kbd>+<kbd>Enter</kbd> 上一题。<br>背题模式下直接显示答案与参考要点，不记录作答。</p>' +
+          '</section>' +
+          '<section class="side-block side-actions">' +
+            '<button class="btn btn-ghost btn-sm" id="btnAuto" aria-pressed="true">自动下一题：开</button>' +
+            '<button class="btn btn-ghost btn-sm" id="btnRecite">背题模式：关</button>' +
+          '</section>' +
+        '</aside>' +
+        '<main class="main-col">' +
+          '<div class="top-strip" id="topStrip"></div>' +
+          '<div class="question-card" id="qbox"></div>' +
+        '</main>' +
+      '</div>' +
+      '<footer class="app-footer"><div class="footer-inner">' +
+        '<span>题库来源：' + esc(bank.sourceName || title) + ' · 本页面完全离线，作答记录仅保存在本机浏览器</span>' +
+        '<span>共 ' + items.length + ' 题，祝复习顺利。</span>' +
+      '</div></footer>' +
+      '<div class="pager-dock" id="pagerDock" aria-label="切题">' +
+        '<button class="dock-btn dock-prev" id="dockPrev" aria-label="上一题">← 上一题</button>' +
+        '<span class="dock-pos" id="dockPos">1 / ' + items.length + '</span>' +
+        '<button class="dock-btn dock-next" id="dockNext" aria-label="下一题">下一题 →</button>' +
+      '</div>' +
+      '<div id="modalHost"></div><div class="toast-host" id="toastHost" aria-live="polite"></div>';
+
+    var qbox = root.querySelector('#qbox');
+    var modalHost = root.querySelector('#modalHost');
+    var toastHost = root.querySelector('#toastHost');
+
+    function $(id) { return root.querySelector('#' + id); }
+
+    function toast(message) {
+      Array.prototype.forEach.call(toastHost.children, function (old) {
+        if (old.textContent === message) old.remove();
+      });
+      var el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = message;
+      toastHost.appendChild(el);
+      while (toastHost.children.length > 2) toastHost.firstChild.remove();
+      setTimeout(function () { el.remove(); }, 2600);
+    }
+
+    function isNarrow() {
+      return window.matchMedia ? window.matchMedia('(max-width: 960px)').matches : window.innerWidth <= 960;
+    }
+    function openSidebar(fromChapters) {
+      if (!isNarrow()) return;
+      clearAutoAdvance();
+      if (fromChapters) {
+        var sidebar = $('sidebar');
+        if (sidebar) sidebar.scrollTop = 0;
+      }
+      document.body.classList.add('side-open');
+      var close = $('sideClose');
+      if (close) close.focus();
+    }
+    function closeSidebar() {
+      document.body.classList.remove('side-open');
+    }
+    function clearAutoAdvance() {
+      if (state.autoTimer) {
+        clearTimeout(state.autoTimer);
+        state.autoTimer = null;
+      }
+    }
+    function scheduleAutoAdvance(it, rec) {
+      clearAutoAdvance();
+      if (!rec || !state.autoNext || state.recite || state.exam) return;
+      if (it.type !== 'single' && it.type !== 'multi' && it.type !== 'judge') return;
+      var list = currentList();
+      if (state.pos >= list.length - 1) return;
+      var expectedId = it.id, expectedPos = state.pos;
+      var delay = rec.ok ? 900 : 1800;
+      if (it.type === 'multi') delay += 150;
+      state.autoTimer = setTimeout(function () {
+        state.autoTimer = null;
+        if (!state.autoNext || state.recite || state.exam) return;
+        var now = currentList();
+        if (state.pos !== expectedPos || !now[state.pos] || now[state.pos].id !== expectedId) return;
+        if (state.pos >= now.length - 1) return;
+        state.pos++;
+        renderQuestion();
+        bringQuestionIntoView();
+      }, delay);
+    }
+    function bringQuestionIntoView() {
+      var rect = qbox.getBoundingClientRect();
+      if (rect.top >= 0) return;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: Math.max(0, window.scrollY + rect.top - 12), behavior: reduce ? 'auto' : 'smooth' });
+    }
+
+    function recOf(it) {
+      var rec;
+      if (state.mode === 'wrong') rec = state.wrongFresh[it.id];
+      else rec = state.exam ? state.examAns[it.id] : state.ans[it.id];
+      if (!rec) return null;
+      if (typeof rec === 'object') return rec;
+      if (rec === 'self-ok' || rec === 'self-bad') return { v: rec, ok: rec === 'self-ok' };
+      return { v: rec, ok: false };
+    }
+    function normalizeObjective(rec, type) {
+      if (!rec) return '';
+      var v = rec.v;
+      if (v == null) return '';
+      if (type === 'judge') return v === true || v === 'T' || v === 'true' ? 'T' : (v === false || v === 'F' || v === 'false' ? 'F' : '');
+      return sortLetters(v);
+    }
+    function correctLetter(it) { return it.type === 'judge' ? (it.ans === 'T' ? 'T' : (it.ans === 'F' ? 'F' : '')) : sortLetters(it.ans); }
+    function checkObjective(it, value) {
+      if (!value) return false;
+      if (it.type === 'multi') {
+        var a = sortLetters(value), b = sortLetters(it.ans);
+        return a.length > 0 && a === b;
+      }
+      return value === (it.type === 'judge' ? (it.ans === 'T' ? 'T' : 'F') : String(it.ans || '').toUpperCase().slice(0, 1));
+    }
+    function answerText(it, value) {
+      if (it.type === 'judge') return value === 'T' ? '正确' : (value === 'F' ? '错误' : '未作答');
+      return value ? String(value) : '未作答';
+    }
+    function correctText(it) {
+      if (it.type === 'judge') return it.ans === 'T' ? '正确' : (it.ans === 'F' ? '错误' : '未提供');
+      return it.ans || '未提供';
+    }
+    function hasBlank(value) { return /[（(]\s*[）)]/.test(String(value || '')); }
+
+    function updateStats() {
+      var done = 0, ok = 0;
+      items.forEach(function (it) {
+        var rec = state.ans[it.id];
+        if (rec) {
+          done++;
+          if (rec.ok) ok++;
+        }
+      });
+      var wrong = 0;
+      items.forEach(function (it) { if (state.wrong[it.id]) wrong++; });
+      var rate = done ? Math.round(ok / done * 100) + '%' : '-';
+      $('sDone').textContent = done;
+      $('sOk').textContent = ok;
+      $('sRate').textContent = rate;
+      $('sWrong').textContent = wrong;
+      $('sBar').style.width = (items.length ? Math.round(done / items.length * 100) : 0) + '%';
+    }
+
+    function baseFiltered() {
+      var kw = state.kw.trim().toLowerCase();
+      return items.filter(function (it) {
+        if (state.sec >= 0 && it.sec !== state.sec) return false;
+        if (state.types.indexOf(it.type) < 0) return false;
+        if (!kw) return true;
+        var hay = [it.stem, it.secTitle, it.ref, it.explanation].concat(it.extra || [])
+          .concat((it.opts || []).map(function (o) { return o.k + ' ' + o.t; })).join(' ').toLowerCase();
+        return hay.indexOf(kw) >= 0;
+      });
+    }
+    function currentList() {
+      if (state.mode === 'exam' && state.exam) {
+        return state.exam.ids.map(function (id) { return byId[id]; }).filter(Boolean);
+      }
+      if (state.poolIds) return state.poolIds.map(function (id) { return byId[id]; }).filter(Boolean);
+      return baseFiltered();
+    }
+
+    function stopTimer() {
+      if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
+    }
+    function beginTimer() {
+      stopTimer();
+      function tick() {
+        if (!state.exam) return;
+        var left = state.exam.end - Date.now();
+        if (left <= 0) {
+          $('examTimer').textContent = '时间到';
+          finishExam(true);
+          return;
+        }
+        var m = Math.floor(left / 60000), s = Math.floor(left % 60000 / 1000);
+        $('examTimer').textContent = '剩余 ' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      }
+      tick();
+      state.timerId = setInterval(tick, 1000);
+    }
+
+    function leaveSpecial(silent) {
+      if (state.exam && !silent) {
+        if (!window.confirm('考试进行中，离开将退出本场考试且不记录本次作答，确定吗？')) return false;
+      }
+      stopTimer();
+      state.exam = null;
+      state.mode = '';
+      state.poolIds = null;
+      state.examAns = {};
+      state.wrongFresh = {};
+      state.pending = {};
+      state.pos = 0;
+      state.view = 'quiz';
+      document.body.classList.remove('exam-on');
+      return true;
+    }
+
+    function renderSide(updateSearch) {
+      var secList = $('secList');
+      var counts = {};
+      items.forEach(function (it) { counts[it.sec] = (counts[it.sec] || 0) + 1; });
+      var doneBySec = {};
+      items.forEach(function (it) { if (state.ans[it.id]) doneBySec[it.sec] = (doneBySec[it.sec] || 0) + 1; });
+      var html = '<button class="sec-item' + (state.sec < 0 ? ' on' : '') + '" data-s="-1"><span class="sec-name">全部专题</span><span class="sec-count">' + items.length + ' 题</span></button>';
+      sections.forEach(function (sec) {
+        var total = counts[sec.idx] || 0;
+        var done = doneBySec[sec.idx] || 0;
+        html += '<button class="sec-item' + (state.sec === sec.idx ? ' on' : '') + '" data-s="' + sec.idx + '" title="' + esc(sec.title) + '"><span class="sec-name">' + esc(sec.title) + '</span><span class="sec-count">' + done + '/' + total + '</span></button>';
+      });
+      secList.innerHTML = html;
+      Array.prototype.forEach.call(secList.querySelectorAll('.sec-item'), function (el) {
+        el.addEventListener('click', function () {
+          if (state.exam) { toast('考试进行中，请先交卷或退出考试再切换范围'); return; }
+          leaveSpecial();
+          state.sec = parseInt(el.getAttribute('data-s'), 10);
+          state.pos = 0;
+          state.view = 'quiz';
+          renderAll();
+          closeSidebar();
+        });
+      });
+      $('secHint').textContent = state.sec < 0 ? '全部' : '已筛选';
+
+      var typeChips = $('typeChips');
+      typeChips.innerHTML = presentTypes.map(function (t) {
+        var count = items.filter(function (it) { return it.type === t; }).length;
+        return '<button class="chip' + (state.types.indexOf(t) >= 0 ? ' on' : '') + '" data-t="' + t + '">' + TYPE_NAMES[t] + ' ' + count + '</button>';
+      }).join('');
+      Array.prototype.forEach.call(typeChips.querySelectorAll('.chip'), function (el) {
+        el.addEventListener('click', function () {
+          if (state.exam) { toast('考试进行中，请先交卷或退出考试再切换题型'); return; }
+          leaveSpecial();
+          var t = el.getAttribute('data-t');
+          var idx = state.types.indexOf(t);
+          if (idx >= 0) {
+            if (state.types.length <= 1) { toast('至少保留一种题型'); return; }
+            state.types.splice(idx, 1);
+          } else {
+            state.types.push(t);
+          }
+          state.pos = 0;
+          state.view = 'quiz';
+          renderAll();
+          closeSidebar();
+        });
+      });
+      if (updateSearch) $('kw').value = state.kw;
+    }
+
+    function modeInfo() {
+      if (state.mode === 'exam' && state.exam) {
+        return { cls: 'exam', label: '模拟考试', note: '共 ' + state.exam.total + ' 题 · 考试中答案暂不判定' };
+      }
+      if (state.mode === 'wrong') return { cls: 'wrong', label: '错题重练', note: '共 ' + (state.poolIds ? state.poolIds.length : 0) + ' 题 · 答对后自动移出错题本' };
+      if (state.mode === 'random') return { cls: '', label: '随机抽题', note: '共 ' + (state.poolIds ? state.poolIds.length : 0) + ' 题 · 打乱顺序' };
+      return { cls: '', label: '顺序练习', note: '当前筛选范围共 ' + baseFiltered().length + ' 题' };
+    }
+
+    function renderTop() {
+      var info = modeInfo();
+      var html = '<button class="btn btn-xs btn-ghost mobile-filter-btn" id="btnOpenSide">筛选</button>' +
+        '<span class="mode-badge ' + info.cls + '">' + esc(info.label) + '</span>' +
+        '<span>' + esc(info.note) + '</span><span class="spacer"></span>';
+      if (state.mode) {
+        html += '<button class="btn btn-xs btn-ghost" id="btnExitMode">' + (state.mode === 'exam' ? '退出考试' : '退出当前组卷') + '</button>';
+      }
+      if (state.mode === 'exam') {
+        html += '<button class="btn btn-xs btn-light" id="btnSubmitExamTop">交卷并评分</button>';
+      }
+      $('topStrip').innerHTML = html;
+      var openSide = $('btnOpenSide');
+      if (openSide) openSide.addEventListener('click', function () { openSidebar(); });
+      var exit = $('btnExitMode');
+      if (exit) exit.addEventListener('click', function () {
+        if (state.exam) {
+          if (!window.confirm('确定退出本场考试？本次作答不会保存。')) return;
+          leaveSpecial(true);
+          state.pos = 0;
+          renderAll();
+        } else {
+          leaveSpecial(true);
+          state.pos = 0;
+          renderAll();
+        }
+      });
+      var topSubmit = $('btnSubmitExamTop');
+      if (topSubmit) topSubmit.addEventListener('click', function () { finishExam(false); });
+    }
+
+    function renderStrip(list) {
+      var html = '<div class="nav-strip" id="navStrip">';
+      list.forEach(function (it, idx) {
+        var rec = state.mode === 'wrong' ? state.wrongFresh[it.id] : state.ans[it.id];
+        var cls = '';
+        if (state.exam) {
+          var er = state.examAns[it.id];
+          if (er && (er.v || er.v === 'T' || er.v === 'F')) cls = 'done';
+        } else if (rec) {
+          cls = rec.ok ? 'ok' : 'no';
+        }
+        if (idx === state.pos) cls += ' cur';
+        html += '<button class="nav-pill ' + cls + '" data-i="' + idx + '" title="第 ' + (idx + 1) + ' 题">' + (idx + 1) + '</button>';
+      });
+      html += '</div>';
+      return html;
+    }
+
+    function renderDock(list) {
+      var dock = $('pagerDock'), prev = $('dockPrev'), next = $('dockNext'), pos = $('dockPos');
+      if (!dock) return;
+      if (!list.length) { dock.classList.add('hidden'); return; }
+      dock.classList.remove('hidden');
+      prev.disabled = state.pos <= 0;
+      next.disabled = state.pos >= list.length - 1;
+      pos.textContent = (state.pos + 1) + ' / ' + list.length;
+    }
+
+    function selfRow(it, rec) {
+      var html = '<div class="self-row"><span class="self-label">自评本题：</span>';
+      html += '<button class="btn btn-xs btn-ghost' + (rec && rec.v === 'self-ok' ? ' on-ok' : '') + '" data-self="self-ok">已掌握</button>';
+      html += '<button class="btn btn-xs btn-ghost' + (rec && rec.v === 'self-bad' ? ' on-bad' : '') + '" data-self="self-bad">需巩固</button>';
+      if (rec && rec.v) {
+        html += '<span>' + (rec.v === 'self-ok' ? '已记录：已掌握' : '已记录：需巩固，并加入错题本') + '</span>';
+      }
+      html += '</div>';
+      return html;
+    }
+
+    function record(it, value) {
+      var rec;
+      if (it.type === 'short' || it.type === 'case') {
+        if (value !== 'self-ok' && value !== 'self-bad') return;
+        rec = { v: value, ok: value === 'self-ok', at: Date.now() };
+      } else {
+        var v = it.type === 'judge' ? (value === 'T' ? 'T' : (value === 'F' ? 'F' : '')) : (it.type === 'multi' ? sortLetters(value) : String(value || '').toUpperCase().slice(0, 1));
+        if (!v) return;
+        rec = { v: v, ok: checkObjective(it, v), at: Date.now() };
+      }
+      state.ans[it.id] = rec;
+      if (rec.ok) delete state.wrong[it.id];
+      else state.wrong[it.id] = 1;
+      if (state.mode === 'wrong') state.wrongFresh[it.id] = rec;
+      saveStore();
+      return rec;
+    }
+
+    function renderQuestion() {
+      clearAutoAdvance();
+      var list = currentList();
+      if (!list.length) {
+        renderDock([]);
+        var msg = state.mode === 'wrong'
+          ? '错题本里暂时没有题目，先去练习吧。'
+          : (state.kw ? '没有找到匹配「' + state.kw + '」的题目，换个关键词试试。' : '当前筛选条件下没有题目，请调整专题或题型。');
+        qbox.innerHTML = '<div class="empty-state"><div class="empty-icon">◌</div><h3>这里暂时没有题目</h3><p>' + esc(msg) + '</p>' +
+          '<div class="btn-row"><button class="btn btn-sm" id="btnResetFilter">重置筛选</button>' +
+          (state.mode ? '<button class="btn btn-ghost btn-sm" id="btnExitEmpty">返回全部练习</button>' : '') + '</div></div>';
+        var rf = $('btnResetFilter');
+        if (rf) rf.addEventListener('click', function () {
+          leaveSpecial(true);
+          state.sec = -1; state.types = presentTypes.slice(); state.kw = '';
+          state.pos = 0; state.view = 'quiz';
+          renderAll(); renderSide(true); closeSidebar();
+        });
+        var ee = $('btnExitEmpty');
+        if (ee) ee.addEventListener('click', function () { leaveSpecial(true); state.pos = 0; renderAll(); });
+        return;
+      }
+      if (state.pos < 0) state.pos = 0;
+      if (state.pos >= list.length) state.pos = list.length - 1;
+      renderDock(list);
+      var it = list[state.pos];
+      var rec = recOf(it);
+      var isExam = state.mode === 'exam';
+      var locked = isExam ? false : (!!rec || state.recite);
+      var html = renderStrip(list);
+      html += '<div class="q-head">' +
+        '<span class="tag">' + TYPE_ICONS[it.type] + ' · ' + TYPE_NAMES[it.type] + '</span>' +
+        '<span class="tag sec">' + esc(it.secTitle || '') + (it.num ? ' · 第 ' + it.num + ' 题' : '') + '</span>' +
+        (state.recite && !isExam ? '<span class="tag warn">背题模式</span>' : '') +
+        (isExam ? '<span class="tag warn">交卷前不显示答案</span>' : '') +
+        '</div>';
+      if (state.recite && !isExam) html += '<div class="recite-banner">背题模式已开启：直接显示正确答案与参考要点，不记录作答。</div>';
+      html += '<div class="q-stem"><span class="q-no">' + (state.pos + 1) + '.</span>' + esc(it.stem) + '</div>';
+      if (it.extra && it.extra.length) {
+        html += '<div class="q-material">' + esc(it.extra.join('\n')) + '</div>';
+      }
+
+      var objType = it.type === 'single' || it.type === 'multi' || it.type === 'judge';
+      var selected = '';
+      if (it.type === 'single' || it.type === 'multi') {
+        if (isExam) selected = state.examAns[it.id] ? String(state.examAns[it.id].v || '') : '';
+        else if (rec) selected = normalizeObjective(rec, it.type);
+        else selected = state.pending[it.id] || '';
+      } else if (it.type === 'judge') {
+        if (isExam) selected = state.examAns[it.id] ? String(state.examAns[it.id].v || '') : '';
+        else if (rec) selected = normalizeObjective(rec, it.type);
+      }
+
+      if (it.type === 'single' || it.type === 'multi') {
+        var showAnswer = (!isExam && (!!rec || state.recite));
+        html += '<div class="q-options">';
+        (it.opts || []).forEach(function (o) {
+          var cls = 'option';
+          var inRight = String(it.ans || '').indexOf(o.k) >= 0;
+          var inChosen = selected.indexOf(o.k) >= 0;
+          if (isExam) { if (inChosen) cls += ' sel'; }
+          else if (state.recite) { if (inRight) cls += ' right'; cls += ' locked'; }
+          else if (rec) {
+            if (inRight) cls += ' right';
+            else if (inChosen) cls += ' wrong';
+            cls += ' locked';
+          } else if (inChosen) cls += ' sel';
+          html += '<button class="' + cls + '" data-k="' + esc(o.k) + '"><span class="key">' + esc(o.k) + '</span><span class="txt">' + esc(o.t) + '</span></button>';
+        });
+        html += '</div>';
+        if (it.type === 'multi' && !isExam && !rec && !state.recite) {
+          html += '<div class="q-actions submit-actions"><button class="btn btn-sm" id="btnSubmitOne"' + (selected ? '' : ' disabled') + '>提交本题</button><span class="muted-note" style="color:var(--muted);font-size:12px">多选题可选多个选项后提交</span></div>';
+        }
+      } else if (it.type === 'judge') {
+        var showJudgeAnswer = (!isExam && (!!rec || state.recite));
+        html += '<div class="judge-row">';
+        ['T', 'F'].forEach(function (v) {
+          var cls = 'judge-btn';
+          var isRight = (it.ans === 'T') === (v === 'T');
+          var isChosen = selected === v;
+          if (isExam) { if (isChosen) cls += ' sel'; }
+          else if (state.recite) { if (isRight) cls += ' right'; cls += ' locked'; }
+          else if (rec) {
+            if (isRight) cls += ' right';
+            else if (isChosen) cls += ' wrong';
+            cls += ' locked';
+          } else if (isChosen) cls += ' sel';
+          html += '<button class="' + cls + '" data-v="' + v + '">' + (v === 'T' ? '正确' : '错误') + '</button>';
+        });
+        html += '</div>';
+      } else {
+        var revealed = !isExam && (!!rec || state.recite || state.revealed[it.id]);
+        html += '<div class="subjective-tools">';
+        if (revealed) {
+          html += '<div class="ref-box"><div class="ref-head">参考答案</div><div class="ref-body">' + esc(it.ref || '暂无参考答案') + '</div></div>';
+          if (!isExam && !state.recite) html += selfRow(it, rec);
+        } else {
+          html += '<div class="btn-row"><button class="btn btn-sm" id="btnReveal">查看参考答案</button><span style="font-size:12px;color:var(--muted)">建议先自己组织答案，再看参考要点</span></div>';
+        }
+        html += '</div>';
+      }
+
+      if (objType && !isExam) {
+        if (rec) {
+          var msg = rec.ok
+            ? '<span>回答正确</span>'
+            : '<span>回答错误，正确答案：<b>' + esc(correctText(it)) + '</b>' + (rec.v === '' ? '（未作答）' : '') + '</span>';
+          html += '<div class="feedback ' + (rec.ok ? 'ok' : 'no') + '">' + msg + '</div>';
+          if (!rec.ok) html += '<div style="margin-top:6px;font-size:12px;color:var(--sub)">本题已自动进入错题本。</div>';
+        } else if (state.recite) {
+          html += '<div class="feedback info">正确答案：<b>' + esc(correctText(it)) + '</b></div>';
+        }
+      }
+      if (it.explanation && (rec || state.recite) && !isExam) {
+        html += '<div class="explanation"><b>解析：</b>' + esc(it.explanation) + '</div>';
+      }
+
+      if (isExam) {
+        html += '<div class="exam-submit-row"><button class="btn btn-sm" id="btnSubmitExam">交卷并评分</button></div>';
+      }
+      qbox.innerHTML = html;
+
+      var strip = $('navStrip');
+      if (strip) {
+        Array.prototype.forEach.call(strip.querySelectorAll('.nav-pill'), function (el) {
+          el.addEventListener('click', function () {
+            state.pos = parseInt(el.getAttribute('data-i'), 10);
+            renderQuestion();
+          });
+        });
+        var cur = strip.querySelector('.nav-pill.cur');
+        if (cur) {
+          var stripRect = strip.getBoundingClientRect();
+          var curRect = cur.getBoundingClientRect();
+          var target = strip.scrollLeft + curRect.left - stripRect.left - (strip.clientWidth - curRect.width) / 2;
+          strip.scrollLeft = Math.max(0, target);
+        }
+      }
+      bindQuestion(it, list, rec, isExam);
+    }
+
+    function chooseMultiValue(it, value, isExam) {
+      if (isExam) {
+        var cur = state.examAns[it.id] ? sortLetters(state.examAns[it.id].v) : '';
+        var next = cur.indexOf(value) >= 0 ? cur.replace(value, '') : sortLetters(cur + value);
+        state.examAns[it.id] = { v: next };
+        renderQuestion();
+      } else if (!recOf(it) && !state.recite) {
+        var pending = state.pending[it.id] || '';
+        state.pending[it.id] = pending.indexOf(value) >= 0 ? pending.replace(value, '') : sortLetters(pending + value);
+        renderQuestion();
+      }
+    }
+    function chooseObjective(it, value) {
+      if (state.mode === 'exam') {
+        if (it.type === 'multi') { chooseMultiValue(it, value, true); return; }
+        state.examAns[it.id] = { v: value };
+        renderQuestion();
+        return;
+      }
+      if (state.recite || recOf(it)) { if (state.recite) toast('背题模式已锁定作答，可关闭背题模式后练习'); return; }
+      if (it.type === 'multi') { chooseMultiValue(it, value, false); return; }
+      var saved = record(it, value);
+      renderAll();
+      scheduleAutoAdvance(it, saved);
+    }
+
+    function moveQuestion(delta) {
+      var list = currentList();
+      var target = state.pos + delta;
+      if (target < 0 || target >= list.length) return;
+      state.pos = target;
+      renderQuestion();
+      bringQuestionIntoView();
+    }
+
+    function bindQuestion(it, list, rec, isExam) {
+      Array.prototype.forEach.call(qbox.querySelectorAll('.option:not(.locked)'), function (el) {
+        el.addEventListener('click', function () {
+          var k = el.getAttribute('data-k');
+          if (state.recite || (!isExam && recOf(it))) return;
+          chooseObjective(it, k);
+        });
+      });
+      Array.prototype.forEach.call(qbox.querySelectorAll('.judge-btn:not(.locked)'), function (el) {
+        el.addEventListener('click', function () {
+          if (state.recite || (!isExam && recOf(it))) return;
+          chooseObjective(it, el.getAttribute('data-v'));
+        });
+      });
+      var submitOne = $('btnSubmitOne');
+      if (submitOne) submitOne.addEventListener('click', function () {
+        var value = state.pending[it.id] || '';
+        if (!value) { toast('请先选择选项'); return; }
+        state.pending[it.id] = '';
+        var saved = record(it, value);
+        renderAll();
+        scheduleAutoAdvance(it, saved);
+      });
+      var reveal = $('btnReveal');
+      if (reveal) reveal.addEventListener('click', function () {
+        state.revealed[it.id] = true;
+        renderQuestion();
+      });
+      Array.prototype.forEach.call(qbox.querySelectorAll('[data-self]'), function (el) {
+        el.addEventListener('click', function () {
+          if (isExam) return;
+          record(it, el.getAttribute('data-self'));
+          renderAll();
+        });
+      });
+      var submit = $('btnSubmitExam');
+      if (submit) submit.addEventListener('click', function () { finishExam(false); });
+    }
+
+    function openExamModal() {
+      if (state.exam) { toast('已有一场考试正在进行中'); return; }
+      var objectiveTypes = presentTypes.filter(function (t) { return t !== 'short' && t !== 'case'; });
+      if (!objectiveTypes.length) { toast('当前题库没有可用于模拟考试的客观题'); return; }
+      var secOptions = '<option value="-1">全部专题</option>' + sections.map(function (s) {
+        return '<option value="' + s.idx + '">' + esc(s.title) + '</option>';
+      }).join('');
+      var typeChips = objectiveTypes.map(function (t) {
+        return '<button class="chip on" data-et="' + t + '">' + TYPE_NAMES[t] + '</button>';
+      }).join('');
+      modalHost.innerHTML = '<div class="modal-mask" id="examMask"><div class="modal" role="dialog" aria-modal="true" aria-label="模拟考试设置">' +
+        '<div class="modal-head"><div><h3>模拟考试设置</h3><p>考试中不显示答案，交卷后统一判分并回顾错题。</p></div><button class="modal-close" id="eClose" aria-label="关闭">×</button></div>' +
+        '<div class="field"><label for="eSec">考试范围</label><select id="eSec">' + secOptions + '</select></div>' +
+        '<div class="field"><label>包含题型</label><div class="chips" id="eTypes">' + typeChips + '</div></div>' +
+        '<div class="field-row"><div class="field"><label for="eCount">题目数量</label><input id="eCount" type="number" min="1" max="400" value="30"></div>' +
+        '<div class="field"><label for="eMin">考试时长（分钟）</label><input id="eMin" type="number" min="1" max="240" value="30"></div></div>' +
+        '<p class="modal-note">提示：模拟考试仅包含单选、多选、判断题；简答与材料分析题请在练习模式中自评。</p>' +
+        '<div class="modal-actions"><button class="btn btn-ghost btn-sm" id="eCancel">取消</button><button class="btn btn-sm" id="eGo">开始考试</button></div>' +
+        '</div></div>';
+      Array.prototype.forEach.call(modalHost.querySelectorAll('#eTypes .chip'), function (el) {
+        el.addEventListener('click', function () { el.classList.toggle('on'); });
+      });
+      function close() { modalHost.innerHTML = ''; }
+      $('eClose').addEventListener('click', close);
+      $('eCancel').addEventListener('click', close);
+      $('examMask').addEventListener('mousedown', function (e) { if (e.target === $('examMask')) close(); });
+      $('eGo').addEventListener('click', function () {
+        var sec = parseInt($('eSec').value, 10);
+        var types = Array.prototype.map.call(modalHost.querySelectorAll('#eTypes .chip.on'), function (el) { return el.getAttribute('data-et'); });
+        if (!types.length) { toast('至少选择一种题型'); return; }
+        var cnt = parseInt($('eCount').value, 10);
+        var min = parseInt($('eMin').value, 10);
+        if (!(cnt > 0)) { toast('题目数量至少为 1'); return; }
+        if (!(min > 0)) { toast('考试时长至少为 1 分钟'); return; }
+        var cand = items.filter(function (it) {
+          return (sec < 0 || it.sec === sec) && types.indexOf(it.type) >= 0;
+        });
+        if (!cand.length) { toast('该范围内没有符合条件的题目'); return; }
+        if (cnt > cand.length) cnt = cand.length;
+        var chosen = shuffle(cand).slice(0, cnt);
+        close();
+        startExam(chosen, min);
+      });
+    }
+
+    function startExam(chosen, min) {
+      stopTimer();
+      if (state.exam) leaveSpecial(true);
+      state.mode = 'exam';
+      state.sec = -1;
+      state.types = presentTypes.slice();
+      state.kw = '';
+      $('kw').value = '';
+      state.exam = { ids: chosen.map(function (it) { return it.id; }), total: chosen.length, end: Date.now() + min * 60000, min: min };
+      state.examAns = {};
+      state.pending = {};
+      state.pos = 0;
+      state.view = 'quiz';
+      document.body.classList.add('exam-on');
+      modalHost.innerHTML = '';
+      beginTimer();
+      renderAll();
+      updateHeaderButtons();
+    }
+
+    function finishExam(auto) {
+      if (!state.exam) return;
+      var ids = state.exam.ids.slice();
+      var unanswered = 0;
+      ids.forEach(function (id) {
+        var rec = state.examAns[id];
+        if (!rec || rec.v == null || rec.v === '') unanswered++;
+      });
+      if (!auto && unanswered > 0) {
+        if (!window.confirm('还有 ' + unanswered + ' 道题未作答，确定交卷吗？')) return;
+      }
+      stopTimer();
+      var total = ids.length;
+      var okCount = 0;
+      var rows = '';
+      ids.forEach(function (id) {
+        var it = byId[id];
+        var rec = state.examAns[id];
+        var value = rec && rec.v != null ? String(rec.v) : '';
+        var ok = checkObjective(it, value);
+        if (ok) okCount++;
+        state.ans[it.id] = { v: value, ok: ok, at: Date.now() };
+        if (!ok) state.wrong[it.id] = 1;
+        else delete state.wrong[it.id];
+        rows += '<div class="result-item ' + (ok ? 'ok' : 'no') + '">' +
+          '<span class="r-st">' + (ok ? '正确' : '错误') + '</span>' +
+          '<div class="r-text"><div class="r-stem">[' + TYPE_NAMES[it.type] + '] ' + esc(it.stem) + '</div>' +
+          '<div class="r-ans">你的答案：<b>' + esc(answerText(it, value)) + '</b>　正确答案：<b>' + esc(correctText(it)) + '</b></div></div></div>';
+      });
+      saveStore();
+      var totalForScore = total;
+      var score = totalForScore ? Math.round(okCount / totalForScore * 100) : 0;
+      state.exam = null;
+      state.mode = '';
+      state.poolIds = null;
+      state.examAns = {};
+      state.pending = {};
+      state.pos = 0;
+      document.body.classList.remove('exam-on');
+      renderAll();
+      updateHeaderButtons();
+
+      var verdict = score >= 90 ? '成绩优秀，继续保持。' : (score >= 60 ? '总体达标，错题建议回看解析。' : '建议回到对应专题系统复习后再测。');
+      modalHost.innerHTML = '<div class="modal-mask" id="resultMask"><div class="modal wide" role="dialog" aria-modal="true" aria-label="考试成绩">' +
+        '<div class="modal-head"><div><h3>考试成绩</h3><p>本次模拟考试共 ' + total + ' 题，已按客观题自动判分。</p></div><button class="modal-close" id="rClose" aria-label="关闭">×</button></div>' +
+        '<div class="score-hero"><div class="score-num">' + score + '<small>分</small></div>' +
+        '<div class="score-sub">答对 ' + okCount + ' / ' + total + ' 题</div>' +
+        '<div class="score-verdict ' + (score >= 60 ? 'ok' : 'no') + '">' + verdict + '</div>' +
+        '<div class="result-summary-chips"><span class="rsum">正确 <b>' + okCount + '</b></span><span class="rsum">错误 <b>' + (total - okCount) + '</b></span><span class="rsum">总题数 <b>' + total + '</b></span></div></div>' +
+        '<div class="result-list">' + rows + '</div>' +
+        '<div class="modal-actions"><button class="btn btn-ghost btn-sm" id="rBack">返回练习</button><button class="btn btn-sm" id="rWrong">只看错题</button></div>' +
+        '</div></div>';
+      function close() { modalHost.innerHTML = ''; }
+      $('rClose').addEventListener('click', close);
+      $('rBack').addEventListener('click', close);
+      $('rWrong').addEventListener('click', function () {
+        close();
+        var ids = ids.filter(function (id) { return state.wrong[id]; });
+        if (!ids.length) { toast('本次没有错题，太棒了'); return; }
+        state.mode = 'wrong';
+        state.poolIds = ids;
+        state.wrongFresh = {};
+        state.pending = {};
+        state.revealed = {};
+        state.pos = 0;
+        state.view = 'quiz';
+        renderAll();
+      });
+    }
+
+    function updateHeaderButtons() {
+      var on = !!state.exam;
+      ['btnExam', 'btnWrong', 'btnRand', 'btnReset', 'btnRecite'].forEach(function (id) {
+        var el = $(id);
+        if (el) el.disabled = on;
+      });
+    }
+
+    function renderAll() {
+      updateStats();
+      renderTop();
+      renderSide(false);
+      renderQuestion();
+      updateHeaderButtons();
+    }
+
+    function renderAutoButton() {
+      var btn = $('btnAuto');
+      if (!btn) return;
+      btn.textContent = '自动下一题：' + (state.autoNext ? '开' : '关');
+      btn.setAttribute('aria-pressed', state.autoNext ? 'true' : 'false');
+    }
+
+    function bindGlobal() {
+      renderAutoButton();
+      $('btnOpenChapters').addEventListener('click', function () { openSidebar(true); });
+      $('btnAuto').addEventListener('click', function () {
+        state.autoNext = !state.autoNext;
+        clearAutoAdvance();
+        renderAutoButton();
+        saveStore();
+        toast('已' + (state.autoNext ? '开启' : '关闭') + '选择题自动下一题');
+      });
+      $('sideBackdrop').addEventListener('click', closeSidebar);
+      $('sideClose').addEventListener('click', closeSidebar);
+      window.addEventListener('resize', function () { if (!isNarrow()) closeSidebar(); });
+      $('dockPrev').addEventListener('click', function () { moveQuestion(-1); });
+      $('dockNext').addEventListener('click', function () { moveQuestion(1); });
+      $('btnExam').addEventListener('click', function () { if (!state.exam) openExamModal(); });
+      $('btnWrong').addEventListener('click', function () {
+        if (state.exam) return;
+        var ids = items.filter(function (it) { return state.wrong[it.id]; }).map(function (it) { return it.id; });
+        if (!ids.length) { toast('错题本是空的，先去练习吧'); return; }
+        leaveSpecial(true);
+        state.mode = 'wrong';
+        state.poolIds = ids;
+        state.wrongFresh = {};
+        state.pending = {};
+        state.revealed = {};
+        state.pos = 0;
+        state.view = 'quiz';
+        renderAll();
+      });
+      $('btnRand').addEventListener('click', function () {
+        if (state.exam) return;
+        var cand = baseFiltered();
+        if (!cand.length) { toast('当前筛选范围没有题目'); return; }
+        leaveSpecial(true);
+        state.mode = 'random';
+        state.poolIds = shuffle(cand).slice(0, 20).map(function (it) { return it.id; });
+        state.pos = 0;
+        state.view = 'quiz';
+        renderAll();
+      });
+      $('btnReset').addEventListener('click', function () {
+        if (state.exam) return;
+        if (!window.confirm('确定清空全部作答记录与错题本？此操作不可恢复。')) return;
+        state.ans = {};
+        state.wrong = {};
+        state.wrongFresh = {};
+        state.pending = {};
+        state.revealed = {};
+        saveStore();
+        state.pos = 0;
+        if (state.mode === 'wrong') leaveSpecial(true);
+        renderAll();
+        toast('已清空作答记录');
+      });
+      $('btnRecite').addEventListener('click', function () {
+        if (state.exam) return;
+        state.recite = !state.recite;
+        $('btnRecite').textContent = '背题模式：' + (state.recite ? '开' : '关');
+        renderQuestion();
+      });
+      var kwTimer = null;
+      $('kw').addEventListener('input', function (e) {
+        var value = e.target.value;
+        if (state.exam) { toast('考试进行中，暂不能搜索筛题'); return; }
+        clearTimeout(kwTimer);
+        kwTimer = setTimeout(function () {
+          if (state.mode) leaveSpecial(true);
+          state.kw = value.trim();
+          state.pos = 0;
+          state.view = 'quiz';
+          renderAll();
+          closeSidebar();
+        }, 180);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && document.body.classList.contains('side-open')) {
+          closeSidebar();
+          return;
+        }
+        var target = e.target;
+        if (target && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) return;
+        if (modalHost.innerHTML) {
+          if (e.key === 'Escape') modalHost.innerHTML = '';
+          return;
+        }
+        if (target && target.tagName === 'BUTTON') return;
+        var list = currentList();
+        if (!list.length) return;
+        var it = list[state.pos];
+        if (!it) return;
+        var isExam = state.mode === 'exam';
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) { if (state.pos > 0) { state.pos--; renderQuestion(); } }
+          else if (state.pos < list.length - 1) { state.pos++; renderQuestion(); }
+          return;
+        }
+        if (e.key === 'ArrowLeft') { if (state.pos > 0) { state.pos--; renderQuestion(); } return; }
+        if (e.key === 'ArrowRight') { if (state.pos < list.length - 1) { state.pos++; renderQuestion(); } return; }
+        if (state.recite && !isExam) return;
+        if (it.type === 'single' || it.type === 'multi') {
+          var key = /^[1-8]$/.test(e.key) ? LETTERS[parseInt(e.key, 10) - 1] : (/^[a-hA-H]$/.test(e.key) ? e.key.toUpperCase() : '');
+          if (!key) return;
+          if ((it.opts || []).some(function (o) { return o.k === key; })) {
+            e.preventDefault();
+            chooseObjective(it, key);
+          }
+        } else if (it.type === 'judge') {
+          if (e.key === 't' || e.key === 'T') { e.preventDefault(); chooseObjective(it, 'T'); }
+          if (e.key === 'f' || e.key === 'F') { e.preventDefault(); chooseObjective(it, 'F'); }
+        }
+      });
+    }
+
+    bindGlobal();
+    renderAll();
+    return { state: state, renderAll: renderAll };
+  }
+
+  window.QuizPlayer = { mount: createPlayer };
+
+  function autoMount(data) {
+    if (data) window.QuizPlayer.mount(data);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.QUIZ_DATA) autoMount(window.QUIZ_DATA);
+    });
+  } else if (window.QUIZ_DATA) {
+    autoMount(window.QUIZ_DATA);
+  }
+})();
+
+</script>
+</body>
+</html>
